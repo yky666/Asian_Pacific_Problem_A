@@ -1,0 +1,321 @@
+{
+  "stock_by_site": {
+    "west_ingress": 284,
+    "southeast_ingress": 216,
+    "north_ingress": 0,
+    "temporary_1": 0,
+    "temporary_2": 0
+  },
+  "comparison": [
+    {
+      "scenario": "strict",
+      "scope": "core",
+      "supported_people": 148.2991474753696,
+      "road_flood_km": 1.5603119267748922,
+      "road_unknown_km": 15.103923380404266,
+      "flood_without_population_support_km2": 1.7831706586323477,
+      "top10_shared_between_scopes": 0,
+      "delivered": 91.59985516041264,
+      "coverage": 0.6176694655350211,
+      "top10_coverage": 0.6289128851298365,
+      "gap": 56.69929231495991,
+      "unreachable": 56.69929231495991
+    },
+    {
+      "scenario": "strict",
+      "scope": "expanded",
+      "supported_people": 2068.025000249103,
+      "road_flood_km": 5.005485697156454,
+      "road_unknown_km": 89.59976701204879,
+      "flood_without_population_support_km2": 8.783501621223527,
+      "top10_shared_between_scopes": 0,
+      "delivered": 500.0,
+      "coverage": 0.24177657423859542,
+      "top10_coverage": 0.38196893107747215,
+      "gap": 1568.0250002491089,
+      "unreachable": 688.880803720195
+    },
+    {
+      "scenario": "central",
+      "scope": "core",
+      "supported_people": 558.2120420189455,
+      "road_flood_km": 3.917999048915583,
+      "road_unknown_km": 15.103923380404266,
+      "flood_without_population_support_km2": 3.9934279308830622,
+      "top10_shared_between_scopes": 0,
+      "delivered": 344.48013045352053,
+      "coverage": 0.6171133987142048,
+      "top10_coverage": 0.3700027921950176,
+      "gap": 213.73191156544536,
+      "unreachable": 213.73168828062836
+    },
+    {
+      "scenario": "central",
+      "scope": "expanded",
+      "supported_people": 4321.748215018645,
+      "road_flood_km": 14.079487252803847,
+      "road_unknown_km": 89.59976701204879,
+      "flood_without_population_support_km2": 16.9973504654467,
+      "top10_shared_between_scopes": 0,
+      "delivered": 216.71248899678324,
+      "coverage": 0.050144635507380644,
+      "top10_coverage": 0.11006722073008052,
+      "gap": 4105.03572602187,
+      "unreachable": 2995.1998325546965
+    },
+    {
+      "scenario": "broad",
+      "scope": "core",
+      "supported_people": 2991.9905165990535,
+      "road_flood_km": 12.003055526887191,
+      "road_unknown_km": 15.103923380404266,
+      "flood_without_population_support_km2": 10.583124185740683,
+      "top10_shared_between_scopes": 0,
+      "delivered": 499.99940160189675,
+      "coverage": 0.16711262914371042,
+      "top10_coverage": 0.282603581768499,
+      "gap": 2491.9911149970408,
+      "unreachable": 2442.792804540167
+    },
+    {
+      "scenario": "broad",
+      "scope": "expanded",
+      "supported_people": 13161.984038152052,
+      "road_flood_km": 39.99812440813338,
+      "road_unknown_km": 89.59976701204879,
+      "flood_without_population_support_km2": 37.54597143986046,
+      "top10_shared_between_scopes": 0,
+      "delivered": 215.9973676031924,
+      "coverage": 0.016410699707361,
+      "top10_coverage": 0.05701258414981648,
+      "gap": 12945.98667054888,
+      "unreachable": 12450.36462844586
+    }
+  ],
+  "expanded": {
+    "stock": [
+      284,
+      216,
+      0,
+      0,
+      0
+    ],
+    "scenarios": {
+      "strict": {
+        "demand": 2068.025000249109,
+        "delivered": 500.0,
+        "coverage": 0.24177657423859542,
+        "gap": 1568.0250002491089,
+        "unreachable": 688.880803720195,
+        "reachable_grids": 66,
+        "potentially_reachable_grids_including_empty_sites": 72,
+        "top10_supported_demand": 1309.0069880541892,
+        "top10_delivered": 500.0,
+        "top10_coverage": 0.38196893107747215,
+        "top10_grids_positive_supported_demand": 10,
+        "top10_grids_served": 4,
+        "top10_grids_fully_served": 3,
+        "used_stock_by_site": [
+          284.0,
+          216.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "central": {
+        "demand": 4321.748215018652,
+        "delivered": 216.71248899678324,
+        "coverage": 0.050144635507380644,
+        "gap": 4105.03572602187,
+        "unreachable": 2995.1998325546965,
+        "reachable_grids": 36,
+        "potentially_reachable_grids_including_empty_sites": 64,
+        "top10_supported_demand": 1962.4264255190167,
+        "top10_delivered": 215.99882254414453,
+        "top10_coverage": 0.11006722073008052,
+        "top10_grids_positive_supported_demand": 10,
+        "top10_grids_served": 1,
+        "top10_grids_fully_served": 0,
+        "used_stock_by_site": [
+          0.7124889967832462,
+          216.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "broad": {
+        "demand": 13161.984038152073,
+        "delivered": 215.9973676031924,
+        "coverage": 0.016410699707361,
+        "gap": 12945.98667054888,
+        "unreachable": 12450.36462844586,
+        "reachable_grids": 6,
+        "potentially_reachable_grids_including_empty_sites": 12,
+        "top10_supported_demand": 2580.308619966906,
+        "top10_delivered": 147.11006232836004,
+        "top10_coverage": 0.05701258414981648,
+        "top10_grids_positive_supported_demand": 10,
+        "top10_grids_served": 1,
+        "top10_grids_fully_served": 1,
+        "used_stock_by_site": [
+          0.0,
+          215.9973676031924,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "worst_coverage": 0.016410699707361,
+    "worst_gap_rations": 12945.98667054888,
+    "worst_top10_coverage": 0.05701258414981648,
+    "objectives": [
+      -0.016410899707361,
+      -0.05701258414981648,
+      -0.1830164453191231,
+      0.0,
+      -4.0,
+      -0.10277750315111236,
+      33810.34976490009
+    ]
+  },
+  "unknown_road_stress": {
+    "stock": [
+      284,
+      216,
+      0,
+      0,
+      0
+    ],
+    "scenarios": {
+      "strict": {
+        "demand": 2068.025000249109,
+        "delivered": 216.015525324427,
+        "coverage": 0.10445498739058102,
+        "gap": 1852.0094749246819,
+        "unreachable": 1167.4549370646773,
+        "reachable_grids": 13,
+        "potentially_reachable_grids_including_empty_sites": 57,
+        "top10_supported_demand": 1309.0069880541892,
+        "top10_delivered": 216.0,
+        "top10_coverage": 0.16501057822546797,
+        "top10_grids_positive_supported_demand": 10,
+        "top10_grids_served": 2,
+        "top10_grids_fully_served": 1,
+        "used_stock_by_site": [
+          0.015525324426990257,
+          216.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "central": {
+        "demand": 4321.748215018652,
+        "delivered": 216.71248899678346,
+        "coverage": 0.05014463550738069,
+        "gap": 4105.03572602187,
+        "unreachable": 3391.5672214550586,
+        "reachable_grids": 12,
+        "potentially_reachable_grids_including_empty_sites": 50,
+        "top10_supported_demand": 1962.4264255190167,
+        "top10_delivered": 215.9988225441447,
+        "top10_coverage": 0.11006722073008061,
+        "top10_grids_positive_supported_demand": 10,
+        "top10_grids_served": 1,
+        "top10_grids_fully_served": 0,
+        "used_stock_by_site": [
+          0.7124889967834617,
+          216.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "broad": {
+        "demand": 13161.984038152073,
+        "delivered": 215.9973676031924,
+        "coverage": 0.016410699707361,
+        "gap": 12945.986670548878,
+        "unreachable": 12625.144239606165,
+        "reachable_grids": 2,
+        "potentially_reachable_grids_including_empty_sites": 7,
+        "top10_supported_demand": 2580.308619966906,
+        "top10_delivered": 147.11006232836004,
+        "top10_coverage": 0.05701258414981648,
+        "top10_grids_positive_supported_demand": 10,
+        "top10_grids_served": 1,
+        "top10_grids_fully_served": 1,
+        "used_stock_by_site": [
+          0.0,
+          215.9973676031924,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "worst_coverage": 0.016410699707361,
+    "worst_gap_rations": 12945.986670548878,
+    "worst_top10_coverage": 0.05701258414981648,
+    "objectives": [
+      -0.016410899707361,
+      -0.05701258414981648,
+      -0.11069699436845504,
+      0.0,
+      -2.0,
+      -0.057003640868440904,
+      24725.349128733047
+    ]
+  },
+  "expanded_top10_keys": {
+    "strict": [
+      "utm49_1000_329_2534",
+      "utm49_1000_330_2533",
+      "utm49_1000_330_2535",
+      "utm49_1000_331_2533",
+      "utm49_1000_331_2534",
+      "utm49_1000_332_2533",
+      "utm49_1000_332_2534",
+      "utm49_1000_333_2532",
+      "utm49_1000_333_2533",
+      "utm49_1000_333_2534"
+    ],
+    "central": [
+      "utm49_1000_329_2536",
+      "utm49_1000_330_2533",
+      "utm49_1000_330_2535",
+      "utm49_1000_331_2533",
+      "utm49_1000_331_2534",
+      "utm49_1000_332_2533",
+      "utm49_1000_332_2534",
+      "utm49_1000_333_2532",
+      "utm49_1000_333_2533",
+      "utm49_1000_333_2534"
+    ],
+    "broad": [
+      "utm49_1000_313_2533",
+      "utm49_1000_314_2533",
+      "utm49_1000_326_2533",
+      "utm49_1000_329_2536",
+      "utm49_1000_332_2533",
+      "utm49_1000_332_2534",
+      "utm49_1000_333_2530",
+      "utm49_1000_333_2531",
+      "utm49_1000_333_2532",
+      "utm49_1000_333_2533"
+    ]
+  },
+  "input_sha256": {
+    "runs/a3_hengzhou_expanded_v1/expanded_masks.tif": "b93a003cbef6069ccf75bf204dcead3af5e7ef85f5ebad06c5cd61ef10a7ccbf",
+    "data/raw/a2_environment_v1/Copernicus_DSM_COG_10_N22_00_E109_00_DEM.tif": "e00ffc79241e6c70ea95097fbe9296b084ae1147b44120d340644f5039dde0b8",
+    "runs/a4_a5_hengzhou_expanded_v1/a4_grids_1000m.csv": "0f74c7b48bbb2d512083bd142bfcfa67c9b2bf002060acf918e1100d352bb052",
+    "configs/data/a5_hengzhou_planning_scenarios.json": "4f1bd9b9c7192a6cef1fcbba7f53e945b7f18a0431f6473a374c2724f8a4e1b9",
+    "runs/a5_reachability_alternatives_v3/summary.json": "328ba6e58624fc413f227bcff06f85e4a897c71cbfdf427ab1a3d98d357bb684",
+    "runs/a5_preposition_sensitivity_v1/summary.json": "fd56327b8f75343b1306daaee9f537a632a895135e0ff95b3f452ff2ac5cb4de",
+    "runs/a4_a5_hengzhou_scenarios_v1/osm_buffered_graph.json": "f18aa47a664c0cc6d72159692c353322dfafb140d39727b738298ef93906b23e",
+    "data/raw/worldcover_2021_v200/ESA_WorldCover_10m_2021_v200_N21E108_Map.tif": "bed57ab256b7943852154d10c7b2153fc96f5b8e6a203b6956e81a81e3a2bcfb"
+  }
+}

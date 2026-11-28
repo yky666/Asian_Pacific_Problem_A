@@ -77,7 +77,21 @@ The same command recreates the equal-scale D--F detail panels and the cross-scen
 
 Run python src/quality_checks/plot_stock_tradeoff.py to redraw the broad-scenario prepositioning comparison from the archived stock sweep.
 
-Run python src/quality_checks/plot_a3_expanded_coverage.py to verify the wider A3 mask counts and regenerate the coverage map. The archived `coverage.json` records separate peripheral and combined areas plus the source fingerprints. To rebuild the wider masks, `src/data/extend_a3_radar_support.py earlier --help` documents the original calibrated Sentinel-1D, DEM and archived calibration inputs used to produce `a3_earlier_layers.tif`. Its `replay --help` documents the repeat with the supplied early layers, the original core grid and both original 7 July L2 scenes. Replay uses the frozen core thresholds. The original core assessment bands continue to supply A4 and A5.
+Run python src/quality_checks/plot_a3_expanded_coverage.py to verify the wider A3 mask counts and regenerate the coverage map. The archived `coverage.json` records separate peripheral and combined areas plus the source fingerprints. To rebuild the wider masks, `src/data/extend_a3_radar_support.py earlier --help` documents the original calibrated Sentinel-1D, DEM and archived calibration inputs used to produce `a3_earlier_layers.tif`. Its `replay --help` documents the repeat with the supplied early layers, the original core grid and both original 7 July L2 scenes. Replay uses the frozen core thresholds.
+
+## Wider A4–A5 comparison
+
+From the package root, with NumPy, SciPy, Rasterio, Shapely, PyProj and Matplotlib installed, run:
+
+    python src/quality_checks/audit_expanded_hengzhou_dispatch.py .
+    python src/quality_checks/plot_expanded_hengzhou_priorities.py
+    python src/quality_checks/write_expanded_hengzhou_tables.py
+
+The audit solves the two expanded travel-rule cases from the archived origin–destination times. The same fixed 284/216-ration stock is used for all dispatch comparisons. The core reference and original prepositioning analysis are archived separately.
+
+To recompute the GIS overlays, run `src/data/prepare_expanded_hengzhou_exposure.py` with the expanded masks and Guangxi OSM PBF. Run `src/data/compute_a4_exposure.py --help` to specify the 100 m WorldPop raster and each pair of `<scenario>_valid` and `<scenario>_new` bands. Use `--partition-population` for the aligned expanded grid. The option checks population totals on an independent 3 km partition. Run `src/data/score_a4_scenario_stability.py` on those outputs, followed by `src/data/replay_expanded_hengzhou_dispatch.py` to rebuild the travel and assignment records using the raw site-audit DEM and WorldCover rasters. The scripts take the input paths documented by their command-line help.
+
+The supplementary per-class RF archive under `runs/a2_team_per_class_rf_reference_v1/` records the upstream commit, split, thresholds, metrics and tile records. It uses the external WorldCover map and is included as an A2 comparison.
 
 The P1 architecture diagram is drawn by src/quality_checks/plot_p1_architecture.py from the implemented architecture in src/a2/research_torch.py.
 

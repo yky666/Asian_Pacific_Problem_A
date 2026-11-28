@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/Excellinor-ai/q1-per-class-rf",
+  "commit": "4c4d3b98837a9c5bdbe9f4a1dff3243dfd5af23b",
+  "license": "MIT",
+  "paths": {
+    "LICENSE": "LICENSE",
+    "metrics.json": "runs/teamA_v1/metrics.json",
+    "tiles.csv": "runs/teamA_v1/tiles.csv",
+    "model_params.json": "runs/teamA_v1/model_params.json",
+    "split.csv": "configs/split_candidate_A.csv"
+  },
+  "sha256": {
+    "LICENSE": "b591181c9b4a2d00479b91f6ede6fecddf38f8e02a8da74bbfc361b102314ea9",
+    "metrics.json": "f848ae88d65c6477e9d6de0fc3b4d77c6c59d19b05089e60660128bbf24db43b",
+    "tiles.csv": "d92ac62bb47c30e428fb068daef280aadaf5cb1e43fd30b995150752480c2f0b",
+    "model_params.json": "41b743e6d098ad5cc0541a4b27f2fe7a4232c8680614184581669b18ed698126",
+    "split.csv": "2f7b3383afd2db1568d29c8376b4c2b7d451883d2abfe6f0764248f2e68eb467"
+  },
+  "verified_from_archived_rows": {
+    "pooled_iou": 0.4447581552100267,
+    "tile_mae_km2": 0.07661129487804877,
+    "area_bias_pct": 13.35668320240664
+  },
+  "split_membership_match": true,
+  "scope": "Supplementary A2 comparison. Uses ESA WorldCover 2021 for land-cover routing."
+}

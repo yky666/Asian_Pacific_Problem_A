@@ -1,0 +1,32 @@
+{
+  "scenario": "runs\\a3_hengzhou_expanded_v1\\expanded_masks.tif",
+  "valid_band": "strict_valid",
+  "flood_band": "strict_new",
+  "worldpop": "data\\processed\\gis\\chn_pop_2025_CN_100m_R2025A_v1_city_search_box.tif",
+  "valid_area_km2": 163.0109,
+  "flood_area_km2": 12.6355,
+  "aoi_km2": 429.3152999999969,
+  "roads_total_m": 229046.779211016,
+  "roads_potentially_exposed_m": 5005.485697156454,
+  "roads_on_valid_m": 139447.0121989673,
+  "roads_on_unknown_m": 89599.76701204879,
+  "bridge_roads_potentially_exposed_m": 29.09014301059324,
+  "scale_checks": {
+    "1000": {
+      "units": 458,
+      "people_est_on_supported_flood": 2068.025000249103,
+      "flood_area_with_population_support_m2": 3851998.378776471,
+      "valid_area_with_population_support_m2": 67642579.93056889,
+      "flood_area_without_population_support_m2": 8783501.621223528,
+      "roads_potentially_exposed_m": 5005.485697156451
+    },
+    "2000": {
+      "units": 122,
+      "people_est_on_supported_flood": 2068.025000249103,
+      "flood_area_with_population_support_m2": 3851998.378776447,
+      "valid_area_with_population_support_m2": 67642579.93056881,
+      "flood_area_without_population_support_m2": 8783501.621223554,
+      "roads_potentially_exposed_m": 5005.485697156452
+    }
+  }
+}

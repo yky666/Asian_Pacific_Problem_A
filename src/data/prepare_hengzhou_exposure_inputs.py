@@ -30,9 +30,10 @@ def grid(region, size):
             if (cut := box(x * size, y * size, (x + 1) * size, (y + 1) * size).intersection(region)).area > 0]
 
 
-def allocate_population(path, region, units):
+def allocate_population(path, region, units, direct_parts=None):
     geometries = [geom for _, geom in units]
     lookup = STRtree(geometries)
+    direct = STRtree(direct_parts) if direct_parts is not None else None
     metrics = np.zeros((len(units), 2))
     direct_total = 0.0
     with rasterio.open(path) as src:
@@ -50,7 +51,12 @@ def allocate_population(path, region, units):
                 raise ValueError("Invalid WorldPop count")
             pixel = box(*(affine * (col, row)), *(affine * (col + 1, row + 1)))
             pixel = transform(pixel, to_metric, interleaved=False)
-            direct_total += value * pixel.intersection(region).area / pixel.area
+            if direct is None:
+                direct_area = pixel.intersection(region).area
+            else:
+                direct_area = sum(pixel.intersection(direct_parts[i]).area
+                                  for i in direct.query(pixel, predicate="intersects"))
+            direct_total += value * direct_area / pixel.area
             for index in lookup.query(pixel, predicate="intersects"):
                 overlap = pixel.intersection(geometries[index]).area
                 metrics[index] += (value * overlap / pixel.area, overlap)

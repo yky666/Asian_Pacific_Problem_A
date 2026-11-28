@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "file": "runs/a3_hengzhou_expanded_v1/expanded_masks.tif",
+      "bytes": 1201830,
+      "sha256": "b93a003cbef6069ccf75bf204dcead3af5e7ef85f5ebad06c5cd61ef10a7ccbf"
+    },
+    {
+      "file": "data/raw/gis/guangxi-260101.osm.pbf",
+      "bytes": 45883812,
+      "sha256": "afc28a77aae060fe7bfa328edc903c5e7e9457c4ddf8794080a1b5b1c739f8bb"
+    }
+  ],
+  "domain_km2": 429.3153,
+  "roads": 228,
+  "facility_objects_osm": 0,
+  "facility_status": "UNKNOWN",
+  "crs": "EPSG:32649"
+}

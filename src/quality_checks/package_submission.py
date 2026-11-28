@@ -18,6 +18,7 @@ def build(root, output, disclosure):
         "main.tex", "q1_verified.tex", "ai_usage.tex", "recommendation_letter.tex",
         "apmcmthesis.cls", "apmcmthesis.cfg",
         "p1_rows.tex", "scenario_chain_rows.tex", "numeric_audit.json", "REPRODUCE.md", "SUBMISSION_CHECK.md",
+        "scope_dispatch_rows.tex", "scope_dispatch_text.tex",
     ))
     for texfile in ("main.tex", "q1_verified.tex"):
         path = root/"paper"/texfile
@@ -54,6 +55,34 @@ def build(root, output, disclosure):
         "summary.json", "test_per_tile_metrics.csv", "training.json", "training_history.json",
         "val_per_tile_metrics.csv",
     ))
+    paths.update(Path(p) for p in (
+        "runs/a1_band4_comparison_v1/summary.json",
+        "runs/a1_candidate_A_cnn_rgb_sar_v1/frozen_threshold.json",
+        "runs/a1_candidate_A_cnn_rgb_sar_v1/run.json",
+        "runs/a1_candidate_A_cnn_rgb_sar_v1/summary.json",
+        "runs/a1_candidate_A_cnn_rgb_sar_v1/training.json",
+        "runs/a1_candidate_A_rf_band4_v1/run.json",
+        "runs/a1_candidate_A_rf_band4_v1/summary.json",
+        "runs/a3_a4_hengzhou_evidence_v1/priority_comparison.csv",
+        "runs/a3_a4_hengzhou_evidence_v1/summary.json",
+    ))
+    paths.update(Path("runs/a2_team_per_class_rf_reference_v1")/name for name in (
+        "LICENSE", "metrics.json", "tiles.csv", "model_params.json", "split.csv", "provenance.json",
+    ))
+    paths.update(Path("runs/a4_hengzhou_expanded_inputs_v1")/name for name in (
+        "aoi_candidate.geojson", "roads_source.geojson", "facility_candidates.geojson",
+        "risk_units_1000m.geojson", "risk_units_2000m.geojson", "source_qc.json",
+    ))
+    wider = Path("runs/a4_a5_hengzhou_expanded_v1")
+    paths.update(wider/name for name in (
+        "a4_grids_1000m.csv", "a4_grids_2000m.csv", "a4_stability.json", "scope_comparison.csv",
+        "scope_comparison.json", "expanded_dispatch_by_grid.csv", "od_costs_minutes.csv",
+    ))
+    for case in ("strict", "central", "broad"):
+        location = wider/f"a4_s1d_{case}_consensus_exposure_v1"
+        paths.update(location/name for name in (
+            "summary.json", "exposure_1000m.csv", "exposure_2000m.csv", "road_intersections.geojson",
+        ))
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"

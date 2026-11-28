@@ -11,7 +11,7 @@ from rasterio.features import shapes
 from shapely import STRtree, transform, union_all
 from shapely.geometry import shape
 
-from prepare_hengzhou_exposure_inputs import allocate_population, project, write_geojson
+from prepare_hengzhou_exposure_inputs import allocate_population, grid, project, write_geojson
 
 
 def mask_geometry(mask, affine):
@@ -24,7 +24,19 @@ def features(path):
             for f in json.loads(path.read_bytes())["features"]]
 
 
-def run(scenario, bands, source, population, out):
+def raster_unit_geometry(mask, affine, unit_id):
+    """Polygonize a single aligned metric grid cell, including clipped margins."""
+    size, x, y = map(int, unit_id.split("_")[-3:])
+    ix0, iy0 = (~affine) * (x*size, (y+1)*size)
+    ix1, iy1 = (~affine) * ((x+1)*size, y*size)
+    cols = [max(0, round(ix0)), min(mask.shape[1], round(ix1))]
+    rows = [max(0, round(iy0)), min(mask.shape[0], round(iy1))]
+    np.testing.assert_allclose([ix0, iy0, ix1, iy1], np.rint([ix0, iy0, ix1, iy1]), atol=1e-7, rtol=0)
+    window = mask[rows[0]:rows[1], cols[0]:cols[1]]
+    return mask_geometry(window, affine * affine.translation(cols[0], rows[0]))
+
+
+def run(scenario, bands, source, population, out, partition_population=False):
     out.mkdir(parents=True, exist_ok=False)
     with rasterio.open(scenario) as src:
         if src.crs.to_epsg() != 32649:
@@ -32,8 +44,13 @@ def run(scenario, bands, source, population, out):
         valid_band, flood_band = (src.read(src.descriptions.index(name)+1) == 1 for name in bands)
         if np.any(flood_band & ~valid_band):
             raise ValueError("Flood outside the reported valid observations")
-        valid = mask_geometry(valid_band, src.transform)
-        flood = mask_geometry(flood_band, src.transform)
+        affine = src.transform
+        if partition_population:
+            domain = src.read(src.descriptions.index("domain")+1) == 1
+            if np.any(valid_band & ~domain):
+                raise ValueError("Valid samples extend beyond the expanded analysis domain")
+        valid = mask_geometry(valid_band, affine)
+        flood = mask_geometry(flood_band, affine)
     area, = [geometry for geometry, _ in features(source/"aoi_candidate.geojson")]
     roads = features(source/"roads_source.geojson")
     road_geoms = [g for g,_ in roads]
@@ -47,14 +64,27 @@ def run(scenario, bands, source, population, out):
                           {**metadata, "potentially_exposed_m":wet.length}))
     write_geojson(out/"road_intersections.geojson",flags)
     population_total = {}
-    flood = flood.intersection(area)
-    valid = valid.intersection(area)
+    if partition_population:
+        def local_parts(mask, units):
+            return [(uid, raster_unit_geometry(mask, affine, uid)) for uid, _ in units]
+        independent = grid(area, 3000)
+        direct_flood = [g for _, g in local_parts(flood_band, independent) if not g.is_empty]
+        direct_valid = [g for _, g in local_parts(valid_band, independent) if not g.is_empty]
+        assert abs(sum(g.area for g in direct_flood)-flood.area)<.001
+        assert abs(sum(g.area for g in direct_valid)-valid.area)<.001
+    else:
+        flood = flood.intersection(area)
+        valid = valid.intersection(area)
+        direct_flood = direct_valid = None
     for size in (1000,2000):
         units = [(p["unit_id"],geometry) for geometry,p in features(source/f"risk_units_{size}m.geojson")]
-        wet_units = [(name,geometry.intersection(flood)) for name,geometry in units]
-        covered = [(name,geometry.intersection(valid)) for name,geometry in units]
-        wet_pop, direct_pop = allocate_population(population,flood,wet_units)
-        covered_pop,_ = allocate_population(population,valid,covered)
+        if partition_population:
+            wet_units, covered = local_parts(flood_band, units), local_parts(valid_band, units)
+        else:
+            wet_units = [(name,geometry.intersection(flood)) for name,geometry in units]
+            covered = [(name,geometry.intersection(valid)) for name,geometry in units]
+        wet_pop, direct_pop = allocate_population(population,flood,wet_units,direct_flood)
+        covered_pop,_ = allocate_population(population,valid,covered,direct_valid)
         rows = []
         for i, ((name,geom), (_,wet), (_,common)) in enumerate(zip(units,wet_units,covered,strict=True)):
             pop,support = wet_pop[i]
@@ -98,4 +128,6 @@ if __name__=="__main__":
     for key in ("scenario","source","population","out"):
         p.add_argument(key,type=Path)
     p.add_argument("--bands",nargs=2,required=True)
+    p.add_argument("--partition-population",action="store_true",
+                   help="Check the direct sum on disjoint 3 km tiles for large fragmented masks")
     run(**vars(p.parse_args()))

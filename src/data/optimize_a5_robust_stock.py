@@ -204,7 +204,8 @@ def prepare_problem(graph_path,settings,a4,water,grid,alternatives,cover,dem):
         raise ValueError("Inherited G80 corridor proxy lost the mapped segments")
     bridge=np.array([road["bridge"] not in (None,"no") for road in rows])
     with rasterio.open(grid) as ds:
-        frame=ds.read(7)==1
+        frame_band = ds.descriptions.index("domain") + 1 if "domain" in ds.descriptions else 7
+        frame=ds.read(frame_band)==1
         profile=ds.profile
     with a4.open(newline="",encoding="utf-8-sig") as f:
         raw=list(csv.DictReader(f))
@@ -239,9 +240,9 @@ def prepare_problem(graph_path,settings,a4,water,grid,alternatives,cover,dem):
         for k in CASES:
             relevant=[row for row in raw if row["scenario"]==k]
             top10=rank10(relevant)
-            wet=src.read(src.descriptions.index(f"{k}_consensus_new")+1)
-            pre=src.read(src.descriptions.index(f"{k}_consensus_w0")+1)
-            event=src.read(src.descriptions.index(f"{k}_consensus_w1")+1)
+            prefix = f"{k}_consensus" if f"{k}_consensus_new" in src.descriptions else k
+            wet,pre,event = (src.read(src.descriptions.index(f"{prefix}_{band}")+1)
+                             for band in ("new","w0","w1"))
             dry=distance_transform_edt((wet==0)&(pre==0)&(event==0))*10
             for label,j in temps:
                 px,py=(~affine)*xy[j]

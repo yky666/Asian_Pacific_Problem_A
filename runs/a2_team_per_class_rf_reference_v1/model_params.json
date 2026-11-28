@@ -1,0 +1,16 @@
+{
+  "thresholds": {
+    "water": 0.6,
+    "cropland": 0.55,
+    "forest": 0.7,
+    "built": 0.65,
+    "bare": 0.6
+  },
+  "split_sizes": {
+    "train": 614,
+    "val": 136,
+    "test": 164
+  },
+  "seed": 42,
+  "per_tile_limit": 2000
+}

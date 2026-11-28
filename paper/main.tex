@@ -32,14 +32,13 @@ With optical band 4 zeroed, CNN MAE is 0.0733~km$^2$. The RGB+SAR
 random forest benchmark yields 0.123~km$^2$. In the matched
 \textbf{dual-stream P1 experiment}, public pretraining reduces MAE from
 0.0729 to 0.0623~km$^2$ and increases historical-water proxy false alarms.
-In the Liulan planning box, \textbf{three radar-consensus scenarios} estimate \textbf{2.09--14.88~km\boldmath$^2$} of
-new inundation within a \textbf{52.43~km\boldmath$^2$} common footprint. The scenarios imply
-different exposed populations and priority grids. In a supply exercise with
-\textbf{500~rations}, \textbf{holding stock at the original entrances} yields a worst shortfall
-of \textbf{2,491.99~rations}. \textbf{Prepositioning} can serve isolated grids, while inaccessible
-stock after transfer increases this shortfall. In the broad scenario
-the entrance plan delivers all 500 rations. Confirmed route access,
-storage and local delivery govern the case for prepositioning.
+The radar consensus covers \textbf{52.43~km\boldmath$^2$} of the Liulan box
+and \textbf{163.01~km\boldmath$^2$} after expansion. Under the same
+\textbf{500-ration} entrance stock, the broad-case shortfall rises
+from \textbf{2,491.99 to 12,945.99 rations}. The top-ten priorities
+also change as the footprint widens. The core prepositioning comparison
+shows how additional isolated grids can receive stock when access
+and local delivery are confirmed.
 \keywords{Flood mapping\quad Disaster assessment\quad Emergency supply distribution}
 \end{abstract}
 
@@ -254,11 +253,18 @@ The empty extreme-reference row limits what this figure establishes:
 validation estimates grade agreement for the represented classes, and
 the geographic check provides separate evidence on extreme cases.
 
+As a supplementary land-cover comparison, five class-specific RFs
+use WorldCover routing [17]. Their archived 164-tile test set matches
+the attachment holdout by tile ID. Recomputed from the archived
+predictions, pooled IoU is 0.445, tile area MAE is 0.0766 km$^2$ and
+aggregate area bias is $+13.36\%$ under that archive's area convention.
+This external-map configuration belongs to the A2 comparisons.
+
 \section{Problem 3: The Hengzhou Flood Event}
 \subsection{Observations, Alignment and Common Valid Footprint}
 The Liulan planning box spans $109.22^\circ$--$109.30^\circ$ E
-and $22.88^\circ$--$22.99^\circ$ N. It defines the common A3--A5
-assessment area. A wider radar analysis follows the surrounding corridors
+and $22.88^\circ$--$22.99^\circ$ N. It provides the core benchmark
+for a wider A3--A5 assessment. The expanded analysis follows the surrounding corridors
 and extends east toward Yunbiao, where published 7 July interpretations
 identify residual inundation outside the planning box [11].
 The optical baseline uses pre-event Sentinel-2 observations. Radar inputs
@@ -411,13 +417,13 @@ setting, the net gain is 21.43 km$^2$ and new inundation occupies
 inundation, 15.24 km$^2$ lies east of the original box.
 Figure~\ref{fig:a3-wider} shows the valid footprint and the
 excluded areas. These are regional radar scenario estimates, with the
-core planning box defining the population and dispatch calculations.
+population exposure, priority and dispatch evaluated on both footprints.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a3_expanded_coverage.png}
 \caption{Wider 7 July radar assessment. The dashed line encloses the
-Liulan planning box used for A4 and A5. Gray areas lack usable common
+Liulan planning box used for the core comparison. Gray areas lack usable common
 support after the terrain and observation screens.}
 \label{fig:a3-wider}
 \end{figure}
@@ -428,7 +434,8 @@ For each 1 km grid, the flood fraction uses the valid image area. We
 apportion WorldPop [7] cell counts by the share of each source cell intersecting
 new inundation, and intersect OpenStreetMap road segments [8] with the
 same footprint [9]. Under the central mask, the 100 m population product
-supports about 558 exposed residents over 1.0161 km$^2$ of new inundation.
+supports about 558 exposed residents over 1.0161 km$^2$ of new inundation
+in the core comparison.
 The road intersection is 3.918 km, with a further 15.104 km of mapped
 road in the imagery's unknown region. The 1 km population product yields
 about 1,150 supported exposed residents under the same mask. The strict
@@ -579,6 +586,28 @@ X579 was under repair on 7 July [12]. The X474 police restriction dates to
 exposed residents. No mapped road segment overlaps inundation within that grid.
 \end{figure}
 
+\subsection{Exposure and Priorities on the Wider Footprint}
+We apply the same grid origin, score weights, valid-area thresholds,
+WorldPop 100 m product and OpenStreetMap snapshot to the expanded
+footprint. Figure~\ref{fig:a4-expanded} shows the resulting scenario
+ranks. The wider domain contains 266.3044 km$^2$ with unknown flood status.
+Grid scores use observed area and supported population. Road exposure
+on observed pixels and road length in unknown areas are recorded
+separately. Table~\ref{tab:expanded-dispatch} compares exposure and
+dispatch across both footprints. The expanded area contains 89.60 km
+of mapped roads in unknown flood areas. Four eastern grids appear in
+all three expanded top-ten lists.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/a4_expanded_priorities.png}
+\caption{Expanded assessment by radar scenario. Numbers show the new
+top-ten ranks. Orange lines show estimated inundation overlap with
+mapped roads. Gray areas have unknown flood status. The dashed line
+marks the core Liulan box.}
+\label{fig:a4-expanded}
+\end{figure}
+
 \section{Problem 5: Emergency Supply Allocation}
 \subsection{Decision Time, Network and Inventory}
 We replay dispatch at 18:50 local time on 7 July. Each estimated exposed
@@ -716,6 +745,44 @@ checks [12,13].}
 Field teams should verify the route connections and travel times before release.
 \end{figure}
 
+\subsection{Fixed-Stock Dispatch on the Expanded Footprint}
+The comparison fixes the original-entrance stock at 284 rations at the
+west entrance and 216 at the southeast entrance. Both footprints use
+the same directed graph, 45-minute travel limit and 800 m maximum
+connector. In each scenario, the new grid demand and priority enter
+the existing recourse allocation. We compute top-ten coverage as rations
+delivered to the ten highest-ranked grids divided by their supported
+demand, with the ranking computed separately for each footprint.
+The main graph penalizes road samples of unknown flood status. A
+separate stress case closes eligible road segments at the archived
+unknown-share threshold. Missing population support is recorded outside
+the modelled ration-demand total.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Core and expanded results under the same 500-ration stock.
+Population is estimated exposure on WorldPop-supported cells. Road is
+potential flood overlap. Coverage uses supported ration demand.}
+\label{tab:expanded-dispatch}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Scenario & Scope & People & Road (km) & Coverage & Top ten & Gap (rations) \\
+\midrule
+\inputtablerows scope_dispatch_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{scope_dispatch_text}
+In the broad expanded case, the west entrance has no eligible route
+to a supported demand grid under the 45-minute and connector rules.
+Its 284 rations remain at the entrance and the southeast entrance
+dispatches 216 rations. This route constraint accounts for the loss of
+deliverable stock as the new inundation mask expands across the network.
+Closing eligible roads with high unknown shares reduces strict-case
+coverage from 24.18\% to 10.45\%, while the broad shortfall remains
+12,945.99 ration equivalents.
+
 \section{Sensitivity and Error Analysis}
 
 \paragraph{Reference error and validation.}
@@ -729,7 +796,7 @@ uncertainty, and independent labels drawn with a known probability
 sampling design would support a reference-based area estimate [10].
 
 \paragraph{Thresholds, coverage and event transfer.}
-The increase from 2.09 to 14.88 km$^2$ is about a factor of 7.13
+In the core box, the increase from 2.09 to 14.88 km$^2$ is about a factor of 7.13
 across the specified radar thresholds on fixed common support. The
 corresponding supported demand increases by a factor of about 20.2
 as the two inundation masks cover different population distributions. These ratios are conditional on the stated scenarios. The
@@ -786,6 +853,8 @@ road, 8 July 2026. \url{https://m.tv.gxnews.com.cn/article.php?id=21967374}.\par
 22 July 2026. \url{https://difang.neamco.com/gx/2026-07/22/content_38900154.htm}.\par
 \noindent [16] Guangxi Daily, Reopening of the Liulan--Zhenlong section of X579,
 12 July 2026. \url{https://v.gxnews.com.cn/a/21968872}.\par
+\noindent [17] Excellinor-ai, Per-class RF for new-inundation mapping,
+v1.0, commit 4c4d3b9, 2026. \url{https://github.com/Excellinor-ai/q1-per-class-rf}.\par
 \noindent [17] Zhou, C., Peng, C., and Zhang, C., Hydro-topographic
 organization of rapid flood evolution after a reservoir breach,
 Zenodo v2, 2026. \url{https://doi.org/10.5281/zenodo.21403922}.\par
