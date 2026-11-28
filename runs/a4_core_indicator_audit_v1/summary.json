@@ -1,0 +1,38 @@
+{
+  "input_sha256": {
+    "runs/a4_a5_hengzhou_expanded_v1/a4_grids_1000m.csv": "0f74c7b48bbb2d512083bd142bfcfa67c9b2bf002060acf918e1100d352bb052",
+    "runs/a2_ai_research_v1/frozen_before_candidate_test.json": "ab01ed5930300e39ce03db08e371d2d74c0627f71b2c82b6edc1e6b414addf2c"
+  },
+  "cutoffs_transferred_from_attachment": [
+    0.01848200149834156,
+    0.12716596573591232,
+    0.48441340774297714
+  ],
+  "weights": {
+    "archived_score": 0.8,
+    "flood_extent": 0.1,
+    "intensity_proxy": 0.1
+  },
+  "extent_cap_m2": 300000,
+  "tiers_are_sensitivity_only": true,
+  "scenarios": {
+    "strict": {
+      "eligible": 176,
+      "shared_top10": 10,
+      "grades_changed": 8,
+      "missing_population_units": 167
+    },
+    "central": {
+      "eligible": 176,
+      "shared_top10": 9,
+      "grades_changed": 30,
+      "missing_population_units": 175
+    },
+    "broad": {
+      "eligible": 176,
+      "shared_top10": 9,
+      "grades_changed": 12,
+      "missing_population_units": 176
+    }
+  }
+}

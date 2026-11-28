@@ -68,7 +68,7 @@ def prepare_replay(root):
     inbound += origin_link[[0, 2], None] * connector_rate
     inbound_best = inbound.min(axis=0)
     dry_all = np.ones(len(xy), dtype=bool)
-    data, networks, top_dists, cut_counts, road_states = {}, {}, {}, {}, {}
+    data, networks, top_dists, cut_counts, road_states, closure_reasons = {}, {}, {}, {}, {}, {}
     with rasterio.open(raster_path) as ds:
         band = lambda name: ds.read(ds.descriptions.index(name) + 1)
         frame = band("domain") == 1
@@ -92,6 +92,7 @@ def prepare_replay(root):
             dry_all &= eligible & np.isin(np.arange(len(xy)), np.unique(edges[usable]))
             networks[case] = stress
             road_states[case] = (weight, blocked)
+            closure_reasons[case] = dict(wet=flooded, unknown=unknown_closed, G80=g80)
             cut_counts[case] = {"closed_segments": int(blocked.sum()),
                                 "incident_to_failed_sites": int(failed_edges.sum())}
             records = [row for row in rank_rows if row["scenario"] == case]
@@ -109,7 +110,7 @@ def prepare_replay(root):
     paths = (graph_path, raster_path, ranks_path, east_path, cfg_path)
     routing = dict(roads=roads, xy=xy, ll=ll, ids=ids, edges=edges, starts=starts, ends=ends, keep=keep,
                    times=times, failed_edges=failed_edges, origins=origins, origin_link=origin_link,
-                   base=base, road_states=road_states, project=project)
+                   base=base, road_states=road_states, closure_reasons=closure_reasons, project=project)
     screen = (dry_all, inbound_best, top_dists, cut_counts)
     return paths, cfg, data, networks, routing, screen
 

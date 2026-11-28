@@ -1,0 +1,2 @@
+unit_id,rank,kind,osm_way,road_ref,road_minutes,total_minutes,in_original_limits
+utm49_1000_330_2533,5,single_segment_reopen_only,488119420,X474,5.604932215071699,7.044851431394178,True

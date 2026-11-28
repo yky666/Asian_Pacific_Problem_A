@@ -339,11 +339,11 @@ Agreement between sensors screens out some scene-specific detections,
 while unknown coverage and shared errors limit the interpretation.
 
 On the 45.6212 km$^2$ that also supports the optical inputs, the frozen P1
-estimates 1.5106 km$^2$ of new inundation with GF3B and 1.7354 km$^2$
-with AIRSAT-05 under the same input-mapping scenario. Their common
+estimates 1.5106 km$^2$ (3.31\%) of new inundation with GF3B and
+1.7354 km$^2$ (3.80\%) with AIRSAT-05 under the same input mapping. Their common
 prediction is 0.4050 km$^2$, of which 0.2166 km$^2$ intersects the
 4 July central water estimate. After removing this overlap, the common
-P1 estimate is 0.1884 km$^2$. The central radar-consensus result on this
+P1 estimate is 0.1884 km$^2$ (0.41\% of optical-valid support). The central radar-consensus result on this
 smaller valid region is 4.5482 km$^2$. Their spatial disagreement motivates
 carrying separate scenario masks into the downstream comparison.
 The three radar-consensus masks enter the primary
@@ -411,9 +411,8 @@ water rules, terrain screen and archived event thresholds add
 110.5807 km$^2$ of usable support around the planning box. The
 combined support covers 163.0109 of 429.3153 km$^2$ (38.0\%).
 Across the strict, central and broad settings the expanded estimates of
-new inundation are 12.64, 24.38 and 57.67 km$^2$. In the central
-setting, the net gain is 21.43 km$^2$ and new inundation occupies
-14.96\% of valid support. Of the additional 19.37 km$^2$ of central
+new inundation are 12.64, 24.38 and 57.67 km$^2$. Their net gains are 10.62, 21.43 and 55.38 km$^2$, and their new
+fractions of valid support are 7.75\%, 14.96\% and 35.38\%. Of the additional 19.37 km$^2$ of central
 inundation, 15.24 km$^2$ lies east of the original box.
 Figure~\ref{fig:a3-wider} shows the valid footprint and the
 excluded areas. These are regional radar scenario estimates, with the
@@ -613,6 +612,13 @@ mapped roads. Gray areas have unknown flood status. The dashed line
 marks the core Liulan box.}
 \label{fig:a4-expanded}
 \end{figure}
+
+An explicit core-indicator sensitivity assigns 80\% of each archived
+score to its original terms, 10\% to $\min(1,A_{ik}/0.30\,{\rm km}^2)$
+and 10\% to the normalized A2 intensity tier as a transferred proxy.
+It changes 8, 30 and 12 of 176 eligible grid grades and retains 10,
+9 and 9 of the original top ten, respectively. A5 holds the original
+priority sets fixed for the stock comparisons.
 
 \section{Problem 5: Emergency Supply Allocation}
 \subsection{Decision Time, Network and Inventory}
@@ -985,6 +991,13 @@ worst shortfall to 12,861.99 or 12,661.99 respectively. In the central
 flood, B alone reaches none of the top ten even at 500 rations.
 Appendix~\ref{app:backup-stress} documents the routes and stock checks.
 
+\paragraph{A third hub for the central priority gap.}
+Appended route checks show that all ten priority targets disconnect
+from B when A fails under the stressed central graph. With 175/175/150
+rations at A/B/C, C restores 7.64\% coverage of central top-ten demand in
+that state. The largest single-hub shortfall falls from 12,911.99 to
+12,853.59 ration equivalents. See Appendix~\ref{app:third-hub}.
+
 \section{Sensitivity and Error Analysis}
 
 \paragraph{Reference error and validation.}
@@ -1116,6 +1129,51 @@ candidate road nodes.
 the model. The lines stop at the road anchors. Facility ingress and
 unloading access require separate confirmation.}
 \label{fig:backup-feeders}
+\end{figure}
+\clearpage
+\section{Third-Hub Screening and the Central Access Gap}
+\label{app:third-hub}
+All ten default connectors are under 800~m, but their road nodes are
+unreachable from B after imposing the flood, unknown-road and site
+closures. Searching other road nodes within 800~m also gives zero
+feasible routes. The 60-minute/1,200~m sensitivity remains at zero. A
+minimum-reopening test identifies one wet X474 segment that would
+restore a 7.04-minute route from B to rank~5 if verified open. The
+modeled reopening is excluded from the dispatch comparison.
+
+Six nodes pass the third-site dry-area, separation, pre-event feeder
+and central priority reachability screens. Two 1~km cell
+representatives are tested with six stock splits and all single-site
+losses. C (109.339768$^\circ$ E, 22.923417$^\circ$ N) has a
+33.30-minute modeled west feeder before the flood closures. When A
+fails in the central scenario, C sends 150 rations to rank~7 in
+5.21 minutes. Advance stock receipt and usable storage are assumed.
+
+\begin{table}[!htbp]
+\small\centering
+\caption{Fixed-stock comparison with both original sites and unknown
+roads closed. Each plan cell gives worst gap over the three floods
+and strict/central/broad top-ten coverage in percent.}
+\label{tab:third-hub}
+\begin{tabular}{lrr}
+\toprule
+Additional cut & A/B: 250/250 & A/B/C: 175/175/150\\
+\midrule
+None & 12,661.99 / 27.07/12.74/10.62 & 12,678.59 / 32.80/16.56/10.62\\
+A & 12,911.99 / 7.97/0.00/4.92 & 12,853.59 / 19.43/7.64/4.92\\
+B & 12,911.99 / 19.10/12.74/5.70 & 12,853.59 / 24.83/16.56/5.70\\
+C & 12,661.99 / 27.07/12.74/10.62 & 12,811.99 / 21.34/8.92/10.62\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/a5_third_backup_routes.png}
+\caption{Central-scenario routes under A failure. C's active road path
+reaches rank~7. B's conditional path reaches rank~5 if the marked X474
+segment reopens. Dotted links show modeled end connectors.}
+\label{fig:third-hub-routes}
 \end{figure}
 \clearpage
 \section{Letter to the Local Emergency Management Authority}
