@@ -46,8 +46,11 @@ staffing and vehicle access before stocking. If one hub fails before
 departure, redirect only to the verified receiving capacity of the
 other site and retain the balance at staging. After receipt, release
 only stock that still has a verified outbound route. If A becomes unavailable, the central-scenario model identifies an
-additional candidate hub C with access to priority rank 7. Its use
-requires confirmed advance receipt, storage and onward access.
+additional candidate hub C with access to priority rank 7. Commit C
+stock after verifying a receiving bay, capacity, arrival and onward
+access. Otherwise, retain the 250/250 A/B plan before dispatch. Open
+the X474 option only after verifying the modeled segment and the
+rest of its route for the intended vehicle.
 Request separately routed resupply for remaining demand and record
 inaccessible stock at the site holding it.
 

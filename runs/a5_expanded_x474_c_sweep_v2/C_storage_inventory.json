@@ -1,0 +1,12 @@
+{
+  "source": "guangxi-260101.osm.pbf",
+  "pbf_sha256": "afc28a77aae060fe7bfa328edc903c5e7e9457c4ddf8794080a1b5b1c739f8bb",
+  "radius_m": 500,
+  "anchor_tags": {
+    "backup_c": {}
+  },
+  "nearby": {
+    "backup_c": []
+  },
+  "scope": "Mapped features only. No assessment of loading access, dry storage or available capacity."
+}

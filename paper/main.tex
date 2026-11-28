@@ -399,7 +399,9 @@ area within its support. Its earlier timing makes this evidence of
 earlier flooding in the disagreement zone.
 
 On 7 July, a separate Dianjian-1 and DP-15 study maps residual
-inundation along the Zhenlong River [11], while field reporting
+inundation along the Zhenlong River [11]. The published figure supplies
+spatial context; its source masks and support are not released with the
+article. Field reporting
 documents active flooding in Dongxu Village that morning [19]. These
 sources corroborate flooding at event scale. A co-temporal pixel-level
 reference over our common footprint is still unavailable.
@@ -467,8 +469,9 @@ R_{ik}=\sum_\ell {\rm length}(L_\ell\cap G_i\cap N_k).
 The facility register identifies Hengzhou People's Hospital and Xiaoyi
 No. 1 Junior Middle School. The school reported 156 evacuees received
 during the 7 July field visit [14]. The 6 July preparation target was
-about 1,000 places [15]. Available places at 18:50 and the road access
-to the site require time-matched records. Road exposure supplies the
+about 1,000 places [15]. A 7 July evening field report records over
+1,700 beds [22]. Available places at 18:50 and facility ingress
+require time-matched records. Road exposure supplies the
 quantitative infrastructure term in the 1 km planning grids.
 
 \begin{table}[htbp]
@@ -996,7 +999,10 @@ Appended route checks show that all ten priority targets disconnect
 from B when A fails under the stressed central graph. With 175/175/150
 rations at A/B/C, C restores 7.64\% coverage of central top-ten demand in
 that state. The largest single-hub shortfall falls from 12,911.99 to
-12,853.59 ration equivalents. See Appendix~\ref{app:third-hub}.
+12,853.59 ration equivalents. See Appendix~\ref{app:third-hub}. An expanded dose sweep selects 134
+rations at C by worst gap conditional on receipt; the two-hub
+fallback protects against an unconfirmed or failed receipt
+(Appendix~\ref{app:c-dose}).
 
 \section{Sensitivity and Error Analysis}
 
@@ -1082,6 +1088,12 @@ locations, July 2026.
 \noindent [21] Nanning Federation of Trade Unions, Field visit to the
 Hengzhou relief supply storage point, 10 July 2026.
 \url{https://www.nnzgh.org/xwzx/ghxw/nngh/2026-07-10/25216.html}, accessed 2026-11-29.\par
+\noindent [22] Guangxi Daily, Evening field report from Xiaoyi No.~1
+Junior Middle School, 7 July 2026.
+\newline\url{https://tv.gxnews.com.cn/staticpages/20260707/newgx6a4d1d2d-21967138.shtml}, accessed 2026-11-29.\par
+\noindent [23] Nanning Rural Revitalization Group, Hengzhou flood response and
+road clearance, 13 July 2026.
+\newline\url{https://nnxczxjt.com/portal/article/index.html?cid=1&id=284&mid=}.\par Accessed 2026-11-29.\par
 \normalsize
 \appendix
 \section{Software and Reproduction Materials}
@@ -1175,6 +1187,49 @@ reaches rank~7. B's conditional path reaches rank~5 if the marked X474
 segment reopens. Dotted links show modeled end connectors.}
 \label{fig:third-hub-routes}
 \end{figure}
+\clearpage
+\section{C Prepositioning and Conditional X474 Access}
+\label{app:c-dose}
+We sweep ten C quantities from 0 to 250, dividing the balance equally
+between A and B to within one ration. The southeast and eastern cuts
+and unknown-road closure rules remain in force. For each flood mask,
+we test either state of one 183~m X474 segment, A/B access states,
+and C receipt, no receipt, post-receipt road cuts and early redirection
+with or without a C road cut. All 900 cases retain 500 physical rations.
+The segment samples intersect modeled new water at 0.0\%, 42.1\% and
+78.9\% under strict, central and broad. The 10 July corridor restriction
+[13] and 13 July X474 clearance report [23] give later corridor evidence.
+Exact access at the decision time remains unknown.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/a5_x474_c_sweep.png}
+\caption{Fixed-stock C sweep. The left panel aggregates shortfalls over
+the three floods and A/B availability states. The right panel shows
+central top-ten coverage with A cut. The open state assumes that the
+selected X474 segment has been verified passable.}
+\label{fig:c-dose}
+\end{figure}
+
+With C received, 183/183/134 minimizes the tested worst gap at
+12,845.59 rations under either X474 state. The 125-ration option raises
+that gap by 4.40 rations; 150 at C raises it by 8.00. In the central A-cut
+case, the 134-ration plan gives 6.83\% top-ten coverage with X474 closed
+and 12.31\% with it open. Early 250/250 redirection gives 0.00\% and
+5.48\%, respectively. At 134, a later C receipt failure or outbound cut
+raises the worst gap to 12,978.99, with the batch held at staging or C.
+Early redirection has a worst gap of 12,911.99 when a later A or B loss
+is included.
+
+C is on a mapped residential road. Before the modeled closures, west
+and north feeder routes take 33.30 and 37.57 minutes. Neither feeder
+reaches C under any stressed network tested, including reopened X474.
+The 500~m mapped-site audit yields no storage feature. Confirm
+vehicle entry, authorized dry storage, capacity, batch receipt and
+onward access before committing stock. Use early A/B redirection if
+the checks are unresolved, conditional on both receiving sites.
+After commitment, record the unreceived or trapped stock at its actual
+location and allocate only from releasable stock.
 \clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}

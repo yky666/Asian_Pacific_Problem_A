@@ -1,5 +1,6 @@
 """Inventory mapped storage and industrial features near A5 candidate junctions."""
 import argparse
+import csv
 from hashlib import file_digest
 import json
 from pathlib import Path
@@ -13,16 +14,14 @@ RADIUS_M = 500
 
 
 def run(pbf, hubs_csv, output):
-    import csv
-
     with hubs_csv.open(newline="", encoding="utf8") as f:
-        hubs = {row["site"]: (float(row["lon"]), float(row["lat"])) for row in csv.DictReader(f)
-                if row["site"].startswith("backup_")}
+        rows = [row for row in csv.DictReader(f) if row["site"].startswith("backup_")]
+    hubs = {row["site"]: (float(row["lon"]), float(row["lat"])) for row in rows}
     project = Transformer.from_crs(4326, 32649, always_xy=True)
     points = {site: Point(project.transform(*ll)) for site, ll in hubs.items()}
     nearby = {site: [] for site in hubs}
     anchor_tags = {}
-    anchor_ids = {3154214015: "backup_a", 4804714848: "backup_b"}
+    anchor_ids = {int(row["osm_node"]): row["site"] for row in rows}
     for element in osmium.FileProcessor(pbf).with_locations():
         if element.is_node() and element.id in anchor_ids:
             anchor_tags[anchor_ids[element.id]] = dict(element.tags)
