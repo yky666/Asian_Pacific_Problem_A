@@ -1,0 +1,15 @@
+{
+  "city_search_bbox": [108.80, 22.13, 109.62, 23.50],
+  "reservoir_search_bbox": [109.22, 22.88, 109.30, 22.99],
+  "reservoir_search_bbox_source": "https://eslab.dgut.edu.cn/posts/guang-xi-heng-zhou-liu-lan-shui-ku-fa-sheng",
+  "windows_utc": {
+    "pre": "2026-06-14T16:00:00Z/2026-07-03T15:59:59Z",
+    "event": "2026-07-04T16:00:00Z/2026-07-09T15:59:59Z"
+  },
+  "cdse_search": "https://stac.dataspace.copernicus.eu/v1/search",
+  "worldpop_url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/CHN/v1/100m/constrained/chn_pop_2025_CN_100m_R2025A_v1.tif",
+  "osm_url": "https://download.geofabrik.de/asia/china/guangxi-260101.osm.pbf",
+  "ncdc_url": "https://www.ncdc.ac.cn/portal/emergency?eid=98e37958-f93c-457b-894b-8e042b731d38&lang=zh",
+  "noda_url": "https://noda.ac.cn/datasharing/theme/viewThemeById?id=ChinaSummerFloodData2026",
+  "boundaries_api": "https://www.geoboundaries.org/api/current/gbOpen/CHN/"
+}

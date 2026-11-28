@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.part
+data/raw/
+data/processed/
+runs/
+*.pth
+*.pt
+

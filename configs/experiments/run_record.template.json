@@ -1,0 +1,19 @@
+{
+  "run_id": null,
+  "question": null,
+  "git_commit": null,
+  "code_sha256_or_version_if_untracked": null,
+  "config_hash": null,
+  "dataset_manifest_hash": null,
+  "split_version": null,
+  "split_hash": null,
+  "seed": null,
+  "start_time": null,
+  "end_time": null,
+  "device": null,
+  "parameters": {},
+  "status": null,
+  "command": null,
+  "artifact_paths": [],
+  "failure_detail": null
+}

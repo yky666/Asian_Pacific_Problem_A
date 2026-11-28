@@ -1,0 +1,17 @@
+sample_id,landcover_proxy,row_start,row_end,col_start,col_end,visual_basis
+1183,rectilinear_fields,108,139,18,54,brown rectangular fields west of settlement
+1284,rectilinear_fields,5,28,47,77,pale field with straight boundaries
+1335,rectilinear_fields,190,216,45,66,rectangular fallow-looking parcel
+1233,rectilinear_fields,97,119,87,119,linear parcels west of bend
+1129,built_cluster,99,122,181,226,clustered bright roof-like objects and lanes
+1183,built_cluster,73,100,122,155,compact bright settlement-like texture
+1335,built_cluster,7,36,51,115,small clustered bright objects
+1284,built_cluster,170,207,204,241,dense bright blocks along streets
+1468,wooded_slopes,68,92,46,72,continuous green textured hillside
+1526,wooded_slopes,138,170,107,137,green irregular canopy-like slope
+1580,wooded_slopes,94,128,153,185,contiguous dark-green slope
+1894,wooded_slopes,158,190,99,133,wooded-looking slope west of valley
+1233,apparent_open_water,121,148,194,204,sinuous dark channel near bend
+1284,apparent_open_water,50,58,190,222,continuous dark channel on northern bend
+1894,apparent_open_water,44,56,108,129,smooth bounded pond-like surface
+1791,apparent_open_water,40,53,117,141,interior of smooth dark reach

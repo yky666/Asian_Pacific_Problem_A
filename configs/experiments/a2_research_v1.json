@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "epochs": 12,
+  "batch_size": 12,
+  "learning_rate": 0.001,
+  "channels": 16,
+  "area_weight": 0.75,
+  "adaptive_weight_gain": 1.5,
+  "minimum_grade_coverage": 0.9,
+  "grade_quantiles": [0.25, 0.50, 0.75],
+  "threshold_sensitivity_delta": 0.03,
+  "matched_validation_fn_m2": 11670478.17745879,
+  "baseline_high_fn_m2": 2082263.6834267601,
+  "arm_order": ["p0", "p1", "w1", "area1"]
+}

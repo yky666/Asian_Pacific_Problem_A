@@ -1,0 +1,6 @@
+{
+  "seeds": [42, 17, 73],
+  "arm_order": ["p1", "w1"],
+  "primary_arm": "w1",
+  "global_fn_max_relative_gap": 0.005
+}

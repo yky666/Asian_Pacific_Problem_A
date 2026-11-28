@@ -1,0 +1,13 @@
+{
+  "seeds": [42, 17, 73],
+  "arm_order": ["p0", "p1", "w1", "inside_only", "shore_only", "inside_high_only", "inside_high", "shore_low", "shore_high"],
+  "split_weight_arms": {
+    "inside_only": [1.5, 0.0],
+    "shore_only": [0.0, 1.5],
+    "inside_high_only": [3.0, 0.0],
+    "inside_high": [3.0, 1.5],
+    "shore_low": [1.5, 0.5],
+    "shore_high": [1.5, 3.0]
+  },
+  "global_fn_max_relative_gap": 0.005
+}

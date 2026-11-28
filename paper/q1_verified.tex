@@ -1,0 +1,134 @@
+\section{Problem 1: Image Processing and Inundation Mapping}
+
+\subsection{Attachment data and spatial separation}
+Problem 1 requires image preprocessing, a model for identifying inundated
+areas, and evaluation on independent samples. The attachment supplies
+1,000 triplets of pre-event optical imagery, post-event single-polarization
+SAR and a binary reference. The optical TIFF identifies its fourth channel
+as alpha. We use the three visible bands and retain the SAR values in
+their stored digital-number units. Label 1 is the official reference for
+evaluation. In four optical regions interpreted as apparent pre-event
+open water, 64 of 1,090 valid pixels carry label 1. This local check
+supports reporting area against the supplied reference with the label
+creation protocol unresolved.
+
+We bring RGB and SAR onto the reference grid and score only their common
+valid pixels. Cell area is calculated on the WGS84 ellipsoid. Sample 1038
+and other tiles with suspect geometry were excluded. The recorded
+spatial candidate has 614 training, 136 validation and 164 holdout tiles,
+with 86 exclusions including spatial buffers. We check union footprints
+in UTM 50N, geographical group membership, and exact optical and SAR
+content hashes across folds. A fresh check finds no intersections or
+cross-fold pairs within the 2 km buffer, and no shared optical/SAR pixel
+hashes. The holdout tests space-separated samples within the attachment.
+The nearest cross-fold footprint distances for train--validation,
+train--holdout, and validation--holdout are 4.149, 22.825, and
+2.074 km. These checks operate on the union of the three raster footprints
+for each tile.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/q1_three_panel.png}
+\caption{Pre-event optical image, post-event SAR and official reference.
+The annotated outlines identify the land--water transition for illustration.}
+\label{fig:a1-team-example}
+\end{figure}
+
+\subsection{Lee threshold and random forest}
+The Lee-style preprocessing combines the local $7\times7$ mean $m$ and
+the observed SAR intensity $I$ as $\hat I=m+w(I-m)$, with the weight
+derived from local variance and clipped to $[0,1]$. The threshold baseline
+labels $\hat I<50$ as positive. The threshold minimizes absolute
+aggregate area bias among the archived validation candidates.
+The pixelwise random forest uses $\hat I$, its $5\times5$ neighborhood
+mean and standard deviation, and pre-event R, G and B. It has 100 trees,
+depth capped at 20, balanced class weights, and seed 42. Training uses
+up to 2,000 valid pixels per tile (1,222,528 in total). The arithmetic
+mean of the tree scores is classified using the pre-specified threshold
+$p>0.5$. Write $\mu_h$ and $\sigma_h^2$ for masked moments in a window
+of width $h$. The implemented shrinkage and classification are
+\begin{equation}
+C^2=\frac{\sigma_7^2}{\mu_7^2+\epsilon},\quad
+w=\max\{0,\min(1,1-(C^2+\epsilon)^{-1})\},\quad
+\widehat y(x)=\mathbf 1\!\left\{\frac{1}{100}\sum_{b=1}^{100}p_b(x)>0.5\right\}.
+\end{equation}
+Here $p_b(x)$ is the class-1 score at the tree leaf. The Lee threshold
+is picked from DN levels 50 through 64 in increments of 2 by minimizing
+the absolute aggregate validation area bias. All fitting inputs are from
+Attachment 1.
+
+\subsection{Area error and spatial overlap}
+For tile $i$, reference area $A_i$ and estimated area $\hat A_i$ are
+computed on the same valid support. False-positive and false-negative
+areas satisfy
+\begin{equation}
+\hat A_i-A_i=A_{\mathrm{FP},i}-A_{\mathrm{FN},i}.
+\end{equation}
+We report $\mathrm{MAE}=n^{-1}\sum_i|\hat A_i-A_i|$,
+$\mathrm{WAPE}=\sum_i|\hat A_i-A_i|/\sum_iA_i$ and signed area bias
+$\sum_i(\hat A_i-A_i)/\sum_i A_i$. IoU is calculated from pooled
+pixel counts. The readback check [9] recomputes 600 rows from 300 stored
+GeoTIFFs and the original official labels.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Attachment-only results on 164 spatially separated holdout tiles.}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & IoU & Prec. & Recall & MAE & FP & FN & Bias & WAPE \\
+ & & & & \multicolumn{3}{c}{km$^2$} & \% & \% \\
+\midrule
+Lee threshold & 0.214 & 0.276 & 0.489 & 0.236 & 35.537 & 14.185 & $+76.89$ & 139.64 \\
+RGB+SAR RF & 0.386 & 0.466 & 0.690 & 0.123 & 21.883 & 8.601 & $+47.83$ & 72.44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pixel accuracy is 93.61\% for the Lee baseline and 96.08\% for RF.
+The holdout reference measures 27.770 km$^2$ and the RF estimates
+41.052 km$^2$, giving a signed error of $+13.282$ km$^2$. On the four
+tiles without positive reference pixels, the RF falsely flags 0.144
+km$^2$ and the Lee threshold 0.043 km$^2$. These tiles are summarized by
+FP area because their individual percentage errors have a zero denominator.
+
+\subsection{Land-cover diagnostics and key factors}
+Sixteen validation regions from the attachment RGB supply four
+illustrative groups. Rates are conditional on reference negatives
+for FP and reference positives for FN. Sample sizes and coverage
+make these diagnostics local to the selected regions.
+
+\begin{table}[htbp]
+\centering\small
+\caption{RF errors by RGB-interpreted validation region.}
+\begin{tabular}{lrrrr}
+\toprule
+Region type & Reference positives & FP pixels & FN pixels & FP / FN rate \\
+\midrule
+Apparent open water & 64 & 68 & 8 & 6.63\% / 12.50\% \\
+Built clusters & 22 & 8 & 16 & 0.16\% / 72.73\% \\
+Rectilinear fields & 56 & 10 & 10 & 0.33\% / 17.86\% \\
+Wooded slopes & 0 & 89 & 0 & 2.37\% / -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The validation SAR-only RF gives IoU 0.175 and MAE 0.622 km$^2$ per
+tile; the six-feature RF gives 0.444 and 0.116 km$^2$, respectively.
+Using 2,000, 4,000 and 8,000 pixels per tile raises IoU slightly
+(0.444, 0.447, 0.448), while area MAE rises from 0.116 to 0.118 and
+0.122 km$^2$. Those larger sampling budgets were evaluated on validation
+only. The reported holdout uses the archived 2,000-pixel configuration.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.93\linewidth]{../runs/a1_validation_study_v1/sampling_and_features.png}
+\caption{A1 validation sensitivity to the number of sampled training
+pixels and to the input features. Holdout settings remain fixed.}
+\label{fig:a1-ablation}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../runs/a1_validation_views_v1/validation_predictions.png}
+\caption{Attachment validation examples: pre-event RGB, post-event SAR, the official positive label, RF scores, and error masks.}
+\end{figure}

@@ -1,0 +1,26 @@
+sample_id,water_visible,row_start,row_end,col_start,col_end,basis
+1667,1,106,115,70,100,apparent open channel interior
+1711,1,209,232,224,247,apparent continuous lower-right water
+1975,1,218,242,212,246,apparent wide smooth lower-right water
+1986,1,111,138,70,88,apparent connected basin interior
+1055,1,30,37,99,121,apparent upper channel interior
+1217,1,79,89,122,151,apparent wide meander interior
+1325,1,129,147,107,124,apparent bright continuous stream
+1433,1,79,101,193,220,apparent enclosed water surface
+1433,1,152,179,65,85,apparent western basin interior
+1554,1,108,153,150,197,apparent broad open water
+1500,1,229,243,221,244,apparent downstream surface
+1601,0,44,71,92,121,rectilinear terrestrial field
+1656,0,55,84,118,143,rectilinear terrestrial field
+1612,0,54,74,167,187,buildings and lanes
+1766,0,27,49,115,140,vegetated rectangular parcels
+1001,0,127,159,152,184,rectilinear terrestrial mosaic
+1163,0,78,110,52,83,rectilinear terrestrial fields
+1379,0,135,153,133,151,settlement and roads
+1500,0,64,88,170,196,wooded texture
+1609,0,67,89,181,204,wooded hillslope
+1664,0,142,165,151,182,road and built structures
+1774,0,108,129,31,49,wooded hillslope
+1830,0,17,43,20,47,wooded hillslope
+1942,0,61,83,173,199,settlement and road
+2000,0,139,162,86,113,rectilinear terrestrial parcels

@@ -1,0 +1,19 @@
+{
+  "decision_time_beijing": "2026-07-07T18:50:00+08:00",
+  "demand_unit": "one-person 24-hour ration equivalent",
+  "ration_per_exposed_person": 1,
+  "main_supply_equivalents": 500,
+  "supply_budget_sensitivity_equivalents": [250, 1000],
+  "minutes_one_way_limit": 45,
+  "last_mile_snap_limit_m": 800,
+  "assumed_connector_speed_kmh": 8,
+  "supply_road_access_candidates": [
+    {"id":"west_ingress", "lon":109.1979271, "lat":22.9148739, "share":0.35},
+    {"id":"southeast_ingress", "lon":109.3740715, "lat":22.8577318, "share":0.35},
+    {"id":"north_ingress", "lon":109.2412717, "lat":23.0310030, "share":0.30}
+  ],
+  "g80_reported_corridor_proxy_bbox": [109.383,22.880,109.399,22.886],
+  "wet_edge_min_hit_length_m": 20,
+  "wet_edge_min_hit_share": 0.20,
+  "unknown_edge_stress_share": 0.35
+}

@@ -1,0 +1,629 @@
+\documentclass{apmcmthesis}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{pdflscape}
+\usepackage{url}
+\makeatletter
+\let\inputtablerows\@@input
+\makeatother
+
+\tihao{A}
+\baominghao{apmcm26307344}
+
+\begin{document}
+\pagestyle{frontmatterstyle}
+\begin{abstract}
+\begin{center}
+\textbf{Flood Mapping, Exposure Assessment, and Emergency Supply Planning in Hengzhou}
+\end{center}
+Flood extent determines which communities enter an emergency supply plan
+and which routes remain available. We link area-calibrated evaluation of
+flood maps to scenario-based exposure assessment and ration allocation.
+On 164 spatially separated held-out tiles, an attachment-only random forest
+raises IoU from 0.214 to 0.386 and reduces per-tile area MAE from
+0.236 to 0.123 km$^2$ relative to a Lee-filtered SAR threshold.
+An attachment-trained dual-stream P1 further reduces MAE to
+0.0733 km$^2$. A separate pretraining experiment reaches 0.0623 km$^2$
+and identifies a trade-off between area accuracy and historical-water
+false alarms.
+For Hengzhou, three radar-consensus scenarios estimate 2.09--14.88 km$^2$ of
+new inundation within a 52.43 km$^2$ common footprint. The scenarios imply
+different exposed populations and priority grids. In a supply exercise with
+500 rations, holding stock at the original entrances yields a worst shortfall
+of 2,491.99 rations. Prepositioning can serve isolated grids, while inaccessible
+stock after transfer increases this shortfall. Field confirmation of access,
+storage and local delivery is a condition for release.
+\keywords{Flood mapping\quad Disaster assessment\quad Emergency supply distribution}
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\section{Introduction}
+Information from the July 2026 Hengzhou flood supports two decisions:
+where to prioritize field checks and how to allocate relief supplies [1].
+An inundation map supports both when the valid observation footprint and
+the distinction between new and pre-existing water are carried forward.
+We evaluate area estimates on spatially separated attachment tiles,
+compare sensor interpretations over a common event footprint, and
+deliver scenario-specific demand, route costs and priority to the
+allocation model.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/a1_to_a5_handoff.png}
+\caption{Methods, validation and decision inputs from A1 through A5.
+The three radar-consensus scenarios drive the primary allocation.
+The paired P1 outputs provide a separate exposure comparison.}
+\label{fig:handoff}
+\end{figure}
+
+\input{q1_verified}
+
+\section{Problem 2: Multisource Fusion and Flood Intensity}
+\subsection{Fusion and public pretraining}
+The fused P1 experiment uses pre-event RGB, post-event SAR and auxiliary
+pre-event water evidence. A tree classifier fitted on RGB regions in the
+training fold supplies a visible-water score; a $5\times5$ minimum
+filter gives its interior component and the residual gives a shoreline
+feature. Separate convolutional RGB and SAR encoders feed a shared
+multiscale decoder with skip connections. The pixel objective adds
+masked, class-weighted binary cross-entropy to soft Dice loss [9]. We
+compare training on the attachment with
+pretraining on GEOID-Flood [2] followed by fine-tuning on the same attachment
+split. The pretraining run uses 4,572 eligible public tiles for two
+epochs and the comparison uses the same 12-epoch attachment schedule.
+The attachment
+validation fold supplies the cutoffs (0.94165 and 0.83332). Hengzhou imagery
+is held out from fitting and threshold selection. The 1,146-tile public holdout is
+evaluated separately. On the attachment, the intersection of historical
+WorldCover water and official label 0 provides a spatial proxy for
+existing-water false alarms.
+
+For probability $p_{ix}$, reference $y_{ix}$, valid mask $v_{ix}$ and
+positive weight $\omega$, the loss combines pooled valid-pixel
+cross-entropy and per-tile Dice loss:
+\begin{equation}
+\begin{split}
+\mathcal L &=
+\frac{\sum_{i,x}v_{ix}[-\omega y_{ix}\log p_{ix} -
+ (1-y_{ix})\log(1-p_{ix})]}{\sum_{i,x}v_{ix}}\\
+ &\quad+\frac{1}{n}\sum_i\left[
+ 1-\frac{2\sum_x v_{ix}p_{ix}y_{ix}+1}
+ {\sum_x v_{ix}(p_{ix}+y_{ix})+1}\right].
+\end{split}
+\end{equation}
+In validation ablations, each score-map cutoff is chosen to approach
+the RF 0.65 missed area of 11.6705 km$^2$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/a2_p1_architecture.png}
+\caption{Implemented P1 dual-stream network, skip connections and
+valid-pixel training objective. RGB and optical water evidence enter
+the optical stream; post-event SAR and the validity mask enter the radar
+stream [9].}
+\label{fig:p1-architecture}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{P1 attachment-holdout results. FP and FN are areas in km$^2$;
+the last two rows form the matched pretraining comparison.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Checkpoint & MAE (km$^2$/tile) & IoU & FP & FN \\
+\midrule
+\inputtablerows p1_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across the matched controls, pretraining reduces absolute area error on
+90 of 164 tiles and moves signed area error from $-1.711$ to $+0.095$ km$^2$.
+The proxy false-alarm fraction changes from 4.67\% to 6.73\% on the
+attachment holdout and from 15.61\% to 36.07\% on the public holdout.
+The first row represents the frozen checkpoint used in Hengzhou.
+The matched attachment-only control is a separate fit at the same
+operating cutoff.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/a2_paired_area_errors.png}
+\caption{Absolute area error for the same 164 attachment holdout tiles.
+Points below the diagonal favor public pretraining. The right panel
+shows the paired change in error, including the 74 tiles where error rose [9].}
+\label{fig:a2-paired-errors}
+\end{figure}
+
+\subsection{Hard tiles and matched-omission comparisons}
+The validation fold has four 34-tile groups determined by the A1 RF
+absolute area error. A score uncertainty proxy is the fraction of valid
+pixels within 0.05 of the RF 0.65 cutoff. In the highest area-error
+quartile, the RF, archived W1 fusion, and terrain/history HGB (seed 42)
+give MAEs of 0.1355, 0.0951 and 0.1064 km$^2$ per tile.
+In the highest uncertainty quartile their MAEs are 0.1418, 0.1246
+and 0.1242 km$^2$. The three-seed W1 retraining also checks whether
+the archived gain repeats under the same recipe.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Full validation fold at approximately matched missed area.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Runs & MAE (km$^2$/tile) & IoU & Bias & Grade agreement \\
+\midrule
+RF 0.65 & 1 & 0.0712 & 0.468 & $+2.7\%$ & 77.9\% \\
+Archived W1 & 1 & 0.0671 & 0.550 & $-17.8\%$ & 77.2\% \\
+W1 retraining & 3 & 0.0859 & 0.527 & $-12.3\%$ & 70.1\% \\
+Terrain/history HGB & 3 & 0.0692 & 0.490 & $-3.3\%$ & 75.0\% \\
+Spline GAM & 3 & 0.0696 & 0.435 & $+13.3\%$ & 72.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Land-cover routing and intensity}
+WorldCover 2021 [3] supplies a historical map for the land-cover routing
+experiment. A shared classifier supplies fallback scores outside the routed
+categories. The paired validation runs match overall missed area to about
+11.670 km$^2$ on 136 tiles and average three seeds. Keeping water and wetland
+separate recovers much of the fine grouping's area performance. For the
+map-routed comparison, the false-positive areas on tiles 1438 and 1074 fall
+from 0.916 and 0.612 km$^2$ with four groups to 0.277 and 0.344 km$^2$
+with five. Missed area on the high-FN group changes from 2.098 to 2.086
+km$^2$, and tile 1577 changes from 0.1656 to 0.1664 km$^2$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Historical map routing on the attachment validation fold, with matched missed area.}
+\begin{tabular}{lrrrr}
+\toprule
+Routing & FP (km$^2$) & MAE (km$^2$/tile) & IoU & Grade agreement \\
+\midrule
+Four groups, water and wetland merged & 16.552 & 0.0912 & 0.430 & 67.4\% \\
+Five groups, water and wetland separate & 13.832 & 0.0740 & 0.455 & 70.3\% \\
+Fine grouping & 13.536 & 0.0718 & 0.458 & 70.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For eligible attachment tiles, the fraction is $r=A_{\rm new}/A_{\rm tile}$,
+using positive area on the observed pixels and the full tile as denominator.
+Tile coverage must reach 90\%. The 25th, 50th and 75th percentiles of
+574 eligible training reference ratios are 1.8482\%, 12.7166\% and
+48.4413\%. Multiplying each by $A_{\rm tile}$ gives the equivalent area
+threshold. Positive fractions define general, relatively strong, strong,
+and extremely strong inundation. Exact cutoffs enter the higher class.
+Zero area is recorded separately.
+
+To test classification sensitivity, let $\underline A$ and $\overline A$
+be the smallest and largest mapped areas across cutoffs matching missed
+area at 95\%, 100\% and 105\% of the target. The attainable fraction
+interval spans $\underline A/A_{\rm tile}$ through
+$\min\{1,(\overline A+A_{\rm missing})/A_{\rm tile}\}$.
+This is a scenario envelope. Among 136 validation tiles, it crosses at
+least one boundary for 17 RF tiles, 6 archived W1 tiles, and 10 HGB tiles
+(seed 42). Reference grades contain 54, 71, 11, and 0 examples.
+In a separate four-fold geographic check within the training pool, RF and
+HGB recover 47 and 95 of 137 extremely strong reference tiles. The 19
+extreme tiles in one held-out geography are missed by both.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.91\linewidth]{../runs/a2_full_validation_v1_summary/grade_confusion.png}
+\caption{Validation intensity confusion for archived W1 and seed-42
+terrain/history HGB. Rows are reference classes and columns are predicted
+classes. The zero row records tiles with no reference-positive area.}
+\end{figure}
+
+\section{Problem 3: The Hengzhou Flood Event}
+\subsection{Observations, Alignment and Common Valid Footprint}
+The Liulan Reservoir study box spans $109.22^\circ$--$109.30^\circ$ E
+and $22.88^\circ$--$22.99^\circ$ N. It includes the reservoir and
+nearby corridor affected by the July flood.
+The optical baseline uses pre-event Sentinel-2 observations. Radar inputs
+include Sentinel-1D on 4 and 16 July [4], and GF3B and AIRSAT-05 on 7 July [5,6].
+We process the Sentinel-1D SAFE files in SNAP 14 with thermal-noise removal,
+$\sigma^0$ calibration and Range--Doppler terrain correction, using a 10 m
+UTM 49N grid and excluding layover and shadow. The two 7 July acquisitions
+use different frequencies, polarizations and viewing geometries. Their
+central acquisition times differ by about 3 h 47 min if the orbit-supported
+GF3B UTC interpretation is correct. Each image keeps its own DN calibration
+and threshold. The common support for the radar-consensus analysis covers
+52.4302 km$^2$ out of 99.9591 km$^2$.
+
+\subsection{Transfer of the A2 model}
+The two event replays [9] use the same archived attachment-trained P1
+checkpoint, optical water evidence, and cutoff of 0.941654. Each combines the pre-event
+Sentinel-2 mosaic with each 7 July SAR scene and retains the common
+input validity mask. The principal replay uses reflectance white point
+0.30 and scene-to-attachment quantile mapping of log SAR DN. The
+log-linear transform and white point 0.50 provide input sensitivities.
+Hengzhou has no role in model fitting or cutoff selection.
+
+\subsection{New Inundation, Net Change and Scenario Comparison}
+On the common support, let $W_0$ and $W_1$ be pre-event and event water.
+New inundation is $W_1\setminus W_0$, recession is $W_0\setminus W_1$,
+and net change is the difference between their areas. For the consensus
+scenarios, the event-water mask requires agreement between both 7 July
+radars under separately anchored thresholds.
+For each scenario, $A_{\rm new}=\sum_{x\in V}a_x
+\mathbf1\{x\in W_1\setminus W_0\}$ uses valid set $V$ and
+cell area $a_x$. The new fraction is $A_{\rm new}/\sum_{x\in V}a_x$.
+The strict, central and broad settings use 4 July VV/VH thresholds
+$(-19,-26)$, $(-17,-24)$ and $(-15,-22)$ dB, respectively.
+Event thresholds are sensor-specific log-DN quantiles 0.50, 0.65
+and 0.80 from the shared dark-water anchor.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Radar-consensus estimates over 52.4302 km$^2$ of common support.}
+\begin{tabular}{lrrrrr}
+\toprule
+Scenario & Initial water & New inundation & Recession & Net change & New share \\
+ & km$^2$ & km$^2$ & km$^2$ & km$^2$ & \\
+\midrule
+Strict & 2.1334 & 2.0853 & 1.5408 & 0.5445 & 3.98\% \\
+Central & 3.3362 & 5.0095 & 1.9560 & 3.0535 & 9.55\% \\
+Broad & 3.7609 & 14.8781 & 1.4318 & 13.4463 & 28.38\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the 45.6212 km$^2$ that also supports the optical inputs, the frozen P1
+estimates 1.5106 km$^2$ of new inundation with GF3B and 1.7354 km$^2$
+with AIRSAT-05 under the same input-mapping scenario. Their common
+prediction is 0.4050 km$^2$, of which 0.2166 km$^2$ intersects the
+4 July central water estimate. After removing this overlap, the common
+P1 estimate is 0.1884 km$^2$. The central radar-consensus result on this
+smaller valid region is 4.5482 km$^2$. Their spatial disagreement motivates
+carrying separate scenario masks into the downstream comparison.
+The 7 July evaluation reports cross-sensor agreement on the common footprint.
+Across the four archived input settings, the P1 two-scene overlap is
+0.2807--0.4351 km$^2$. The three radar-consensus masks enter the primary
+A4--A5 comparison because they share a fixed observation footprint and
+separate pre-existing water, new inundation and recession. The P1 masks
+provide a transfer check and a separate exposure sensitivity. A2's
+tile-scale grade cutoffs are not applied to this whole event box.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../runs/a3_hengzhou_water_balance_v1/a3_water_balance.png}
+\caption{Hengzhou water-change and observation support on the radar common footprint.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.64\linewidth]{figures/a3_p1_transfer.png}
+\caption{Frozen P1 detections on the paired sensor footprint using
+quantile mapping and white point 0.30, after excluding the central
+4 July estimated water mask. This transfer result complements the
+radar-derived masks used in the primary planning scenarios.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth]{figures/a3_p1_sensitivity.png}
+\caption{Frozen P1 under two SAR mappings and two optical white points
+on identical support, before the 4 July water exclusion [9].}
+\end{figure}
+
+\FloatBarrier
+\section{Problem 4: Spatial Disaster Assessment}
+\subsection{Exposure and Assessment Units}
+For each 1 km grid, the flood fraction uses the valid image area. We
+apportion WorldPop [7] cell counts by the share of each source cell intersecting
+new inundation, and intersect OpenStreetMap road segments [8] with the
+same footprint [9]. Under the central mask, the 100 m population product
+supports about 558 exposed residents over 1.0161 km$^2$ of new inundation.
+The road intersection is 3.918 km, with a further 15.104 km of mapped
+road in the imagery's unknown region. The 1 km population product yields
+about 1,150 supported exposed residents under the same mask. The strict
+and broad scenarios give approximately 148 and 2,992 exposed residents
+using the 100 m source. Facility coordinates and operational capacity
+are tracked separately because their event-time status is incomplete.
+
+Let $G_i$ be a grid, $N_k$ the new-inundation footprint and $V_k$
+the observation support in scenario $k$. The grid table reports
+$A_{ik}=|G_i\cap N_k|$, valid area $V_{ik}=|G_i\cap V_k|$, and
+$r_{ik}=A_{ik}/V_{ik}$ when $V_{ik}>0$. For population cells $P_m$
+with count $p_m$ and road segments $L_\ell$, the two exposure terms are
+\begin{equation}
+E_{ik}=\sum_{m\ {\rm supported}}p_m
+ \frac{|P_m\cap G_i\cap N_k|}{|P_m|},\qquad
+R_{ik}=\sum_\ell {\rm length}(L_\ell\cap G_i\cap N_k).
+\end{equation}
+The facility register identifies Hengzhou People's Hospital and a
+school used for evacuation in Xiaoyi. It records their unverified
+event-time access and capacity. Road exposure supplies the quantitative
+infrastructure term.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Scenario handoff from A3 new inundation to A4 exposure and
+A5 allocation. Five hundred ration equivalents are held at the original entrances.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Scenario & New area & Demand & Road & Delivered & Shortfall & Top ten \\
+ & km$^2$ & rations & km & rations & rations & coverage \\
+\midrule
+\inputtablerows scenario_chain_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+Under the separate P1 agreement mask, 0.1884 km$^2$ of new detections
+correspond to about nine supported exposed people and 0.207 km of
+potential road exposure. Its smaller footprint provides a sensitivity
+check alongside the three primary allocation cases.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/a3_to_a5_results.png}
+\caption{New inundation, supported demand and dispatch outcome for
+the same three radar scenarios [9].}
+\end{figure}
+
+\subsection{Severity and Priority Stability}
+For eligible units we scale the flood fraction, population exposure and
+road overlap by 0.30, 100 persons and 500 m and cap each normalized
+component at 1. Severity weights are $(0.50,0.30,0.20)$ and rescue
+priority weights are $(0.40,0.45,0.15)$. The severity boundaries are
+0.20, 0.40 and 0.65. Coverage of at least 30\% and a valid area of at
+least 0.10 km$^2$ are required. Of 117 one-kilometre grids, 64 meet
+the support rule. Population without source support is tested separately
+as a score uncertainty, using the maximum normalized population component
+in the upper-bound case. Only three keep the same severity grade across all
+scenarios, and one grid appears in all three top-ten priority lists.
+The strict-to-broad rank correlation is 0.275 at 1 km and 0.502 at 2 km.
+The normalized vector, severity and priority are
+\begin{equation}
+\begin{split}
+z_{ik}&=\left(\min(1,r_{ik}/0.30),\ \min(1,E_{ik}/100),\
+              \min(1,R_{ik}/500)\right),\\
+S_{ik}&=z_{ik}\cdot(0.50,0.30,0.20),\qquad
+P_{ik}=z_{ik}\cdot(0.40,0.45,0.15).
+\end{split}
+\end{equation}
+Absolute inundation area, observed-area
+fraction and severity are all reported. The score uses the fraction
+once to avoid counting extent twice at grid scale. At 1 km, the top-ten
+sets overlap in 9, 1 and 2 grids for strict--central, strict--broad and
+central--broad respectively.
+
+Figure~\ref{fig:a3-a4-overlay} brings the flood masks, the corresponding
+top-ten priorities and the intersecting road sections onto the same
+grid. Grid \texttt{utm49\_1000\_324\_2533} is the only grid in the top
+ten in all three scenarios. It ranks first in the strict and central
+scenarios and fourth in the broad scenario. The overlap along road
+X579 grows from 0.35 to 0.88 to 2.18 km across the three scenarios.
+Road X474 reaches 0.67 km of overlap in the broad scenario. These
+sections are candidates for road-status verification before dispatch.
+Figure~\ref{fig:a4-road-details} expands three of those locations at
+the same scale. Panel D shows the central scenario's first-ranked
+grid at UTM 324--325 km east and 2533--2534 km north. It contains
+0.3145 km$^2$ of mapped new inundation and approximately 56 supported
+exposed residents. The mapped road overlap within that grid is 0.00 km;
+the high priority reflects its flood and population terms. Panels E
+and F focus on portions of X579 and X474 in the broad scenario, near
+grids ranked first and fifth, respectively. The 2.18 km and 0.67 km
+overlap figures are scenario totals for those roads across the
+study area. The detail panels show a subset of those lengths.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/a4_scenario_grids.png}
+\caption{Severity and top-ten priority under the three masks. Coordinates
+are UTM 49N. Scores apply to each grid's valid observed portion.}
+\label{fig:a4-grid}
+\end{figure}
+
+\FloatBarrier
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=.97\linewidth,height=.84\textheight,keepaspectratio]{figures/a3_a4_rescue_overlay.png}
+\caption{New inundation, OSM roads and rescue-priority grids on identical
+extents [8] [9]. Purple numbers are priority ranks among the 1 km grids
+(1 is highest). Orange marks the road sections that intersect new
+inundation in the corresponding scenario. The road layer shows
+potential exposure; the separate travel model applies its own
+network and passability constraints.}
+\label{fig:a3-a4-overlay}
+\end{figure}
+\end{landscape}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/a4_priority_road_details.png}
+\caption{Equal-scale details of windows D--F marked in
+Figure~\ref{fig:a3-a4-overlay}. D shows the grid appearing in all three
+top-ten lists. E and F show the mapped overlap on X579 and X474,
+respectively. Purple outlines locate the selected assessment grids,
+while orange highlights road sections intersecting mapped new
+inundation [8] [9].}
+\label{fig:a4-road-details}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/a4_priority_road_comparison.png}
+\caption{Sensitivity of the three selected grids and two road corridors.
+Ranks refer to the grid outlined in each detail panel. Road lengths
+include all intersecting segments along the named corridor in the
+study area [8] [9].}
+\label{fig:a4-road-comparison}
+\end{figure}
+\FloatBarrier
+
+\section{Problem 5: Emergency Supply Allocation}
+\subsection{Decision Time, Network and Inventory}
+We replay dispatch at 18:50 local time on 7 July. Each estimated exposed
+resident supported by the population grid contributes one daily ration
+equivalent to demand. The 500-ration budget, supply locations, assumed
+road speeds and flood-related restrictions define a planning scenario.
+The directed graph contains 10,978 nodes and 11,176 segments. A feasible
+route meets the 45 min one-way limit and the 800 m last-mile connection
+limit. With stock fixed before the flooding scenario resolves, dispatch
+flows are allowed to vary by scenario. Outbound flow at each depot is
+bounded by releasable stock and inbound flow to each grid by supported
+demand. The archived replay [9] first maximizes minimum overall coverage,
+then favors the top-ten priorities and reduces transport cost.
+The network is evaluated separately for each $N_k$ and $V_k$. In the
+flood-closure comparison, an eligible road segment is treated as
+obstructed when at least 20 m and 20\% of that segment intersect the
+scenario inundation mask. Bridges and the separately identified G80
+corridor follow the archived scenario rules. With graph travel time
+$T^{(k)}_{ji}$ and final connection length $h_i$, the ordinary
+route condition is $h_i\le800$ m and
+$T^{(k)}_{ji}+60h_i/8000\le45$ min.
+We set $d_i^{(k)}=E_{ik}$ with one ration equivalent per supported
+person, and use the A4 ranking in the priority objective.
+
+With a fixed physical stock $s_j$ at site $j$, unavailable quantity
+$\ell_j^{(k)}$ in scenario $k$ and feasible routes $E_k$, the dispatch
+amounts $x_{ji}^{(k)}$ obey
+\begin{equation}
+\sum_j s_j=500,\quad
+\sum_i x_{ji}^{(k)}\le s_j-\ell_j^{(k)},\quad
+\sum_j x_{ji}^{(k)}\le d_i^{(k)},\quad
+x_{ji}^{(k)}=0\ \text{if }(j,i)\notin E_k.
+\end{equation}
+The worst coverage objective maximizes
+$\min_k\left\{\sum_{j,i}x_{ji}^{(k)} / \sum_i d_i^{(k)}\right\}$.
+The worst shortfall is reported in rations as
+$\max_k\left\{\sum_i d_i^{(k)}-\sum_{j,i}x_{ji}^{(k)}\right\}$.
+An auxiliary variable $z$ linearizes the worst coverage objective
+through $\sum_{ji}x_{ji}^{(k)}\ge z\sum_i d_i^{(k)}$ for each $k$.
+After optimizing $z$, the replay locks the previous objective bounds
+and favors worst and average top-ten coverage, the numbers of fully
+served top-ten grids, overall mean coverage, and shorter travel.
+Fixed stock levels make each allocation conditional on the stock
+strategy, while the allocation varies by scenario.
+
+\subsection{Scenario Comparison and Fallback}
+Holding 284 rations at the western entrance and 216 at the southeast
+entrance yields shortfalls of 56.70,
+213.73 and 2,491.99 rations in the strict, central and broad scenarios.
+Ration coverage among the ten most urgent grids is 62.89\%, 37.00\%
+and 28.26\%. Across 31 stock and loss combinations the broad scenario
+sets the worst total shortfall. Successful prepositioning can deliver
+to additional isolated grids within the same inventory budget. With
+150 rations transferred, loss of 38, 75 or 150 rations increases
+the worst shortfall to 2,529.99, 2,566.99 or 2,641.99.
+At 0\%, 25\% and 50\% assumed loss, the smallest tested batches
+that deliver to at least two otherwise unreachable grids are
+75, 100 and 150 rations, respectively.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Coverage by policy under flood-related road closures and a 500-ration budget.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Strict & Central & Broad & Worst gap (rations) \\
+\midrule
+Reroute with original inventory & 63.59\% & 62.34\% & 11.70\% & 2,641.99 \\
+Original entrance redistribution & 61.77\% & 61.71\% & 16.71\% & 2,491.99 \\
+Two temporary sites, fixed stock & 81.90\% & 71.99\% & 14.20\% & 2,566.99 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the broad case with the original inventory, about 2,442.79 ration
+equivalents of demand lie beyond the road constraints. The exclusive
+cause tally assigns 354.60 to connection distances beyond 800 m,
+2,088.19 to loss of road connectivity after accounting for the connector
+limit, and zero solely to the 45-minute cap. This explains why a
+longer travel window alone gives little benefit in this comparison.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/a5_stock_tradeoff.png}
+\caption{Prepositioning in the broad scenario. Panel A gives the increase
+in unmet demand relative to 2,491.99 rations without transfer. Line labels
+give the assumed trapped share. Panel B counts grids that receive supply
+and were unreachable from the original entrances.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth]{figures/a5_route_examples.png}
+\caption{Archived route examples under the central and broad flood
+scenarios, with the road network and new-inundation estimate in the same
+projection. Labels report modelled travel including last-mile connectors.
+The temporary-site examples assume stock is available at departure [9].}
+\label{fig:a5-routes}
+\end{figure}
+
+\FloatBarrier
+\subsubsection{Dispatch and fallback protocol}
+\noindent
+\begin{minipage}{\linewidth}
+\captionof{table}{Operational decisions for a proposed temporary transfer.}
+\label{tab:dispatch-protocol}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.15\linewidth}p{.29\linewidth}X@{}}
+\toprule
+Stage & Evidence to verify & Dispatch decision \\
+\midrule
+Before departure & A target grid needs supply; access, receiving staff,
+and onward delivery are confirmed. & Release the smallest batch that can
+meet the stated need. Keep stock at the original entrances if any condition
+remains unresolved. \\
+\addlinespace
+On arrival & The receiving team confirms how many rations can be distributed
+safely. & Dispatch from the releasable quantity. Record unavailable stock as
+withheld when rescheduling deliveries. \\
+\addlinespace
+If access changes & The latest road report and stock receipt confirm
+which deliveries remain feasible. & Reallocate stock from usable entrances
+and update unmet demand by grid. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+\clearpage
+\subsection{Letter to the Local Emergency Management Authority}
+\input{recommendation_letter}
+\clearpage
+
+\section{Conclusion}
+The attachment experiments establish a spatially separated area-error
+benchmark and demonstrate how optical input, land-cover routing and
+public pretraining affect missed and falsely mapped area. Hengzhou
+transfer widens the evidence base through support-matched comparison
+of two SAR scenes and a pre-event water estimate. Across flood masks,
+changes in the location of inundation shift grid priorities and route
+availability. With fixed stock, the planning comparison quantifies
+the extra isolated grids that prepositioning can serve and the
+corresponding exposure to inventory loss.
+
+\section{References}
+\small
+\noindent [1] APMCM Organizing Committee, 2026 APMCM Problem A and Attachment 1, 2026.\par
+\noindent [2] LINKS, GEOID-Flood dataset, \url{https://huggingface.co/datasets/links-ads/geoid-flood}, accessed 2026-11-28.\par
+\noindent [3] European Space Agency, ESA WorldCover 2021, v200, \url{https://esa-worldcover.org/en}, accessed 2026-11-28.\par
+\noindent [4] Copernicus Data Space Ecosystem, Sentinel product catalogue, \url{https://dataspace.copernicus.eu/}, accessed 2026-11-28.\par
+\noindent [5] National Cryosphere Desert Data Center, Liulan Reservoir flood response imagery, GF3B acquisition of 7 July 2026, local product metadata.\par
+\noindent [6] Dongguan University of Technology, Liulan Reservoir AIRSAT-05 acquisition, \url{https://eslab.dgut.edu.cn/posts/guang-xi-heng-zhou-liu-lan-shui-ku-fa-sheng}, accessed 2026-11-28.\par
+\noindent [7] WorldPop, Gridded Population Estimates, \url{https://www.worldpop.org/}, accessed 2026-11-28.\par
+\noindent [8] OpenStreetMap contributors, Map data, \url{https://www.openstreetmap.org/copyright}, 2026-11-28.\par
+\noindent [9] OpenAI Codex, desktop client 26.1117.4957.0 and GPT-6 family,
+OpenAI, 2026-11-26--2026-11-28.\par
+\normalsize
+\appendix
+\section{Software and Reproduction Materials}
+The A1 archive was produced with Python, scikit-learn, NumPy, SciPy and
+Rasterio. Its manifest, split, cutoffs, prediction GeoTIFFs and per-tile CSV
+allow the reported metrics to be read back and recomputed. SNAP 14 and
+Rasterio provide the radar and geospatial processing; SciPy records the
+planning solver. The associated source paths and evidence tables are
+indexed in the project handoff. The accompanying reproducibility package
+contains the result tables, raster masks, code, and numerical verification
+entry point. OpenAI Codex [9] contributed to data and experiment
+engineering, computation checks, figures, and manuscript drafting in
+Sections II--VI. The separate AI use statement records these contributions.
+\end{document}

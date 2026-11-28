@@ -1,0 +1,34 @@
+{
+  "k2": {
+    "water and wetlands": [80, 90],
+    "land cover": [10, 20, 30, 40, 50]
+  },
+  "k3": {
+    "permanent water": [80],
+    "herbaceous wetland": [90],
+    "land cover": [10, 20, 30, 40, 50]
+  },
+  "k4_water_split": {
+    "permanent water": [80],
+    "herbaceous wetland": [90],
+    "vegetated land": [10, 20, 30, 40],
+    "built-up": [50]
+  },
+  "k6": {
+    "permanent water": [80],
+    "herbaceous wetland": [90],
+    "tree and shrub cover": [10, 20],
+    "grassland": [30],
+    "cropland": [40],
+    "built-up": [50]
+  },
+  "k7": {
+    "permanent water": [80],
+    "herbaceous wetland": [90],
+    "tree and shrub cover": [10, 20],
+    "grassland": [30],
+    "cropland": [40],
+    "built-up": [50],
+    "bare or sparse vegetation": [60]
+  }
+}

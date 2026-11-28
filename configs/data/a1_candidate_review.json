@@ -1,0 +1,8 @@
+{
+  "buffer_m": 2000,
+  "coarse_component_distance_m": 5000,
+  "registration_ids": [1037, 1038, 1093],
+  "label_review_ids": [1601, 1612, 1656, 1667, 1711, 1755, 1766, 1810, 1821, 1865, 1876, 1920, 1931, 1975, 1986],
+  "label_grid_spacing_outlier_relative": 0.01,
+  "nontrivial_identical_label_exclude_ids": [1819, 1980]
+}

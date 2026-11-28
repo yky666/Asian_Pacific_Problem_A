@@ -1,0 +1,23 @@
+sample_id,water_visible,row_start,row_end,col_start,col_end,basis
+1667,1,72,80,110,132,continuous dark upper meander
+1711,1,105,125,112,125,dark central channel
+1711,1,145,170,110,121,dark narrow central channel
+1217,1,177,187,122,139,dark connected oxbow interior
+1217,1,183,196,134,147,dark connected oxbow interior
+1163,1,208,215,63,84,dark narrow lower meander
+1163,1,191,199,130,139,dark curved channel near lower center
+1433,1,100,117,82,97,dark connected western basin
+1433,1,175,189,54,70,dark western basin
+1433,1,86,103,184,206,dark eastern basin
+1055,1,24,30,81,96,shaded upper channel interior
+1325,1,11,19,56,82,dark upper lake interior
+1942,1,152,161,47,56,dark diagonal visible channel
+2000,1,205,213,154,174,smooth river interior
+1500,0,65,84,178,196,dark textured wooded area
+1609,0,67,85,187,204,dark wooded hillslope
+1664,0,34,53,66,87,dark textured woodland
+1774,0,151,168,124,139,dark wooded patch
+1830,0,29,60,38,67,shadowed textured canopy
+1766,0,193,211,87,105,shadowed wooded parcels
+1656,0,50,66,110,129,dark rectilinear field
+1612,0,159,173,187,202,dark textured mixed urban vegetation
