@@ -1,0 +1,38 @@
+{
+  "status": "COMPLETED",
+  "started_at_utc": "2026-11-28T13:57:45.451185+00:00",
+  "split_sha256": "15222a3667aaa440958458db9b4ec900016b612ef864015051547cf4619981fc",
+  "manifest_sha256": "bc8433e0b420ba35556ad5cd6be0924fbfa240434db5f56b6d79ee4b66fe8843",
+  "code_sha256": "011b678d8544dd1e31d32495da37cbe6fd51781380378effbacbd27abc635c6d",
+  "split_version": "candidate_A_within_regions_v1_unlocked",
+  "split_sizes": {
+    "train": 614,
+    "val": 136,
+    "test": 164,
+    "excluded": 86
+  },
+  "channels": [
+    "optical_1",
+    "optical_2",
+    "optical_3",
+    "zeroed_optical_4",
+    "post_sar_hh"
+  ],
+  "drop_band4": true,
+  "band_4": "Zeroed for matched RGB+SAR ablation",
+  "optical_mask": "All four optical DN equal to zero; TIFF alpha validity bypassed",
+  "radiometry": "Input DN / 255; invalid values filled with 0; no external data or weights",
+  "label": "Official label 1; permanent-water labeling protocol unavailable",
+  "model": "Early-fusion encoder-decoder using A2 research_torch convolution blocks and masked BCE + Dice",
+  "epochs": 20,
+  "batch_size": 12,
+  "seed": 42,
+  "width": 16,
+  "learning_rate": 0.001,
+  "checkpoint_selection": "Minimum masked validation BCE + Dice",
+  "completed_at_utc": "2026-11-28T13:58:36.016672+00:00",
+  "elapsed_seconds": 50.565487,
+  "model_sha256": "0142a0d16f6ddf3ca2f9c38c45cfaa7d138e77dfdd406e61aae89d7a2846961d",
+  "threshold": 0.725,
+  "evaluation_code_sha256": "011b678d8544dd1e31d32495da37cbe6fd51781380378effbacbd27abc635c6d"
+}

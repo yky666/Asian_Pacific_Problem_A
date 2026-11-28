@@ -8,7 +8,9 @@
 
 The primary method is a [five-channel CNN](src/a1/train_cnn_band4.py) trained on Attachment 1. It uses four pre-event optical channels and post-event SAR. The fourth optical band is treated as putative NIR, with its wavelength awaiting confirmation from the original product metadata.
 
-The [RGB+SAR random forest](src/a1/replay_team_rf.py) remains a benchmark alongside the Lee threshold. On the same 164 spatially held-out tiles and valid pixels, CNN versus RF gives IoU 0.5343 versus 0.3856 and per-tile area MAE 0.0637 versus 0.1227 km². The [run summary](runs/a1_candidate_A_cnn_band4_v1/summary.json) includes validation and holdout metrics.
+The [random forest](src/a1/replay_team_rf.py) remains a benchmark alongside the Lee threshold. With all four optical bands and SAR, CNN versus RF gives IoU 0.5343 versus 0.3976 and area MAE 0.0637 versus 0.1243 km² on the same 164 spatially held-out tiles. The [matched band-4 comparison](runs/a1_band4_comparison_v1/summary.json) includes both models with and without the fourth optical band.
+
+The [Hengzhou cross-check](runs/a3_a4_hengzhou_evidence_v1/summary.json) compares the A3 masks with published SAR evidence and follows the disagreement into A4 rescue priorities.
 
 Run the following twice from `paper/` to compile the manuscript:
 

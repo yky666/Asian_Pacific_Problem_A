@@ -64,7 +64,7 @@ def cell_areas(label):
     return np.broadcast_to(np.asarray(row_areas)[:, None], label.shape)
 
 
-def load(row, metadata):
+def load(row, metadata, *, include_band4=False):
     source = {role: checked_path(row, metadata, role) for role in ("optical", "sar", "label")}
     with rasterio.open(source["label"]) as ref, rasterio.open(source["optical"]) as opt, rasterio.open(source["sar"]) as sar:
         rgb, valid_rgb = on_label_grid(opt, ref, [1, 2, 3])
@@ -75,7 +75,13 @@ def load(row, metadata):
             raise ValueError(f"Invalid official target or empty support: {row['sample_id']}")
         profile = dict(driver="GTiff", width=ref.width, height=ref.height, crs=ref.crs,
                        transform=ref.transform, dtype="float32", nodata=np.nan, compress="deflate")
-        return features(rgb, radar[0], valid_sar), target.astype(bool), valid, cell_areas(ref), profile
+        x = features(rgb, radar[0], valid_sar)
+        if include_band4:
+            band4, band4_valid = on_label_grid(opt, ref, [4])
+            if not band4_valid[valid].all():
+                raise ValueError(f"Missing band 4 on RF support: {row['sample_id']}")
+            x = np.concatenate((x, band4))
+        return x, target.astype(bool), valid, cell_areas(ref), profile
 
 
 def measure(sample, split, model, prediction, label, valid, area):
@@ -111,7 +117,8 @@ def save(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def run(audit, split_path, output, jobs):
+def run(audit, split_path, output, jobs, *, include_band4=False):
+    feature_names = (*FEATURES, "optical_4_putative_nir") if include_band4 else FEATURES
     manifest_path = audit / "manifest.csv"
     if json.loads((audit / "attachment_audit.json").read_bytes())["archive_sha256"] != OFFICIAL_ARCHIVE_SHA256:
         raise ValueError("Expected official Attachment 1 audit")
@@ -133,7 +140,7 @@ def run(audit, split_path, output, jobs):
                   manifest_sha256=digest(manifest_path), split_sha256=digest(split_path),
                   code_sha256=digest(__file__), split_version=next(iter(split.values()))["split_version"],
                   split_sizes={s: len(ids) for s, ids in ids_for.items()},
-                  rf_features=FEATURES, rf_parameters=PARAMETERS, rf_threshold=RF_THRESHOLD,
+                  rf_features=feature_names, rf_parameters=PARAMETERS, rf_threshold=RF_THRESHOLD,
                   sample_cap_per_train_tile=2000, workers=jobs, baseline_validation_candidates=THRESHOLDS,
                   labels="Official 0/1; semantics UNKNOWN", permanent_water_mask="none supplied",
                   area="WGS84 ellipsoidal cell areas, common valid domain, per-tile aggregation",
@@ -143,16 +150,16 @@ def run(audit, split_path, output, jobs):
     rng = np.random.default_rng(SEED)
     x_train, y_train = [], []
     for sid in ids_for["train"]:
-        x, y, valid, _, _ = load(manifest[sid], metadata[sid])
+        x, y, valid, _, _ = load(manifest[sid], metadata[sid], include_band4=include_band4)
         flat = np.flatnonzero(valid)
         sampled = rng.choice(flat, min(2000, len(flat)), replace=False)
-        x_train.append(x.reshape(len(FEATURES), -1)[:, sampled].T)
+        x_train.append(x.reshape(len(feature_names), -1)[:, sampled].T)
         y_train.append(y.ravel()[sampled])
     forest = RandomForestClassifier(**PARAMETERS, n_jobs=jobs)
     weights, target = np.concatenate(x_train), np.concatenate(y_train)
     print(f"RF fit begins: {len(target)} pixels on {len(x_train)} training tiles", flush=True)
     forest.fit(weights, target)
-    model = output / "rf_rgb_sar.joblib"
+    model = output / ("rf_rgb_band4_sar.joblib" if include_band4 else "rf_rgb_sar.joblib")
     joblib.dump(forest, model, compress=3)
     print("RF fit completed", flush=True)
     baseline_areas = {t: [0.0, 0.0] for t in THRESHOLDS}
@@ -173,7 +180,7 @@ def run(audit, split_path, output, jobs):
         dest = output / suffix
         dest.mkdir()
         for sid in ids_for[suffix]:
-            x, y, valid, area, profile = load(manifest[sid], metadata[sid])
+            x, y, valid, area, profile = load(manifest[sid], metadata[sid], include_band4=include_band4)
             prob = np.full(y.shape, np.nan, dtype="float32")
             prob[valid] = forest.predict_proba(x[:, valid].T)[:, 1]
             pred_rf, pred_lee = prob > RF_THRESHOLD, x[0] < baseline
@@ -203,5 +210,7 @@ if __name__ == "__main__":
     parser.add_argument("split", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--jobs", type=int, default=6)
+    parser.add_argument("--include-band4", action="store_true",
+                        help="Add the original fourth optical band while keeping the archived RF setup")
     args = parser.parse_args()
-    run(args.audit, args.split, args.output, args.jobs)
+    run(args.audit, args.split, args.output, args.jobs, include_band4=args.include_band4)

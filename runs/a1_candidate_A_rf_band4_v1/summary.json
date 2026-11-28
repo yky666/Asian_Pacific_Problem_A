@@ -1,0 +1,74 @@
+{
+  "val": {
+    "lee": {
+      "tiles": 136,
+      "tp": 226582,
+      "fp": 964145,
+      "fn": 213069,
+      "iou": 0.16140664313048333,
+      "precision": 0.1902887899577317,
+      "recall": 0.5153678713343084,
+      "label_m2": 33041148.824290644,
+      "prediction_m2": 89266333.78749976,
+      "signed_relative_area_bias": 1.7016716114263686,
+      "mae_per_tile_m2": 531694.2341626204,
+      "macro_absolute_relative_error_nonzero": 5.343960727391325,
+      "zero_positive_tiles": 0,
+      "fp_m2_on_zero_positive": 0,
+      "common_coverage": 0.9989631322899263
+    },
+    "rf": {
+      "tiles": 136,
+      "tp": 330399,
+      "fp": 276333,
+      "fn": 109252,
+      "iou": 0.4614614293056828,
+      "precision": 0.5445550918692272,
+      "recall": 0.7515028966157248,
+      "label_m2": 33041148.824290644,
+      "prediction_m2": 45546409.44497086,
+      "signed_relative_area_bias": 0.3784753577177923,
+      "mae_per_tile_m2": 113767.96927330649,
+      "macro_absolute_relative_error_nonzero": 1.2422905218972884,
+      "zero_positive_tiles": 0,
+      "fp_m2_on_zero_positive": 0,
+      "common_coverage": 0.9989631322899263
+    }
+  },
+  "test": {
+    "lee": {
+      "tiles": 164,
+      "tp": 180856,
+      "fp": 474194,
+      "fn": 188862,
+      "iou": 0.21430670496449866,
+      "precision": 0.27609495458361955,
+      "recall": 0.48917282902103765,
+      "label_m2": 27769813.002171367,
+      "prediction_m2": 49121264.547473446,
+      "signed_relative_area_bias": 0.7688727159823718,
+      "mae_per_tile_m2": 236444.37787122506,
+      "macro_absolute_relative_error_nonzero": 6.31715570440408,
+      "zero_positive_tiles": 4,
+      "fp_m2_on_zero_positive": 43215.225005082786,
+      "common_coverage": 0.9651674070714893
+    },
+    "rf": {
+      "tiles": 164,
+      "tp": 261082,
+      "fp": 286976,
+      "fn": 108636,
+      "iou": 0.3975702534209236,
+      "precision": 0.476376587879385,
+      "recall": 0.7061652394527721,
+      "label_m2": 27769813.002171367,
+      "prediction_m2": 41137798.22674829,
+      "signed_relative_area_bias": 0.4813854966733716,
+      "mae_per_tile_m2": 124335.8268809008,
+      "macro_absolute_relative_error_nonzero": 3.493462269918709,
+      "zero_positive_tiles": 4,
+      "fp_m2_on_zero_positive": 150633.65984226018,
+      "common_coverage": 0.9651674070714893
+    }
+  }
+}

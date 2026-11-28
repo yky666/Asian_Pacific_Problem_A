@@ -36,7 +36,7 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def prepare(run, partitions):
+def prepare(run, partitions, *, drop_band4=False):
     import rasterio
     from rasterio.enums import Resampling
     from rasterio.warp import reproject
@@ -68,7 +68,10 @@ def prepare(run, partitions):
             "split_sha256": digest(SPLIT), "manifest_sha256": digest(manifest_path),
             "code_sha256": digest(__file__), "split_version": next(iter(split.values()))["split_version"],
             "split_sizes": {name: len(group) for name, group in ids.items()},
-            "channels": BANDS, "band_4": "Raw optical DN; assumed NIR, spectral provenance unverified; TIFF declares Alpha",
+            "channels": (*BANDS[:3], "zeroed_optical_4", BANDS[4]) if drop_band4 else BANDS,
+            "drop_band4": drop_band4,
+            "band_4": ("Zeroed for matched RGB+SAR ablation" if drop_band4 else
+                       "Raw optical DN; putative NIR; TIFF declares Alpha"),
             "optical_mask": "All four optical DN equal to zero; TIFF alpha validity bypassed",
             "radiometry": "Input DN / 255; invalid values filled with 0; no external data or weights",
             "label": "Official label 1; permanent-water labeling protocol unavailable",
@@ -79,8 +82,10 @@ def prepare(run, partitions):
     else:
         if not (run / "frozen_threshold.json").is_file():
             raise ValueError("Freeze validation threshold before reading any test raster")
-        if read_json(run / "run.json")["split_sha256"] != digest(SPLIT):
+        config = read_json(run / "run.json")
+        if config["split_sha256"] != digest(SPLIT):
             raise ValueError("Split changed since training")
+        drop_band4 = config.get("drop_band4", False)
     for name in partitions:
         start = monotonic()
         folder = run / "tensors" / name
@@ -114,6 +119,8 @@ def prepare(run, partitions):
                 if not support.any() or not np.isin(label[support], (0, 1)).all():
                     raise ValueError(f"Bad label or empty support for {sid}")
                 values = np.concatenate((aligned, radar))
+                if drop_band4:
+                    values[3] = 0
                 x[index] = np.where(support, values / 255.0, 0)
                 y[index] = support & (label == 1)
                 valid[index] = support
@@ -280,6 +287,8 @@ def evaluate(run, name):
     threshold = read_json(frozen)["threshold"]
     if read_json(frozen)["checkpoint_sha256"] != digest(run / "cnn.pt"):
         raise ValueError("Checkpoint changed after selecting the threshold")
+    drop_band4 = read_json(run / "run.json").get("drop_band4", False)
+    band_4_tag = "zeroed" if drop_band4 else "putative_NIR"
     destination = run / name
     destination.mkdir()
     rows = []
@@ -302,7 +311,7 @@ def evaluate(run, name):
                            np.where(valid, prediction, np.nan), valid)).astype(np.float32)
         write_and_check(destination / f"{sid}.tif", profile, values,
                         ("cnn_score", "cnn_label1", "common_valid"),
-                        {"sample_id": sid, "split": name, "optical_band_4": "assumed_NIR",
+                        {"sample_id": sid, "split": name, "optical_band_4": band_4_tag,
                          "threshold": threshold, "label_semantics": "UNKNOWN"})
     with (run / f"{name}_per_tile_metrics.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
@@ -332,9 +341,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("prepare", "fit", "validate", "prepare-test", "test", "report"))
     parser.add_argument("output", type=Path)
+    parser.add_argument("--drop-band4", action="store_true",
+                        help="Zero optical band 4 without changing the CNN or the valid mask")
     args = parser.parse_args()
+    if args.drop_band4 and args.stage != "prepare":
+        parser.error("--drop-band4 is configured during prepare")
     if args.stage == "prepare":
-        prepare(args.output, ("train", "val"))
+        prepare(args.output, ("train", "val"), drop_band4=args.drop_band4)
     elif args.stage == "prepare-test":
         prepare(args.output, ("test",))
     elif args.stage in ("fit", "test"):

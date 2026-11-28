@@ -1,0 +1,8 @@
+{
+  "best_epoch": 19,
+  "elapsed_seconds": 6.965641415008577,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.6.0+cu124",
+  "positive_weight": 1.5687322616577148,
+  "training_valid_pixels": 38867130
+}

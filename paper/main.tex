@@ -28,17 +28,18 @@ and which routes remain available. We link \textbf{area-calibrated evaluation of
 flood maps} to \textbf{scenario-based exposure assessment} and \textbf{ration allocation}.
 On \textbf{164 spatially separated held-out tiles}, our \textbf{five-channel CNN}
 achieves IoU \textbf{0.534} and per-tile area MAE \textbf{0.064~km\boldmath$^2$}.
-The \textbf{RGB+SAR random forest} comparison achieves IoU 0.386 and MAE
-0.123~km$^2$. In the separate \textbf{dual-stream P1 experiment}, public
-pretraining reduces MAE from 0.0729 to 0.0623~km$^2$ and exposes a
-trade-off between area accuracy and historical-water false alarms.
+With optical band 4 zeroed, CNN MAE is 0.0733~km$^2$. The RGB+SAR
+random forest benchmark yields 0.123~km$^2$. In the matched
+\textbf{dual-stream P1 experiment}, public pretraining reduces MAE from
+0.0729 to 0.0623~km$^2$ and increases historical-water proxy false alarms.
 In the Liulan planning box, \textbf{three radar-consensus scenarios} estimate \textbf{2.09--14.88~km\boldmath$^2$} of
 new inundation within a \textbf{52.43~km\boldmath$^2$} common footprint. The scenarios imply
 different exposed populations and priority grids. In a supply exercise with
 \textbf{500~rations}, \textbf{holding stock at the original entrances} yields a worst shortfall
 of \textbf{2,491.99~rations}. \textbf{Prepositioning} can serve isolated grids, while inaccessible
-stock after transfer increases this shortfall. Field confirmation of access,
-storage and local delivery is a condition for release.
+stock after transfer increases this shortfall. In the broad scenario
+the entrance plan delivers all 500 rations. Confirmed route access,
+storage and local delivery govern the case for prepositioning.
 \keywords{Flood mapping\quad Disaster assessment\quad Emergency supply distribution}
 \end{abstract}
 
@@ -74,8 +75,11 @@ the three scenarios used for the main exposure and allocation estimates.
 
 \section{Problem 2: Multisource Fusion and Flood Intensity}
 \subsection{Fusion and public pretraining}
-The fused P1 experiment uses pre-event RGB, post-event SAR and auxiliary
-pre-event water evidence. A tree classifier fitted on RGB regions in the
+The Problem 1 CNN gives the main attachment mapping result. Here we
+test whether explicit water evidence changes missed area and historical-water
+false alarms, and examine transfer using pre-event RGB and alternative SAR
+inputs. The fused P1 experiment uses pre-event RGB, post-event SAR and
+auxiliary pre-event water evidence. A tree classifier fitted on RGB regions in the
 training fold supplies a visible-water score; a $5\times5$ minimum
 filter gives its interior component and the residual gives a shoreline
 feature. Separate convolutional RGB and SAR encoders feed a shared
@@ -141,9 +145,9 @@ Across the matched controls, pretraining reduces absolute area error on
 90 of 164 tiles and moves signed area error from $-1.711$ to $+0.095$ km$^2$.
 The proxy false-alarm fraction changes from 4.67\% to 6.73\% on the
 attachment holdout and from 15.61\% to 36.07\% on the public holdout.
-The first row represents the frozen checkpoint used in Hengzhou.
-The matched attachment-only control is a separate fit at the same
-operating cutoff. Figure~\ref{fig:a2-paired-errors} checks whether the
+The first row represents the frozen checkpoint used in Hengzhou
+with MAE 0.0733 km$^2$. The matched attachment-only control is a separate
+fit with MAE 0.0729 km$^2$ at the same operating cutoff. Figure~\ref{fig:a2-paired-errors} checks whether the
 gain is visible at the tile level.
 
 \begin{figure}[!htbp]
@@ -377,6 +381,23 @@ water screening. This range isolates the effect of these processing
 choices on agreement between the two scenes.
 \end{figure}
 
+\subsection{External Evidence in the Disagreement Areas}
+We compare the two local maps with 30 m public SAR-derived masks [17]
+on valid overlaps, applying our same pre-event water exclusion. The
+7 July product uses the same GF3B acquisition with independent
+processing. It flags 2.427 of the 4.363 km$^2$ mapped only by central
+radar (55.6\%), and 0.156 of 0.185 km$^2$ mapped by both local methods
+(84.0\%). It also flags 2.505 km$^2$ outside both. The independent
+6 July LT-1B acquisition flags 2.018 of the 3.424 km$^2$ of central-only
+area within its support. Its earlier timing makes this evidence of
+earlier flooding in the disagreement zone.
+
+On 7 July, a separate Dianjian-1 and DP-15 study maps residual
+inundation along the Zhenlong River [11], while field reporting
+documents active flooding in Dongxu Village that morning [18]. These
+sources corroborate flooding at event scale. A co-temporal pixel-level
+reference over our common footprint is still unavailable.
+
 \subsection{Wider Radar Coverage Beyond the Planning Box}
 The wider window spans $109.17^\circ$--$109.38^\circ$ E and
 $22.86^\circ$--$23.04^\circ$ N. The same two event sensors, 4 July
@@ -447,10 +468,14 @@ Scenario & New area & Demand & Road & Delivered & Shortfall & Top ten \\
 \bottomrule
 \end{tabular}
 \end{table}
-Under the separate P1 agreement mask, 0.1884 km$^2$ of new detections
-correspond to about nine supported exposed people and 0.207 km of
-potential road exposure. Its smaller footprint provides a sensitivity
-check alongside the three primary allocation cases.
+On identical 45.6212 km$^2$ support, the P1 agreement and central
+radar masks imply 9 versus 531 supported exposed residents and
+0.207 versus 3.502 km of potential road exposure. Recomputing the
+same scoring rule changes the severity grade of 18 of 57 eligible
+1 km grids. Seven of the top ten are shared, and grid
+\texttt{utm49\_1000\_324\_2533} moves from sixth under P1 agreement
+to first under central radar. The three radar cases remain the
+primary allocation inputs.
 
 \subsection{Severity and Priority Stability}
 For eligible units we scale the flood fraction, population exposure and
@@ -605,12 +630,16 @@ strategy, while the allocation varies by scenario.
 
 \subsection{Scenario Comparison and Fallback}
 Holding 284 rations at the western entrance and 216 at the southeast
-entrance yields shortfalls of 56.70,
-213.73 and 2,491.99 rations in the strict, central and broad scenarios.
-Ration coverage among the ten most urgent grids is 62.89\%, 37.00\%
-and 28.26\%. Across 31 stock and loss combinations the broad scenario
-sets the worst total shortfall. Successful prepositioning can deliver
-to additional isolated grids within the same inventory budget. With
+entrance yields shortfalls of 56.70, 213.73 and 2,491.99 rations in
+the strict, central and broad scenarios. In the broad scenario, demand is
+2,991.99 rations. With 500 rations, total coverage is at most 16.71\% and
+the stock constraint alone implies a shortfall of at least 2,491.99.
+Entrance redistribution delivers all 500 rations in that scenario and
+attains this bound. Ration coverage among the ten most urgent grids is
+62.89\%, 37.00\% and 28.26\%. Across 31 stock and loss combinations the broad scenario
+sets the worst total shortfall. Under the same inventory and routing constraints, prepositioning can
+serve additional isolated grids. Its case rests on which priority demand
+can be reached and how much stock remains usable. With
 150 rations transferred, loss of 38, 75 or 150 rations increases
 the worst shortfall to 2,529.99, 2,566.99 or 2,641.99.
 At 0\%, 25\% and 50\% assumed loss, the smallest tested batches
@@ -693,8 +722,9 @@ Field teams should verify the route connections and travel times before release.
 The attachment CNN improves spatial agreement and per-tile area error
 relative to the RGB+SAR RF benchmark. Both methods overestimate the total
 positive area. The local land-cover diagnostics show a trade-off in apparent
-open water, where the CNN has fewer false positives and more false negatives. A spatial-block
-resampling of the paired error tables would quantify sampling
+open water, where the CNN has fewer false positives and more false negatives. The band-4 controls quantify the held-out gain with fixed model
+settings. A spatial-block resampling of the paired error tables
+would quantify sampling
 uncertainty, and independent labels drawn with a known probability
 sampling design would support a reference-based area estimate [10].
 
@@ -756,6 +786,12 @@ road, 8 July 2026. \url{https://m.tv.gxnews.com.cn/article.php?id=21967374}.\par
 22 July 2026. \url{https://difang.neamco.com/gx/2026-07/22/content_38900154.htm}.\par
 \noindent [16] Guangxi Daily, Reopening of the Liulan--Zhenlong section of X579,
 12 July 2026. \url{https://v.gxnews.com.cn/a/21968872}.\par
+\noindent [17] Zhou, C., Peng, C., and Zhang, C., Hydro-topographic
+organization of rapid flood evolution after a reservoir breach,
+Zenodo v2, 2026. \url{https://doi.org/10.5281/zenodo.21403922}.\par
+\noindent [18] Xinhua, Firsthand reporting from the Hengzhou reservoir
+flood rescue, 7 July 2026.
+\url{https://www.xinhuanet.com/politics/20260707/f0888d6283084f7f8501b3fadc7d2cca/c.html}.\par
 \normalsize
 \appendix
 \section{Software and Reproduction Materials}

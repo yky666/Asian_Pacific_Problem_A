@@ -1,0 +1,129 @@
+{
+  "external_source": "https://zenodo.org/records/21403922",
+  "external_sampling": "30 m product raster transferred by nearest neighbor; intersect common validity; exclude local 4 July water",
+  "external_observations": {
+    "2026-07-06": "LT-1B HH, about one day earlier; independent acquisition and different observation time",
+    "2026-07-07": "GF-3B HH/HV, same GF-3B acquisition used in A3; independent processing"
+  },
+  "external_crosscheck": {
+    "2026-07-06": {
+      "support_km2": 36.7543,
+      "new_evidence_km2": 9.8688,
+      "checked_sha256": {
+        "regional_flood_evidence_2026-07-06.tif": "9b6f60b34196093eef8e997f49391f36da90df75f8da8bb9f715924e9d10d9fd",
+        "valid_observation_support_2026-07-06.tif": "2bb054cfb581b0fc76696ef5187e523f35a07e7f245b3919a746b062a8a9cd18"
+      },
+      "strata": {
+        "neither": {
+          "area_km2": 33.1712,
+          "external_detection_km2": 7.714600000000001,
+          "external_detection_fraction": 0.2325692166698823
+        },
+        "p1_only": {
+          "area_km2": 0.0031000000000000003,
+          "external_detection_km2": 0.0022,
+          "external_detection_fraction": 0.7096774193548387
+        },
+        "central_only": {
+          "area_km2": 3.4238,
+          "external_detection_km2": 2.0181,
+          "external_detection_fraction": 0.5894327939716105
+        },
+        "both": {
+          "area_km2": 0.1562,
+          "external_detection_km2": 0.13390000000000002,
+          "external_detection_fraction": 0.8572343149807938
+        }
+      }
+    },
+    "2026-07-07": {
+      "support_km2": 45.6203,
+      "new_evidence_km2": 5.0894,
+      "checked_sha256": {
+        "regional_flood_evidence_2026-07-07.tif": "95cdde509abf6e7f8804a6fb8bdfc72a8b77c1a52e2c699cc729d7dafecfa841",
+        "valid_observation_support_2026-07-07.tif": "86385a8238e2733c4ccedbfe5c55d2db27246268f8f08ca514bb719d218dfc86"
+      },
+      "strata": {
+        "neither": {
+          "area_km2": 41.0688,
+          "external_detection_km2": 2.5050000000000003,
+          "external_detection_fraction": 0.06099520804114072
+        },
+        "p1_only": {
+          "area_km2": 0.0033,
+          "external_detection_km2": 0.0021000000000000003,
+          "external_detection_fraction": 0.6363636363636364
+        },
+        "central_only": {
+          "area_km2": 4.3631,
+          "external_detection_km2": 2.4268,
+          "external_detection_fraction": 0.5562100341500309
+        },
+        "both": {
+          "area_km2": 0.18510000000000001,
+          "external_detection_km2": 0.1555,
+          "external_detection_fraction": 0.8400864397622907
+        }
+      }
+    }
+  },
+  "a4_matched_support_km2": 45.6212,
+  "a4_eligible_grids": 57,
+  "a4_changed_grades": 18,
+  "a4_p1_positive_priority_grids": 32,
+  "a4_top10_shared": [
+    "utm49_1000_318_2532",
+    "utm49_1000_322_2532",
+    "utm49_1000_322_2536",
+    "utm49_1000_323_2532",
+    "utm49_1000_323_2534",
+    "utm49_1000_324_2533",
+    "utm49_1000_324_2534"
+  ],
+  "a4_top10": {
+    "p1_agreement": [
+      "utm49_1000_322_2532",
+      "utm49_1000_323_2534",
+      "utm49_1000_318_2532",
+      "utm49_1000_324_2531",
+      "utm49_1000_324_2534",
+      "utm49_1000_324_2533",
+      "utm49_1000_325_2534",
+      "utm49_1000_319_2532",
+      "utm49_1000_322_2536",
+      "utm49_1000_323_2532"
+    ],
+    "central_radar": [
+      "utm49_1000_324_2533",
+      "utm49_1000_323_2534",
+      "utm49_1000_323_2532",
+      "utm49_1000_323_2535",
+      "utm49_1000_322_2532",
+      "utm49_1000_317_2536",
+      "utm49_1000_322_2537",
+      "utm49_1000_322_2536",
+      "utm49_1000_324_2534",
+      "utm49_1000_318_2532"
+    ]
+  },
+  "a4_scenarios": {
+    "p1_agreement": {
+      "new_area_km2": 0.1884,
+      "units": 117,
+      "people_est_on_supported_flood": 8.654807840209802,
+      "flood_area_with_population_support_m2": 37700.73095717822,
+      "valid_area_with_population_support_m2": 18493949.58597845,
+      "flood_area_without_population_support_m2": 150699.26904282178,
+      "roads_potentially_exposed_m": 206.81178123566502
+    },
+    "central_radar": {
+      "new_area_km2": 4.5482,
+      "units": 117,
+      "people_est_on_supported_flood": 530.8324828298918,
+      "flood_area_with_population_support_m2": 956835.9624097783,
+      "valid_area_with_population_support_m2": 18493949.58597845,
+      "flood_area_without_population_support_m2": 3591364.0375902215,
+      "roads_potentially_exposed_m": 3501.714664803648
+    }
+  }
+}

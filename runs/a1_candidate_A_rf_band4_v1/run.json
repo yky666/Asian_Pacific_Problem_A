@@ -1,0 +1,57 @@
+{
+  "status": "COMPLETED",
+  "started_at_utc": "2026-11-28T13:57:45.451075+00:00",
+  "scope": "Engineering replay of the teammate's RF and Lee recipe; candidate split",
+  "official_archive_sha256": "e120bae499d868e486bdec8033db8f21ab80407d7a00d1913fafb043b5ccbff0",
+  "manifest_sha256": "bc8433e0b420ba35556ad5cd6be0924fbfa240434db5f56b6d79ee4b66fe8843",
+  "split_sha256": "15222a3667aaa440958458db9b4ec900016b612ef864015051547cf4619981fc",
+  "code_sha256": "1b8210afb8fb95e5a81f888e4db88e94576cfdec61b936ed91a042459cc2bf4a",
+  "split_version": "candidate_A_within_regions_v1_unlocked",
+  "split_sizes": {
+    "train": 614,
+    "val": 136,
+    "test": 164,
+    "excluded": 86
+  },
+  "rf_features": [
+    "lee_sar",
+    "sar_mean_5",
+    "sar_std_5",
+    "red",
+    "green",
+    "blue",
+    "optical_4_putative_nir"
+  ],
+  "rf_parameters": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "rf_threshold": 0.5,
+  "sample_cap_per_train_tile": 2000,
+  "workers": 6,
+  "baseline_validation_candidates": [
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64
+  ],
+  "labels": "Official 0/1; semantics UNKNOWN",
+  "permanent_water_mask": "none supplied",
+  "area": "WGS84 ellipsoidal cell areas, common valid domain, per-tile aggregation",
+  "versions": {
+    "python": "3.12.3",
+    "sklearn": "1.9.1",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "rasterio": "1.4.4"
+  },
+  "model_sha256": "535af50670d3504e23454f3d336e88f86f36a50eb001b62022d9baaacd0ddb2d",
+  "training_pixels": 1222528,
+  "completed_at_utc": "2026-11-28T13:59:19.344815+00:00"
+}

@@ -55,6 +55,9 @@ Epoch 19 of 20 minimizes validation loss. The validation fold also
 sets the decision threshold by minimizing per-tile area MAE over
 cutoffs from 0.10 to 0.90 in steps of 0.025. The model and the selected
 threshold of 0.525 are frozen before scoring the holdout.
+For the RGB+SAR control, we set optical band 4 to zero throughout
+training and inference. The architecture, seed, split and valid support
+are fixed, and we apply the same validation checkpoint and cutoff rules.
 
 \subsection{Comparison methods: Lee threshold and random forest}
 The Lee-style preprocessing combines the local $7\times7$ mean $m$ and
@@ -75,8 +78,10 @@ w=\max\{0,\min(1,1-(C^2+\epsilon)^{-1})\},\quad
 \end{equation}
 Here $p_b(x)$ is the class-1 score at the tree leaf. The Lee threshold
 is picked from DN levels 50 through 64 in increments of 2 by minimizing
-the absolute aggregate validation area bias. All fitting inputs are from
-Attachment 1.
+the absolute aggregate validation area bias. In the RF band-4
+comparison, we add its raw aligned digital numbers while keeping the
+six existing predictors, training pixel sample and 0.5 cutoff.
+All fitting inputs are from Attachment 1.
 
 \subsection{Area error and spatial overlap}
 For tile $i$, reference area $A_i$ and estimated area $\hat A_i$ are
@@ -99,20 +104,24 @@ recompute the pooled pixel counts against the official labels [9].
 Model & IoU & Prec. & Recall & MAE & FP & FN & Bias & WAPE \\
  & & & & \multicolumn{3}{c}{km$^2$} & \% & \% \\
 \midrule
-\textbf{Five-channel CNN} & \textbf{0.534} & 0.665 & 0.731 & \textbf{0.064} & 10.216 & 7.464 & $+9.91$ & 37.61 \\
-RGB+SAR RF & 0.386 & 0.466 & 0.690 & 0.123 & 21.883 & 8.601 & $+47.83$ & 72.44 \\
+\textbf{CNN with band 4} & \textbf{0.534} & 0.665 & 0.731 & \textbf{0.064} & 10.216 & 7.464 & $+9.91$ & 37.61 \\
+CNN, RGB+SAR & 0.496 & 0.622 & 0.711 & 0.073 & 11.994 & 8.024 & $+14.30$ & 43.32 \\
+RF with band 4 & 0.398 & 0.476 & 0.706 & 0.124 & 21.516 & 8.148 & $+48.14$ & 73.43 \\
+RF, RGB+SAR & 0.386 & 0.466 & 0.690 & 0.123 & 21.883 & 8.601 & $+47.83$ & 72.44 \\
 Lee threshold & 0.214 & 0.276 & 0.489 & 0.236 & 35.537 & 14.185 & $+76.89$ & 139.64 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The CNN achieves F1 of 0.6965 and pixel accuracy of 97.73\%.
-It estimates 30.522 km$^2$ against 27.770 km$^2$ in the holdout
-reference. The RF estimates 41.052 km$^2$. Relative to RF, the CNN
-reduces per-tile area MAE by 48.1\% and gains 14.9 percentage points
-of IoU. The comparison combines differences in architecture, input
-bands and threshold selection. Isolating the effect of the fourth
-band would require a matched-input ablation.
+All four runs have the same valid pixels on all 300 validation and
+holdout tiles. Adding band 4 to the CNN increases holdout IoU by
+3.80 percentage points and reduces area MAE by 13.2\%. The RF gains
+1.20 IoU points and its MAE rises by 1.37\%. With band 4 in both
+models the CNN gives higher IoU and lower area MAE. The RF retains
+its engineered SAR statistics and fixed cutoff. The comparison
+measures the effect of this stored band under the recorded setups.
+Its spectral provenance remains unresolved. The primary CNN gives
+F1 of 0.6965 and estimates 30.522 km$^2$ against 27.770 km$^2$ of reference.
 
 On four tiles with zero positive reference pixels, the CNN maps
 0.281 km$^2$ as positive, the RF 0.144 km$^2$, and the Lee threshold
@@ -181,9 +190,10 @@ beyond 2,000 pixels per tile slightly raises IoU and area MAE.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.91\linewidth]{../runs/a1_validation_views_v1/validation_predictions.png}
-\caption{RF validation examples showing pre-event RGB, post-event SAR,
-the official positive label, RF scores, and errors at the reference boundary.}
+\includegraphics[width=\linewidth]{figures/a1_cnn_rf_test_examples.png}
+\caption{Matched holdout examples. Tile 1854 has the largest CNN area-error
+reduction relative to RGB+SAR RF. Tile 1029 has the largest CNN false-positive
+area among the four tiles with zero positive reference pixels. All compared
+models use post-event SAR.}
 \label{fig:a1-errors}
 \end{figure}
-The RF error patterns motivate the hard-tile comparisons in Problem 2.

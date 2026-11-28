@@ -38,6 +38,28 @@ code=src/a1/train_cnn_band4.py
 
 An existing matching audit, split or RF archive can be reused in its prescribed location. The RF replay generates its own model and outputs as well as the Lee comparison. The CNN freezes the threshold using validation area MAE before loading the test rasters. See `summary.json` and `test_per_tile_metrics.csv` for the held-out evaluation. The original RF archive can be checked independently with `src/quality_checks/verify_a1_archived_predictions.py`.
 
+### Repeat the matched input comparisons
+
+In the CNN sequence above, use `runs/a1_candidate_A_cnn_rgb_sar_v1` as the output and add `--drop-band4` to the `prepare` command. The later stages inherit the setting from the run configuration. For the RF band-4 comparison, run the RF replay with output `runs/a1_candidate_A_rf_band4_v1` and add `--include-band4`. Refit the full CNN to `runs/a1_candidate_A_cnn_band4_v1` in a fresh experiment workspace for comparison with the archived CNN.
+
+    python src/a1/compare_band4_runs.py runs data/meta/attachment1_audit_v1/manifest.csv runs/a1_band4_comparison_replay
+
+The script checks the four valid masks and pooled metrics and renders the two held-out examples.
+
+### Repeat the Hengzhou evidence and priority check
+
+From the [Zenodo v2 deposit](https://zenodo.org/records/21403922), use the two `regional_flood_evidence_2026-07-0{6,7}.tif` files, their `valid_observation_support_2026-07-0{6,7}.tif` companions and `MANIFEST_SHA256.csv`. Place these five files in the same directory. The 6 July product uses LT-1B and the 7 July product independently processes the same GF3B acquisition as A3.
+
+```sh
+python src/data/compare_hengzhou_evidence.py \
+  runs/a3_hengzhou_water_balance_v1 /path/to/derived-zenodo-files \
+  runs/a4_hengzhou_inputs_v2 \
+  data/processed/gis/chn_pop_2025_CN_100m_R2025A_v1_city_search_box.tif \
+  runs/a3_a4_hengzhou_evidence_replay
+```
+
+The script checks the source hashes, compares regional flood evidence on valid overlap, reapplies the A4 exposure and scoring rules, and exports the paired grid ranks. The [reported summary](../runs/a3_a4_hengzhou_evidence_v1/summary.json) specifies the observed dates and the limits of the comparison.
+
 ## Verify the archived experiment chain
 
 Extract the ZIP while preserving directories. Use Python 3.12 with NumPy 1.26.4 and Rasterio 1.4.4. For figure regeneration also install Matplotlib. From the package root run:
