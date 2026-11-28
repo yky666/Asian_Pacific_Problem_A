@@ -126,6 +126,7 @@ def run(root, out):
     dry_all, inbound_best, top_dists, cut_counts = screen
     xy, ll, ids, origins, origin_link, project = (routing[k] for k in
         ("xy", "ll", "ids", "origins", "origin_link", "project"))
+    failed = (origins[1], origins[3])
     specs = cfg["supply_road_access_candidates"]
     limit = cfg["minutes_one_way_limit"]
     snap_limit = cfg["last_mile_snap_limit_m"]
