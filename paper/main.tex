@@ -388,7 +388,7 @@ water screening. This range isolates the effect of these processing
 choices on agreement between the two scenes.
 
 \subsection{External Evidence in the Disagreement Areas}
-We compare the two local maps with 30 m public SAR-derived masks [17]
+We compare the two local maps with 30 m public SAR-derived masks [18]
 on valid overlaps, applying our same pre-event water exclusion. The
 7 July product uses the same GF3B acquisition with independent
 processing. It flags 2.427 of the 4.363 km$^2$ mapped only by central
@@ -400,7 +400,7 @@ earlier flooding in the disagreement zone.
 
 On 7 July, a separate Dianjian-1 and DP-15 study maps residual
 inundation along the Zhenlong River [11], while field reporting
-documents active flooding in Dongxu Village that morning [18]. These
+documents active flooding in Dongxu Village that morning [19]. These
 sources corroborate flooding at event scale. A co-temporal pixel-level
 reference over our common footprint is still unavailable.
 
@@ -422,9 +422,12 @@ population exposure, priority and dispatch evaluated on both footprints.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a3_expanded_coverage.png}
-\caption{Wider 7 July radar assessment. The dashed line encloses the
-Liulan planning box used for the core comparison. Gray areas lack usable common
-support after the terrain and observation screens.}
+\caption{Spatial overlap of the original and expanded 7 July analysis.
+The dashed outline marks the original 99.96 km$^2$ box and the solid
+outline marks the 429.32 km$^2$ window. Blue shows valid support in the
+original box in A and new inundation within that box in B. Green shows
+added common support; orange shows newly mapped inundation outside the
+original box. Gray indicates unknown flood status.}
 \label{fig:a3-wider}
 \end{figure}
 
@@ -842,6 +845,43 @@ show no incoming route to the candidate from the original entrances.
 The 150 rations must already be at the candidate when access is lost.
 Field-confirmed storage and receipt are conditions for using this plan.
 
+\paragraph{Prepositioning quantity and fallback.}
+For eastern batches of 0--150 rations in steps of 25, the balance starts
+at the southeast entrance. A failed check before departure returns the
+full 500 to the southeast plan. After transfer, a trapped share of 25,
+50, 75 or 100\% is rounded up to whole rations and removed from releasable
+stock. The retained eastern stock uses the assumed onward routes.
+Figure~\ref{fig:east-dose} summarizes 222 dispatch cases across three
+flood and two road scenarios.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/a5_expanded_preposition_sweep.png}
+\caption{Eastern prepositioning on the expanded footprint. Panel A
+measures worst shortfall relative to 12,661.99 rations with full
+southeast fallback. Panel B measures coverage of broad-scenario top-ten
+demand. Both road rules give the displayed metrics at this precision.}
+\label{fig:east-dose}
+\end{figure}
+
+Across both road rules the broad scenario sets the worst gap. A
+successful transfer keeps this gap at 12,661.99 rations. Moving 50,
+100 or 150 rations raises broad top-ten coverage to 7.64\%, 9.58\%
+or 11.51\%, from 5.70\% under early fallback. Strict and central
+top-ten coverage stay at 38.20\% and 25.48\% when the 500 rations are
+releasable. Every trapped ration adds one to the worst gap. For
+example, trapping 38 of a 150-ration batch raises it to 12,699.99
+while broad top-ten coverage is 10.04\%. The unknown-road closure
+stress reduces the number of reachable grids while preserving the
+reported coverage and shortfall in these tested deployments.
+
+When worst shortfall takes precedence, release a batch only after
+confirming incoming access, dry storage, receipt and onward delivery.
+Use the southeast fallback if any check remains unresolved before
+departure. After arrival, count trapped stock separately and dispatch
+only releasable rations. If local delivery also fails, treat eastern
+stock as fully inaccessible until new access is verified.
+
 \section{Sensitivity and Error Analysis}
 
 \paragraph{Reference error and validation.}
@@ -914,10 +954,10 @@ road, 8 July 2026. \url{https://m.tv.gxnews.com.cn/article.php?id=21967374}.\par
 12 July 2026. \url{https://v.gxnews.com.cn/a/21968872}.\par
 \noindent [17] Excellinor-ai, Per-class RF for new-inundation mapping,
 v1.0, commit 4c4d3b9, 2026. \url{https://github.com/Excellinor-ai/q1-per-class-rf}.\par
-\noindent [17] Zhou, C., Peng, C., and Zhang, C., Hydro-topographic
+\noindent [18] Zhou, C., Peng, C., and Zhang, C., Hydro-topographic
 organization of rapid flood evolution after a reservoir breach,
 Zenodo v2, 2026. \url{https://doi.org/10.5281/zenodo.21403922}.\par
-\noindent [18] Xinhua, Firsthand reporting from the Hengzhou reservoir
+\noindent [19] Xinhua, Firsthand reporting from the Hengzhou reservoir
 flood rescue, 7 July 2026.
 \url{https://www.xinhuanet.com/politics/20260707/f0888d6283084f7f8501b3fadc7d2cca/c.html}.\par
 \normalsize

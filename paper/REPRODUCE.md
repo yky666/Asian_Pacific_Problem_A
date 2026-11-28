@@ -97,6 +97,8 @@ Run `python src/data/compare_expanded_a5_plans.py . <fresh-run-directory>` to re
 
 Run `python src/quality_checks/plot_a3_scope_change.py` to check that original and added areas sum to the expanded totals for each scenario and recreate the two-panel A3 comparison.
 
+Run `python src/data/sweep_expanded_a5_preposition.py . <fresh-run-directory>` to solve the eastern 0–150 ration sweep, including early southeast fallback, four trapped shares and both travel graphs. All inputs are packaged. Run `python src/quality_checks/plot_expanded_a5_sweep.py` to reconcile the archived scenario totals with all 48,988 dispatch rows and regenerate the figure. To reproduce the spatial overlay of original and added coverage, run `python src/quality_checks/plot_a3_expanded_coverage.py`.
+
 The P1 architecture diagram is drawn by src/quality_checks/plot_p1_architecture.py from the implemented architecture in src/a2/research_torch.py.
 
 ## Where the data enter

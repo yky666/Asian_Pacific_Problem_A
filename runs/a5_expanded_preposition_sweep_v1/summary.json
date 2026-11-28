@@ -1,0 +1,28 @@
+{
+  "inputs_sha256": {
+    "runs/a5_expanded_plans_v1/od_costs.csv": "d37aa80ad86635a2532c439f27c7264cd4f26705655321ec4e2816d7ecb80d05",
+    "runs/a5_expanded_plans_v1/report.json": "5a63ed112e5818d0c6f737a93c039e91962bde5c8c8800eea5e2cf6dff296360",
+    "configs/data/a5_hengzhou_planning_scenarios.json": "4f1bd9b9c7192a6cef1fcbba7f53e945b7f18a0431f6473a374c2724f8a4e1b9"
+  },
+  "total_stock": 500,
+  "planned_east_rations": [
+    0,
+    25,
+    50,
+    75,
+    100,
+    125,
+    150
+  ],
+  "assumed_trapped_shares_pct": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "unknown_rule_threshold": 0.35,
+  "scenario_rows": 222,
+  "inventory_state_rows": 74,
+  "dispatch_rows": 48988,
+  "scope": "A trapped ration remains in physical inventory and cannot be dispatched. Remaining eastern stock retains its candidate's outgoing routes under the specified network rule."
+}

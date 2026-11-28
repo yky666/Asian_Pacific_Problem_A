@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 import numpy as np
 import rasterio
@@ -15,7 +16,7 @@ import rasterio
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / "runs/a3_hengzhou_expanded_v1"
-COLORS = ["#ffffff", "#dce1e4", "#fcfdfd", "#7aa4b6", "#046a9c"]
+COLORS = ["#ffffff", "#e1e5e7", "#f7f9fa", "#296789", "#65ae9c", "#cb6c35"]
 
 
 def main():
@@ -42,31 +43,40 @@ def main():
         left, bottom, right, top = ds.bounds
         extent = (left/1000, right/1000, bottom/1000, top/1000)
 
-    coverage = np.where(frame, np.where(valid, 3, 1), 0)
-    inundation = np.where(frame, np.where(valid, np.where(new, 4, 2), 1), 0)
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.78), sharex=True, sharey=True)
-    for ax, image, title in zip(axes, (coverage, inundation),
-                                ("A  |  Common radar support", "B  |  Central scenario"), strict=True):
-        ax.imshow(image, cmap=ListedColormap(COLORS), extent=extent, interpolation="nearest", vmin=0, vmax=4)
-        ax.contour(core.astype("uint8"), [.5], colors="#673f77", linestyles="--", linewidths=1.1,
-                   extent=extent, origin="upper")
-        ax.set_title(title, loc="left", fontweight="bold", fontsize=11)
-        ax.set_xlabel("UTM 49N easting (km)")
-        ax.tick_params(labelsize=9)
+    coverage = np.where(frame, np.where(valid, np.where(core,3,4), 1), 0)
+    inundation = np.where(frame, np.where(valid, np.where(new,np.where(core,3,5),2),1),0)
+    area = lambda cells: np.count_nonzero(cells)/10000
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.58), sharex=True, sharey=True)
+    layers = (
+        (coverage,"A  |  Common radar coverage",
+         f"{area(valid & core):.2f} inside + {area(valid & ~core):.2f} outside = {area(valid):.2f} km²"),
+        (inundation,"B  |  New inundation (central)",
+         f"{area(new & core):.2f} inside + {area(new & ~core):.2f} outside = {area(new):.2f} km²"),
+    )
+    for ax, (layer, title, subtitle) in zip(axes, layers, strict=True):
+        ax.imshow(layer,cmap=ListedColormap(COLORS),extent=extent,interpolation="nearest",vmin=0,vmax=5)
+        ax.contour(frame.astype("uint8"),[.5],colors="#273d49",linewidths=.65,extent=extent,origin="upper")
+        ax.contour(core.astype("uint8"),[.5],colors="#673f77",linestyles="--",linewidths=1.05,extent=extent,origin="upper")
+        ax.set_title(title,loc="left",fontweight="bold",fontsize=10,pad=14)
+        ax.text(0,1.015,subtitle,transform=ax.transAxes,fontsize=8,color="#283e4c")
+        ax.set_xlabel("UTM 49N easting (km)",fontsize=9,labelpad=2)
+        ax.set_xticks([315,320,325,330])
+        ax.tick_params(labelsize=8)
         ax.spines[["right", "top"]].set_visible(False)
-    axes[0].set_ylabel("UTM 49N northing (km)")
+    axes[0].set_ylabel("UTM 49N northing (km)",fontsize=9)
     axes[1].annotate("N", xy=(.94,.92), xytext=(.94,.81), xycoords="axes fraction", ha="center",
                      arrowprops={"arrowstyle":"->","color":"#20323d"}, color="#20323d", fontsize=9)
-    axes[0].plot([], [], "--", color="#673f77", label="Liulan planning box")
     handles = [
-        axes[0].lines[0], Patch(color=COLORS[1], label="Excluded / no support"),
-        Patch(color=COLORS[3], label="Common radar support"),
-        Patch(color=COLORS[4], label="Estimated new inundation"),
-        Patch(facecolor=COLORS[2], edgecolor="#dce1e4", label="Supported, no new inundation"),
+        Line2D([],[],ls="--",color="#673f77",label="Original Liulan box"),
+        Line2D([],[],color="#273d49",label="Expanded boundary"),
+        Patch(color=COLORS[3],label="Coverage (A) / flood (B) in original box"),
+        Patch(color=COLORS[4],label="Added common support (A)"),
+        Patch(color=COLORS[5],label="Added new inundation (B)"),
+        Patch(color=COLORS[1],label="Excluded / unknown flood status"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=8,
-               bbox_to_anchor=(.52,.005))
-    fig.subplots_adjust(left=.10, right=.99, top=.90, bottom=.25, wspace=.13)
+    fig.legend(handles=handles,loc="lower center",ncol=3,frameon=False,fontsize=7.3,
+               bbox_to_anchor=(.50,.006),columnspacing=1.2)
+    fig.subplots_adjust(left=.10,right=.99,top=.82,bottom=.25,wspace=.13)
     fig.savefig(ROOT/"paper/figures/a3_expanded_coverage.png", dpi=320, facecolor="white")
     plt.close(fig)
 
