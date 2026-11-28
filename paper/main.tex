@@ -877,10 +877,48 @@ reported coverage and shortfall in these tested deployments.
 
 When worst shortfall takes precedence, release a batch only after
 confirming incoming access, dry storage, receipt and onward delivery.
-Use the southeast fallback if any check remains unresolved before
-departure. After arrival, count trapped stock separately and dispatch
+Use the southeast fallback when its routes are confirmed open and an
+eastern check remains unresolved before departure. After arrival, count trapped stock separately and dispatch
 only releasable rations. If local delivery also fails, treat eastern
 stock as fully inaccessible until new access is verified.
+
+\paragraph{Southeast and eastern access stress.}
+We replay the expanded OD matrices for three flood scenarios, two road
+rules and four access states. A blocked entrance or failed eastern last
+mile removes its outgoing OD arcs while the committed stock stays at
+that site. We compare all 500 at the southeast entrance, 450 there
+with 25 each at the west and north entrances, and 350 there with 150
+already received at the eastern point. Two further runs hold all 50
+reserve rations at one original entrance. The 120 cases retain the
+same demand, travel limits and priority grids.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/a5_expanded_access_stress.png}
+\caption{Access stress with unknown-road closures. Cells show top-ten
+demand coverage (bold) and unmet ration equivalents (below). All plans
+hold 500 rations. SE denotes the southeast entrance.}
+\label{fig:expanded-access-stress}
+\end{figure}
+
+With the southeast entrance blocked and eastern routes intact,
+prepositioned stock delivers approximately 150 rations under both road
+rules. Under the unknown-road closures, top-ten coverage is 11.46\%,
+7.64\% and 5.81\% for the strict, central and broad scenarios, and the
+worst shortfall is 13,011.99 rations. If the east last mile also fails,
+all three plans have a broad shortfall of 13,161.98 and zero broad top-ten
+coverage under unknown-road closures. The split reserve delivers 26.36,
+1.08 and 0.89 ration equivalents with both sites blocked under the
+flooded-road rule, and 0.02, 0.71 and 0.00 when unknown routes are also
+closed. Neither single-entrance reserve improves broad coverage of the
+top ten under either road rule.
+
+If the southeast entrance fails before dispatch, verify independent
+onward access and stock receipt at the eastern point, then release
+accessible stock. If its last mile also fails, release the reserve
+onto verified routes, record residual demand by grid and request
+independent access or resupply for the unmet demand. Stock at a
+blocked site remains there in the 500-ration calculation.
 
 \section{Sensitivity and Error Analysis}
 

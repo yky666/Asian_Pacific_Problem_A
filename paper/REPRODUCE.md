@@ -110,3 +110,5 @@ The P1 architecture diagram is drawn by src/quality_checks/plot_p1_architecture.
 - A5 ships the directed graph, scenario settings, route examples, demand and stock comparisons. Full optimization also needs the DEM and WorldCover layers used in the route audit.
 
 The official competition input and raw external source downloads remain available through the competition, providers or original project archive. The packaged audit checks the published tables directly from the derived evidence.
+
+Replay the A5 entrance and last-mile stress with python src/data/stress_expanded_a5_access.py . <fresh-run-directory>. The run crosses five stock placements, four access states, two road rules and three flood scenarios. Run python src/quality_checks/plot_expanded_a5_access.py against the archived output to reconcile all 120 summaries against 26,480 grid dispatch rows and regenerate the figure. Input hashes, stock placements and removed origins are recorded in the run's summary.

@@ -1,0 +1,56 @@
+{
+  "inputs_sha256": {
+    "runs/a5_expanded_plans_v1/od_costs.csv": "d37aa80ad86635a2532c439f27c7264cd4f26705655321ec4e2816d7ecb80d05",
+    "runs/a5_expanded_plans_v1/report.json": "5a63ed112e5818d0c6f737a93c039e91962bde5c8c8800eea5e2cf6dff296360",
+    "configs/data/a5_hengzhou_planning_scenarios.json": "4f1bd9b9c7192a6cef1fcbba7f53e945b7f18a0431f6473a374c2724f8a4e1b9"
+  },
+  "plans": {
+    "southeast": {
+      "west_ingress": 0,
+      "southeast_ingress": 500,
+      "north_ingress": 0,
+      "eastern_temporary": 0
+    },
+    "mobile": {
+      "west_ingress": 25,
+      "southeast_ingress": 450,
+      "north_ingress": 25,
+      "eastern_temporary": 0
+    },
+    "east": {
+      "west_ingress": 0,
+      "southeast_ingress": 350,
+      "north_ingress": 0,
+      "eastern_temporary": 150
+    },
+    "mobile_north": {
+      "west_ingress": 0,
+      "southeast_ingress": 450,
+      "north_ingress": 50,
+      "eastern_temporary": 0
+    },
+    "mobile_west": {
+      "west_ingress": 50,
+      "southeast_ingress": 450,
+      "north_ingress": 0,
+      "eastern_temporary": 0
+    }
+  },
+  "blocked_origins": {
+    "normal": [],
+    "southeast_blocked": [
+      "southeast_ingress"
+    ],
+    "east_last_mile": [
+      "eastern_temporary"
+    ],
+    "both": [
+      "southeast_ingress",
+      "eastern_temporary"
+    ]
+  },
+  "total_stock": 500,
+  "scenario_rows": 120,
+  "outage_plan_rows": 40,
+  "dispatch_rows": 26480
+}
