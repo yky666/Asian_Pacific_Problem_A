@@ -1,0 +1,243 @@
+{
+  "input_sha256": {
+    "runs/a4_a5_hengzhou_scenarios_v1/osm_buffered_graph.json": "f18aa47a664c0cc6d72159692c353322dfafb140d39727b738298ef93906b23e",
+    "runs/a3_hengzhou_expanded_v1/expanded_masks.tif": "b93a003cbef6069ccf75bf204dcead3af5e7ef85f5ebad06c5cd61ef10a7ccbf",
+    "runs/a4_a5_hengzhou_expanded_v1/a4_grids_1000m.csv": "0f74c7b48bbb2d512083bd142bfcfa67c9b2bf002060acf918e1100d352bb052",
+    "runs/a5_expanded_plans_v1/report.json": "5a63ed112e5818d0c6f737a93c039e91962bde5c8c8800eea5e2cf6dff296360",
+    "configs/data/a5_hengzhou_planning_scenarios.json": "4f1bd9b9c7192a6cef1fcbba7f53e945b7f18a0431f6473a374c2724f8a4e1b9"
+  },
+  "dual_cut_osm_nodes": [
+    "11142999482",
+    "4806281926"
+  ],
+  "cut_counts": {
+    "strict": {
+      "closed_segments": 1430,
+      "incident_to_failed_sites": 4
+    },
+    "central": {
+      "closed_segments": 1526,
+      "incident_to_failed_sites": 4
+    },
+    "broad": {
+      "closed_segments": 1775,
+      "incident_to_failed_sites": 4
+    }
+  },
+  "eligible_nodes_before_top10_screen": 442,
+  "candidates": 378,
+  "shortlist": 39,
+  "screened_pairs": 715,
+  "separation_m": 6665.297664866982,
+  "initial_stock": 500,
+  "sites": [
+    {
+      "site": "west_ingress",
+      "osm_node": "12717674609",
+      "lon": 109.1979271,
+      "lat": 22.9148739,
+      "baseline_inbound_minutes": 0.0,
+      "strict_stressed_inbound_minutes": 0.0,
+      "central_stressed_inbound_minutes": 0.0,
+      "broad_stressed_inbound_minutes": 0.0
+    },
+    {
+      "site": "southeast_ingress",
+      "osm_node": "11142999482",
+      "lon": 109.3740715,
+      "lat": 22.8577318,
+      "baseline_inbound_minutes": null,
+      "strict_stressed_inbound_minutes": null,
+      "central_stressed_inbound_minutes": null,
+      "broad_stressed_inbound_minutes": null
+    },
+    {
+      "site": "north_ingress",
+      "osm_node": "5126809908",
+      "lon": 109.2412717,
+      "lat": 23.031003,
+      "baseline_inbound_minutes": 0.0,
+      "strict_stressed_inbound_minutes": 0.0,
+      "central_stressed_inbound_minutes": 0.0,
+      "broad_stressed_inbound_minutes": 0.0
+    },
+    {
+      "site": "eastern_temporary",
+      "osm_node": "4806281926",
+      "lon": 109.3677163,
+      "lat": 22.9088239,
+      "baseline_inbound_minutes": null,
+      "strict_stressed_inbound_minutes": null,
+      "central_stressed_inbound_minutes": null,
+      "broad_stressed_inbound_minutes": null
+    },
+    {
+      "site": "backup_a",
+      "osm_node": "3154214015",
+      "lon": 109.376987,
+      "lat": 22.884232,
+      "baseline_inbound_minutes": 23.93604949891029,
+      "strict_stressed_inbound_minutes": null,
+      "central_stressed_inbound_minutes": null,
+      "broad_stressed_inbound_minutes": null
+    },
+    {
+      "site": "backup_b",
+      "osm_node": "4804714848",
+      "lon": 109.3155474,
+      "lat": 22.903791,
+      "baseline_inbound_minutes": 23.33386776352614,
+      "strict_stressed_inbound_minutes": null,
+      "central_stressed_inbound_minutes": null,
+      "broad_stressed_inbound_minutes": null
+    }
+  ],
+  "scenarios": [
+    {
+      "plan": "east",
+      "scenario": "strict",
+      "demand": 2068.025000249109,
+      "delivered": 0.0,
+      "coverage": 0.0,
+      "gap": 2068.025000249109,
+      "top10_coverage": 0.0,
+      "top10_delivered": 0.0,
+      "top10_grids_served": 0,
+      "top10_grids_fully_served": 0
+    },
+    {
+      "plan": "east",
+      "scenario": "central",
+      "demand": 4321.748215018652,
+      "delivered": 0.0,
+      "coverage": 0.0,
+      "gap": 4321.748215018652,
+      "top10_coverage": 0.0,
+      "top10_delivered": 0.0,
+      "top10_grids_served": 0,
+      "top10_grids_fully_served": 0
+    },
+    {
+      "plan": "east",
+      "scenario": "broad",
+      "demand": 13161.984038152073,
+      "delivered": 0.0,
+      "coverage": 0.0,
+      "gap": 13161.984038152073,
+      "top10_coverage": 0.0,
+      "top10_delivered": 0.0,
+      "top10_grids_served": 0,
+      "top10_grids_fully_served": 0
+    },
+    {
+      "plan": "backup",
+      "scenario": "strict",
+      "demand": 2068.025000249109,
+      "delivered": 500.00000000000006,
+      "coverage": 0.24177657423859544,
+      "gap": 1568.025000249109,
+      "top10_coverage": 0.2706992443128517,
+      "top10_delivered": 354.3472024665111,
+      "top10_grids_served": 4,
+      "top10_grids_fully_served": 3
+    },
+    {
+      "plan": "backup",
+      "scenario": "central",
+      "demand": 4321.748215018652,
+      "delivered": 499.99827130071327,
+      "coverage": 0.1156935217936002,
+      "gap": 3821.7499437179395,
+      "top10_coverage": 0.1273927110301858,
+      "top10_delivered": 249.9988225441445,
+      "top10_grids_served": 1,
+      "top10_grids_fully_served": 0
+    },
+    {
+      "plan": "backup",
+      "scenario": "broad",
+      "demand": 13161.984038152073,
+      "delivered": 499.99736760319246,
+      "coverage": 0.03798799376703935,
+      "gap": 12661.986670548878,
+      "top10_coverage": 0.10623218357788053,
+      "top10_delivered": 274.11181900391193,
+      "top10_grids_served": 2,
+      "top10_grids_fully_served": 2
+    },
+    {
+      "plan": "hybrid",
+      "scenario": "strict",
+      "demand": 2068.025000249109,
+      "delivered": 350.0,
+      "coverage": 0.1692436019670168,
+      "gap": 1718.0250002491089,
+      "top10_coverage": 0.2134035046512308,
+      "top10_delivered": 279.3466788637158,
+      "top10_grids_served": 3,
+      "top10_grids_fully_served": 2
+    },
+    {
+      "plan": "hybrid",
+      "scenario": "central",
+      "demand": 4321.748215018652,
+      "delivered": 349.9982713007137,
+      "coverage": 0.0809853452555202,
+      "gap": 3971.749943717939,
+      "top10_coverage": 0.08917511772113011,
+      "top10_delivered": 174.99960751471488,
+      "top10_grids_served": 1,
+      "top10_grids_fully_served": 0
+    },
+    {
+      "plan": "hybrid",
+      "scenario": "broad",
+      "demand": 13161.984038152073,
+      "delivered": 349.99736760319234,
+      "coverage": 0.02659153563692754,
+      "gap": 12811.986670548878,
+      "top10_coverage": 0.10623218357788053,
+      "top10_delivered": 274.11181900391193,
+      "top10_grids_served": 2,
+      "top10_grids_fully_served": 2
+    }
+  ],
+  "worst": [
+    {
+      "plan": "east",
+      "west_ingress": 0,
+      "southeast_ingress": 350,
+      "north_ingress": 0,
+      "eastern_temporary": 150,
+      "backup_a": 0,
+      "backup_b": 0,
+      "outage_stock": 500,
+      "worst_gap": 13161.984038152073,
+      "worst_top10": 0.0
+    },
+    {
+      "plan": "backup",
+      "west_ingress": 0,
+      "southeast_ingress": 0,
+      "north_ingress": 0,
+      "eastern_temporary": 0,
+      "backup_a": 250,
+      "backup_b": 250,
+      "outage_stock": 0,
+      "worst_gap": 12661.986670548878,
+      "worst_top10": 0.10623218357788053
+    },
+    {
+      "plan": "hybrid",
+      "west_ingress": 0,
+      "southeast_ingress": 0,
+      "north_ingress": 0,
+      "eastern_temporary": 150,
+      "backup_a": 175,
+      "backup_b": 175,
+      "outage_stock": 150,
+      "worst_gap": 12811.986670548878,
+      "worst_top10": 0.08917511772113011
+    }
+  ]
+}

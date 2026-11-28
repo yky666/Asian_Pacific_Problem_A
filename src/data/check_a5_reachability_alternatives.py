@@ -17,7 +17,7 @@ from scipy.spatial import cKDTree
 from allocate_a5_scenarios import CASES, adjacency, graph_records, road_masks, solve, write_csv
 
 
-def targets(rows, wet, affine, local_nodes, tree):
+def targets(rows, wet, affine, local_nodes, tree, *, include_centers=False):
     used = [r for r in rows if float(r["exposed_population_on_supported_cells_est"] or 0)>0]
     rr, cc = np.nonzero(wet==1)
     x, y = affine*(cc+.5,rr+.5)
@@ -31,8 +31,9 @@ def targets(rows, wet, affine, local_nodes, tree):
             raise ValueError(f"No wet model cell for {row['unit_id']}")
         centers.append(cell.mean(axis=0))
     distance, position=tree.query(centers)
-    return (used,np.array([float(r["exposed_population_on_supported_cells_est"]) for r in used]),
+    result = (used,np.array([float(r["exposed_population_on_supported_cells_est"]) for r in used]),
             np.array([float(r["priority_score"] or 0) for r in used]),local_nodes[position],distance)
+    return (*result, np.array(centers)) if include_centers else result
 
 
 def retained_paths(nominal_predecessors, actual, supply, targets):

@@ -920,6 +920,58 @@ onto verified routes, record residual demand by grid and request
 independent access or resupply for the unmet demand. Stock at a
 blocked site remains there in the 500-ration calculation.
 
+\paragraph{Independent backup hubs.}
+We remove the four road segments incident to the failed southeast and
+eastern sites from each directed graph, then retain the flooded-road
+and unknown-road closures. Candidate nodes lie at least 30~m from
+modeled water or missing coverage in all three scenarios and have at
+least one dry, observed local approach segment in each. They must
+also have a baseline feeder route from the west or north entrance
+within 45 minutes that avoids both failed nodes. Of 442 eligible
+nodes, 378 reach at least one top-ten grid in a stressed graph. We keep
+one representative per 1~km cell and compare 715 pairs separated by
+at least 1~km. The pair screen minimizes the worst attainable shortfall
+with 250 rations per hub, then maximizes minimum and mean attainable
+top-ten coverage. The allocation model replays the selected pair
+across all floods using the same 45-minute and 800~m limits.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Fixed 500-ration plans with both sites blocked and unknown-road
+closures. Cells show unmet ration equivalents and top-ten coverage.
+The broad scenario gives the maximum shortfall for each plan.}
+\label{tab:independent-hubs}
+\begin{tabular}{lrrr}
+\toprule
+Plan & Strict & Central & Broad\\
+\midrule
+SE 350 + east 150 & 2,068.03 / 0.00\% & 4,321.75 / 0.00\% & 13,161.98 / 0.00\%\\
+Hubs A/B, 250 each & 1,568.03 / 27.07\% & 3,821.75 / 12.74\% & 12,661.99 / 10.62\%\\
+East 150 + A/B, 175 each & 1,718.03 / 21.34\% & 3,971.75 / 8.92\% & 12,811.99 / 10.62\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/a5_backup_hub_routes.png}
+\caption{Dispatch routes for the two-hub split under both site outages
+and unknown-road closures. Numbered cells show served A4 priority
+ranks. Dashed links are modeled final connectors.}
+\label{fig:independent-hub-routes}
+\end{figure}
+
+The selected hubs are 6.67~km apart. The split delivers about 500
+rations per scenario and serves four, one and two top-ten grids,
+respectively (Table~\ref{tab:independent-hubs}). In the broad flood,
+hub B serves rank~1 and hub A serves rank~6
+(Figure~\ref{fig:independent-hub-routes}). Both hubs have baseline
+feeder travel times below 24 minutes. Across the three stressed
+graphs neither can be resupplied from the west or north entrance
+within 45 minutes. Their 250-ration stock levels therefore assume
+advance receipt, verified storage and independent onward access.
+
 \section{Sensitivity and Error Analysis}
 
 \paragraph{Reference error and validation.}

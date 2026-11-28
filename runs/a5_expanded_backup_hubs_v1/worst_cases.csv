@@ -1,0 +1,4 @@
+plan,west_ingress,southeast_ingress,north_ingress,eastern_temporary,backup_a,backup_b,outage_stock,worst_gap,worst_top10
+east,0,350,0,150,0,0,500,13161.984038152073,0.0
+backup,0,0,0,0,250,250,0,12661.986670548878,0.10623218357788053
+hybrid,0,0,0,150,175,175,150,12811.986670548878,0.08917511772113011

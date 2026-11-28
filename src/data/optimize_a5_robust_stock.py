@@ -23,7 +23,7 @@ def rank10(rows):
     return {r["unit_id"] for r in scored[:10]}
 
 
-def optimize(data, costs, fixed, floors, cfg):
+def optimize(data, costs, fixed, floors, cfg, *, temporary_capacity=150, include_flows=False):
     """One common integer stock vector, with separate dispatches by scenario."""
     limit=cfg["minutes_one_way_limit"]
     budget=cfg["main_supply_equivalents"]
@@ -42,7 +42,7 @@ def optimize(data, costs, fixed, floors, cfg):
     mat[0,:ns]=1
     lower[0]=upper[0]=budget
     mat[1,3:ns]=1
-    upper[1]=150
+    upper[1]=temporary_capacity
     objective_total=np.zeros(n)
     objective_priority=np.zeros(n)
     objective_full=np.zeros(n)
@@ -114,14 +114,17 @@ def optimize(data, costs, fixed, floors, cfg):
         stages.append(optimum)
         constraints.append(LinearConstraint(obj[None,:],-np.inf,optimum+2e-7))
     stock=np.rint(result.x[:ns]).astype(int)
-    if stock.sum()!=budget or stock[3:].sum()>150:
+    if stock.sum()!=budget or stock[3:].sum()>temporary_capacity:
         raise ValueError("Common inventory constraint violated")
-    outputs, per_grid={},[]
+    outputs, per_grid, shipments = {}, [], []
     for k in CASES:
         src,target=arcs[k]
         delivered=np.zeros_like(data[k]["demand"])
         used=np.zeros(ns)
         flow=np.maximum(0,result.x[offsets[k]])
+        if include_flows:
+            shipments.extend({"scenario": k, "site_index": int(a), "target_index": int(b), "rations": float(value)}
+                             for a, b, value in zip(src, target, flow, strict=True) if value > 1e-7)
         np.add.at(delivered,target,flow)
         np.add.at(used,src,flow)
         d=data[k]["demand"]
@@ -151,7 +154,7 @@ def optimize(data, costs, fixed, floors, cfg):
             "worst_coverage":min(v["coverage"] for v in outputs.values()),
             "worst_gap_rations":max(v["gap"] for v in outputs.values()),
             "worst_top10_coverage":min(v["top10_coverage"] for v in outputs.values()
-                                        if v["top10_coverage"] is not None),"objectives":stages},per_grid
+                                        if v["top10_coverage"] is not None),"objectives":stages, **({"shipments": shipments} if include_flows else {})},per_grid
 
 
 def path_audit(g, orig, temporary, ll, label, offset):

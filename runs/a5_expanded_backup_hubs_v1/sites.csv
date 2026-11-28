@@ -1,0 +1,7 @@
+site,osm_node,lon,lat,baseline_inbound_minutes,strict_stressed_inbound_minutes,central_stressed_inbound_minutes,broad_stressed_inbound_minutes
+west_ingress,12717674609,109.1979271,22.9148739,0.0,0.0,0.0,0.0
+southeast_ingress,11142999482,109.3740715,22.8577318,,,,
+north_ingress,5126809908,109.2412717,23.031003,0.0,0.0,0.0,0.0
+eastern_temporary,4806281926,109.3677163,22.9088239,,,,
+backup_a,3154214015,109.376987,22.884232,23.93604949891029,,,
+backup_b,4804714848,109.3155474,22.903791,23.33386776352614,,,
