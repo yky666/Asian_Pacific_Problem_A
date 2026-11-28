@@ -972,6 +972,19 @@ graphs neither can be resupplied from the west or north entrance
 within 45 minutes. Their 250-ration stock levels therefore assume
 advance receipt, verified storage and independent onward access.
 
+\paragraph{One backup hub fails.}
+Across seven splits from 150/350 through 350/150, 250/250
+minimizes the worst shortfall after either hub is cut: 12,911.99 ration
+equivalents. With A cut, top-ten coverage is 7.97\%, 0.00\% and
+4.92\% in the strict, central and broad floods. With B cut, coverage
+is 19.10\%, 12.74\% and 5.70\%. An unreceived batch stays at staging.
+A received batch stays at the isolated hub if outbound access fails.
+Before departure, verified feeder access and receiving capacity permit
+redirection. Capacity of 300 or 500 at the remaining hub reduces the
+worst shortfall to 12,861.99 or 12,661.99 respectively. In the central
+flood, B alone reaches none of the top ten even at 500 rations.
+Appendix~\ref{app:backup-stress} documents the routes and stock checks.
+
 \section{Sensitivity and Error Analysis}
 
 \paragraph{Reference error and validation.}
@@ -1024,7 +1037,7 @@ corresponding exposure to inventory loss.
 \noindent [7] WorldPop, Gridded Population Estimates, \url{https://www.worldpop.org/}, accessed 2026-11-28.\par
 \noindent [8] OpenStreetMap contributors, Map data, \url{https://www.openstreetmap.org/copyright}, 2026-11-28.\par
 \noindent [9] OpenAI Codex, desktop client 26.1117.4957.0 and GPT-6 family,
-OpenAI, 2026-11-26--2026-11-28.\par
+OpenAI, 2026-11-26--2026-11-29.\par
 \noindent [10] Olofsson et al., Good practices for estimating area and
 assessing accuracy of land change, \emph{Remote Sensing of Environment},
 148, 42--57, 2014. \url{https://doi.org/10.1016/j.rse.2014.02.015}.\par
@@ -1050,6 +1063,12 @@ Zenodo v2, 2026. \url{https://doi.org/10.5281/zenodo.21403922}.\par
 \noindent [19] Xinhua, Firsthand reporting from the Hengzhou reservoir
 flood rescue, 7 July 2026.
 \url{https://www.xinhuanet.com/politics/20260707/f0888d6283084f7f8501b3fadc7d2cca/c.html}.\par
+\noindent [20] Guangxi government portal, Hengzhou relief donation receiving
+locations, July 2026.
+\url{https://byte.gxnews.com.cn/www.gxzf.gov.cn/zt/jd/tszfbznl_281704/zcjd/t27885516.shtml}, accessed 2026-11-29.\par
+\noindent [21] Nanning Federation of Trade Unions, Field visit to the
+Hengzhou relief supply storage point, 10 July 2026.
+\url{https://www.nnzgh.org/xwzx/ghxw/nngh/2026-07-10/25216.html}, accessed 2026-11-29.\par
 \normalsize
 \appendix
 \section{Software and Reproduction Materials}
@@ -1060,6 +1079,44 @@ and prediction records, raster masks, result tables, code and numerical
 audit. OpenAI Codex [9] assisted with engineering, numerical checks,
 figures and drafting in Sections II--VI. The AI use statement describes
 these contributions.
+\clearpage
+\section{Single-Hub Failure and Feeder Audit}
+\label{app:backup-stress}
+In all 189 cases the southeast and eastern sites and the unknown-road
+edges remain closed. An unreceived batch is held at staging. An outbound
+cut removes three incident mapped segments at A or two at B. Capacity
+of 300 or 500 rations is an assumed limit in the early-redirection
+comparison. The 500-ration account always includes retained and trapped stock.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/a5_single_backup_stress.png}
+\caption{Single-hub stress across seven stock splits. Panel A shows the
+largest shortfall in the post-receipt outage tests. Panel B shows the
+top-ten coverage for the 250/250 split and conditional early redirection.}
+\label{fig:single-hub-stress}
+\end{figure}
+
+The baseline drive from the west takes 23.94~min to A, at a G209
+junction by the G80 ramp, and 23.33~min to B, on X474. The north route
+to B takes 38.18~min via X579 and X474. Those paths avoid both failed
+original sites and the other hub. In each of the three stressed
+graphs neither hub has a directed feeder path from the west or north.
+The OSM junctions provide road anchors for the model. A matching
+receiving bay, dry storage and usable capacity remain unverified.
+The 8 July notice identifies the Ma\-ling industrial park and Zhongken
+Tea temporary warehouse as event receiving sites [20, 21].
+Their operating conditions are recorded separately from the two
+candidate road nodes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.82\linewidth]{figures/a5_backup_feeder_routes.png}
+\caption{Baseline feeder routes available before the flood closures in
+the model. The lines stop at the road anchors. Facility ingress and
+unloading access require separate confirmation.}
+\label{fig:backup-feeders}
+\end{figure}
 \clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}

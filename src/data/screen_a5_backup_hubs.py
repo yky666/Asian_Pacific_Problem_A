@@ -32,7 +32,7 @@ def capped_service(a, b, demand, batch):
                batch + float(demand[a].sum()), batch + float(demand[b].sum()))
 
 
-def run(root, out):
+def prepare_replay(root):
     runs = root / "runs"
     graph_path = runs / "a4_a5_hengzhou_scenarios_v1/osm_buffered_graph.json"
     raster_path = runs / "a3_hengzhou_expanded_v1/expanded_masks.tif"
@@ -68,7 +68,7 @@ def run(root, out):
     inbound += origin_link[[0, 2], None] * connector_rate
     inbound_best = inbound.min(axis=0)
     dry_all = np.ones(len(xy), dtype=bool)
-    data, networks, top_dists, cut_counts = {}, {}, {}, {}
+    data, networks, top_dists, cut_counts, road_states = {}, {}, {}, {}, {}
     with rasterio.open(raster_path) as ds:
         band = lambda name: ds.read(ds.descriptions.index(name) + 1)
         frame = band("domain") == 1
@@ -91,6 +91,7 @@ def run(root, out):
             usable = local_edges & ~blocked & (history == 0) & (unknown == 0)
             dry_all &= eligible & np.isin(np.arange(len(xy)), np.unique(edges[usable]))
             networks[case] = stress
+            road_states[case] = (weight, blocked)
             cut_counts[case] = {"closed_segments": int(blocked.sum()),
                                 "incident_to_failed_sites": int(failed_edges.sum())}
             records = [row for row in rank_rows if row["scenario"] == case]
@@ -105,6 +106,30 @@ def run(root, out):
             distance_to_top[:, connector[top] > snap_limit] = np.inf
             top_dists[case] = distance_to_top
 
+    paths = (graph_path, raster_path, ranks_path, east_path, cfg_path)
+    routing = dict(roads=roads, xy=xy, ll=ll, ids=ids, edges=edges, starts=starts, ends=ends, keep=keep,
+                   times=times, failed_edges=failed_edges, origins=origins, origin_link=origin_link,
+                   base=base, road_states=road_states, project=project)
+    screen = (dry_all, inbound_best, top_dists, cut_counts)
+    return paths, cfg, data, networks, routing, screen
+
+
+def route_minutes(g, nodes, model, limit, snap_limit, connector_rate):
+    minutes = dijkstra(g, indices=nodes, limit=limit)[:, model["snaps"]]
+    minutes += model["connector"] * connector_rate
+    minutes[:, model["connector"] > snap_limit] = np.inf
+    return minutes
+
+
+def run(root, out):
+    paths, cfg, data, networks, routing, screen = prepare_replay(root)
+    dry_all, inbound_best, top_dists, cut_counts = screen
+    xy, ll, ids, origins, origin_link, project = (routing[k] for k in
+        ("xy", "ll", "ids", "origins", "origin_link", "project"))
+    specs = cfg["supply_road_access_candidates"]
+    limit = cfg["minutes_one_way_limit"]
+    snap_limit = cfg["last_mile_snap_limit_m"]
+    connector_rate = .06 / cfg["assumed_connector_speed_kmh"]
     pool = np.setdiff1d(np.flatnonzero(dry_all & (inbound_best <= limit)), origins)
     candidates, representatives = [], {}
     for node in pool:
@@ -124,13 +149,7 @@ def run(root, out):
                                **{k + "_top10_reachable_rations": v for k, v in zip(CASES, amounts)}))
     shortlist = sorted(v[1] for v in representatives.values())
 
-    def route_minutes(g, nodes, model):
-        minutes = dijkstra(g, indices=nodes, limit=limit)[:, model["snaps"]]
-        minutes += model["connector"] * connector_rate
-        minutes[:, model["connector"] > snap_limit] = np.inf
-        return minutes
-
-    service = {k: route_minutes(networks[k], shortlist, data[k]) <= limit for k in CASES}
+    service = {k: route_minutes(networks[k], shortlist, data[k], limit, snap_limit, connector_rate) <= limit for k in CASES}
     selected = None
     pair_count = 0
     for i, j in combinations(range(len(shortlist)), 2):
@@ -161,7 +180,7 @@ def run(root, out):
     costs, predecessors = {}, {}
     for case in CASES:
         g, model = networks[case], data[case]
-        costs[case] = route_minutes(g, sites, model)
+        costs[case] = route_minutes(g, sites, model, limit, snap_limit, connector_rate)
         costs[case][1] = np.inf
         costs[case][3] = np.inf
         _, predecessors[case] = dijkstra(g, indices=sites, return_predecessors=True, limit=limit)
@@ -219,7 +238,7 @@ def run(root, out):
     (out / "routes.geojson").write_text(json.dumps(dict(type="FeatureCollection", features=features)) + "\n",
                                         encoding="utf-8")
     hashes = {}
-    for p in (graph_path, raster_path, ranks_path, east_path, cfg_path):
+    for p in paths:
         with p.open("rb") as stream:
             hashes[p.relative_to(root).as_posix()] = file_digest(stream, "sha256").hexdigest()
     report = dict(input_sha256=hashes, dual_cut_osm_nodes=[ids[n] for n in failed], cut_counts=cut_counts,

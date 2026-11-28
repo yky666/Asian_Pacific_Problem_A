@@ -1,0 +1,62 @@
+{
+  "inputs_sha256": {
+    "runs/a4_a5_hengzhou_scenarios_v1/osm_buffered_graph.json": "f18aa47a664c0cc6d72159692c353322dfafb140d39727b738298ef93906b23e",
+    "runs/a3_hengzhou_expanded_v1/expanded_masks.tif": "b93a003cbef6069ccf75bf204dcead3af5e7ef85f5ebad06c5cd61ef10a7ccbf",
+    "runs/a4_a5_hengzhou_expanded_v1/a4_grids_1000m.csv": "0f74c7b48bbb2d512083bd142bfcfa67c9b2bf002060acf918e1100d352bb052",
+    "runs/a5_expanded_plans_v1/report.json": "5a63ed112e5818d0c6f737a93c039e91962bde5c8c8800eea5e2cf6dff296360",
+    "configs/data/a5_hengzhou_planning_scenarios.json": "4f1bd9b9c7192a6cef1fcbba7f53e945b7f18a0431f6473a374c2724f8a4e1b9",
+    "runs/a5_expanded_backup_hubs_v1/report.json": "ddfcb6b1614e89cc566f62d801d915b32e13e44109d3f3b7f21dcf71a6774b94"
+  },
+  "total_stock": 500,
+  "allocations": 189,
+  "grid_records": 41706,
+  "feeder_checks": 32,
+  "splits": [
+    {
+      "planned_A": 150,
+      "planned_B": 350,
+      "worst_gap": 13011.986670548878,
+      "min_top10": 0.0
+    },
+    {
+      "planned_A": 200,
+      "planned_B": 300,
+      "worst_gap": 12961.986670548878,
+      "min_top10": 0.0
+    },
+    {
+      "planned_A": 225,
+      "planned_B": 275,
+      "worst_gap": 12936.986670548878,
+      "min_top10": 0.0
+    },
+    {
+      "planned_A": 250,
+      "planned_B": 250,
+      "worst_gap": 12911.986670548878,
+      "min_top10": 0.0
+    },
+    {
+      "planned_A": 275,
+      "planned_B": 225,
+      "worst_gap": 12936.986670548878,
+      "min_top10": 0.0
+    },
+    {
+      "planned_A": 300,
+      "planned_B": 200,
+      "worst_gap": 12961.986670548878,
+      "min_top10": 0.0
+    },
+    {
+      "planned_A": 350,
+      "planned_B": 150,
+      "worst_gap": 13011.986670548878,
+      "min_top10": 0.0
+    }
+  ],
+  "simulated_incident_road_segments": {
+    "A": 3,
+    "B": 2
+  }
+}

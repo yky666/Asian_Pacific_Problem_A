@@ -41,8 +41,11 @@ departure, use the southeast entrance only if its routes are open. If
 the southeast entrance fails, release eastern stock where onward
 access is verified. If both dispatch routes fail, activate the two backup hubs only
 after confirming that stock was received in advance and onward routes
-are usable. The model tests 250 rations at each hub. Check storage,
-staffing and final access before stocking the sites. Request separately
+are usable. The model tests 250 rations at each hub. Confirm a dry storage bay,
+staffing and vehicle access before stocking. If one hub fails before
+departure, redirect only to the verified receiving capacity of the
+other site and retain the balance at staging. After receipt, release
+only stock that still has a verified outbound route. Request separately
 routed resupply for remaining demand and record inaccessible stock at
 the site holding it.
 

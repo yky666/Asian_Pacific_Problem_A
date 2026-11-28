@@ -104,6 +104,11 @@ def build(root, output, disclosure):
     paths.add(Path("docs/source_notes/a5_expanded_backup_hubs_2026-11-29.md"))
     paths.add(Path("docs/ai_usage/2026-11-29.md"))
     paths.add(Path("paper/figures/a5_backup_hybrid_routes.png"))
+    paths.update(Path("runs/a5_expanded_single_backup_v1")/name for name in (
+        "report.json", "scenario_results.csv", "worst_cases.csv", "dispatch_by_grid.csv", "feeder_routes.csv",
+        "feeder_routes.geojson", "split_comparison.csv", "storage_inventory.json",
+    ))
+    paths.add(Path("docs/source_notes/a5_single_backup_2026-11-29.md"))
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"

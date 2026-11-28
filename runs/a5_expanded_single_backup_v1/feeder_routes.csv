@@ -1,0 +1,33 @@
+hub,source,state,minutes,within_45,road_corridors,road_segments
+A,west,baseline_dual,23.93604949891029,True,tertiary > X470 > secondary > motorway_link > G80 > motorway_link,182
+A,north,baseline_dual,47.81444670818216,False,X579 > X474 > X470 > secondary > motorway_link > G80 > motorway_link,563
+A,west,baseline_peer_cut,23.93604949891029,True,tertiary > X470 > secondary > motorway_link > G80 > motorway_link,182
+A,north,baseline_peer_cut,47.81444670818216,False,X579 > X474 > X470 > secondary > motorway_link > G80 > motorway_link,563
+A,west,strict_dual,,False,,0
+A,north,strict_dual,,False,,0
+A,west,central_dual,,False,,0
+A,north,central_dual,,False,,0
+A,west,broad_dual,,False,,0
+A,north,broad_dual,,False,,0
+A,west,strict_peer_cut,,False,,0
+A,north,strict_peer_cut,,False,,0
+A,west,central_peer_cut,,False,,0
+A,north,central_peer_cut,,False,,0
+A,west,broad_peer_cut,,False,,0
+A,north,broad_peer_cut,,False,,0
+B,west,baseline_dual,23.33386776352614,True,tertiary > X470 > X474,170
+B,north,baseline_dual,38.18294505708796,True,X579 > X474,471
+B,west,baseline_peer_cut,23.33386776352614,True,tertiary > X470 > X474,170
+B,north,baseline_peer_cut,38.18294505708796,True,X579 > X474,471
+B,west,strict_dual,,False,,0
+B,north,strict_dual,,False,,0
+B,west,central_dual,,False,,0
+B,north,central_dual,,False,,0
+B,west,broad_dual,,False,,0
+B,north,broad_dual,,False,,0
+B,west,strict_peer_cut,,False,,0
+B,north,strict_peer_cut,,False,,0
+B,west,central_peer_cut,,False,,0
+B,north,central_peer_cut,,False,,0
+B,west,broad_peer_cut,,False,,0
+B,north,broad_peer_cut,,False,,0

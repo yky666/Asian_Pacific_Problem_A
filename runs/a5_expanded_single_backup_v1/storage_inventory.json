@@ -1,0 +1,56 @@
+{
+  "source": "guangxi-260101.osm.pbf",
+  "pbf_sha256": "afc28a77aae060fe7bfa328edc903c5e7e9457c4ddf8794080a1b5b1c739f8bb",
+  "radius_m": 500,
+  "anchor_tags": {
+    "backup_a": {},
+    "backup_b": {}
+  },
+  "nearby": {
+    "backup_a": [
+      {
+        "osm_id": 528981817,
+        "type": "way",
+        "distance_m": 290.76,
+        "tags": {
+          "landuse": "residential"
+        }
+      },
+      {
+        "osm_id": 7999979688,
+        "type": "node",
+        "distance_m": 329.59,
+        "tags": {
+          "name": "振兴"
+        }
+      },
+      {
+        "osm_id": 231114498,
+        "type": "way",
+        "distance_m": 456.11,
+        "tags": {
+          "name": "兴六高速"
+        }
+      },
+      {
+        "osm_id": 488313099,
+        "type": "way",
+        "distance_m": 474.79,
+        "tags": {
+          "name": "兴六高速"
+        }
+      }
+    ],
+    "backup_b": [
+      {
+        "osm_id": 7999979692,
+        "type": "node",
+        "distance_m": 272.88,
+        "tags": {
+          "name": "宿龙"
+        }
+      }
+    ]
+  },
+  "scope": "Mapped features only. No assessment of loading access, dry storage or available capacity."
+}
