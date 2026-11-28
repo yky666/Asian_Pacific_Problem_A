@@ -21,7 +21,7 @@ SEGMENT_WAY = 488119420
 SEGMENT_NODES = ("4804714838", "4804714837")
 
 
-def run(root, out):
+def prepare_stock_graphs(root):
     paths, cfg, data, _, routing, _ = prepare_replay(root)
     runs = root/"runs"
     pair_path = runs/"a5_expanded_backup_hubs_v1/report.json"
@@ -90,6 +90,13 @@ def run(root, out):
                                                      minutes=float(time) if np.isfinite(time) else None,
                                                      within_45=bool(time<=limit)))
 
+    geometry = (ll, ids, i, j, nodes, length)
+    return (*paths, pair_path, triple_path), cfg, data, matrices, inbound_rows, segment_rows, geometry
+
+
+def run(root, out):
+    paths, cfg, data, matrices, inbound_rows, segment_rows, geometry = prepare_stock_graphs(root)
+    ll, ids, i, j, nodes, length = geometry
     outputs, summaries, grids = [], [], []
     solved={}
     for road in ROAD_STATES:
@@ -132,7 +139,7 @@ def run(root, out):
                       ("C_ingress_checks",inbound_rows),("X474_segment_samples",segment_rows)):
         write_csv(out/f"{name}.csv",rows)
     hashes={}
-    for path in (*paths,pair_path,triple_path):
+    for path in paths:
         with path.open("rb") as f:
             hashes[path.relative_to(root).as_posix()]=file_digest(f,"sha256").hexdigest()
     geometry=dict(type="FeatureCollection",features=[

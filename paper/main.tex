@@ -1002,7 +1002,7 @@ that state. The largest single-hub shortfall falls from 12,911.99 to
 12,853.59 ration equivalents. See Appendix~\ref{app:third-hub}. An expanded dose sweep selects 134
 rations at C by worst gap conditional on receipt; the two-hub
 fallback protects against an unconfirmed or failed receipt
-(Appendix~\ref{app:c-dose}).
+(Appendix~\ref{app:c-dose}). Partial receipt gives a 67-ration release threshold for the 134-ration plan after one A/B failure.
 
 \section{Sensitivity and Error Analysis}
 
@@ -1230,6 +1230,47 @@ onward access before committing stock. Use early A/B redirection if
 the checks are unresolved, conditional on both receiving sites.
 After commitment, record the unreceived or trapped stock at its actual
 location and allocate only from releasable stock.
+\clearpage
+\section{Partial Receipt and Trapping at C}
+\label{app:c-partial}
+We hold the initial stock at 500 and compare C plans of 100, 125,
+134 and 150 against early redirection to 250 at each of A and B.
+For every integer stock releasable from C, we replay both X474
+states, the three floods and three A/B access states. C's planned
+stock consists of releasable, trapped and unreceived rations.
+Unreceived stock stays at staging. Partial stock loss leaves the
+remaining onward routes in place; full outbound failure removes
+C's incident edges. This yields 9,324 evaluations with all other
+road rules held fixed.
+
+We require the three-flood maximum gap to be no higher and the
+top-ten coverage in each flood to be no lower than the matched A/B
+fallback. Once one of A or B fails, the respective release thresholds
+are 50, 63, 67 and 75 rations across both X474 states, taking the
+higher requirement across A and B loss. With A cut and 67 of 134
+rations releasable, the worst gap equals 12,911.99 and central top-ten
+coverage is 3.41\% with X474 closed or 8.89\% with it open. The
+fallback gives 0.00\% and 5.48\%, respectively. When both A and B
+remain usable, the 100 and 125 plans meet the rule with full release
+only. The 134 and 150 plans miss the gap criterion even at full
+release, by 0.60 and 16.60 rations respectively.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/a5_partial_c.png}
+\caption{Releasable C stock under A failure. The left panel shows the
+broad-flood shortfall, which is the maximum across the three floods.
+The right panel shows central-flood top-ten coverage under both
+X474 assumptions.}
+\label{fig:c-partial}
+\end{figure}
+
+The route and storage checks still leave exact X474 access at the
+decision time and C's usable capacity unresolved. Before commitment,
+use the two-point fallback if C cannot substantiate the receiving
+bay and releasable quantity needed for the intended plan. After
+commitment, use actual releasable stock and the verified graph,
+and keep unavailable stock at its recorded location.
 \clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}

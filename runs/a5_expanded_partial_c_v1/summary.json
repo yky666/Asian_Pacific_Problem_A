@@ -1,0 +1,73 @@
+{
+  "stock_total": 500,
+  "doses": [
+    100,
+    125,
+    134,
+    150
+  ],
+  "input_sha256": {
+    "runs/a4_a5_hengzhou_scenarios_v1/osm_buffered_graph.json": "f18aa47a664c0cc6d72159692c353322dfafb140d39727b738298ef93906b23e",
+    "runs/a3_hengzhou_expanded_v1/expanded_masks.tif": "b93a003cbef6069ccf75bf204dcead3af5e7ef85f5ebad06c5cd61ef10a7ccbf",
+    "runs/a4_a5_hengzhou_expanded_v1/a4_grids_1000m.csv": "0f74c7b48bbb2d512083bd142bfcfa67c9b2bf002060acf918e1100d352bb052",
+    "runs/a5_expanded_plans_v1/report.json": "5a63ed112e5818d0c6f737a93c039e91962bde5c8c8800eea5e2cf6dff296360",
+    "configs/data/a5_hengzhou_planning_scenarios.json": "4f1bd9b9c7192a6cef1fcbba7f53e945b7f18a0431f6473a374c2724f8a4e1b9",
+    "runs/a5_expanded_backup_hubs_v1/report.json": "ddfcb6b1614e89cc566f62d801d915b32e13e44109d3f3b7f21dcf71a6774b94",
+    "runs/a5_expanded_third_backup_v3/summary.json": "f1eb027465f8af52229dcd63287a5a69764ce1d6a66ea6881d9b8ad0c9c24ecb"
+  },
+  "solver_calls": 3108,
+  "scenarios": 9324,
+  "custody_examples": 318,
+  "gap_tolerance": 0.01,
+  "coverage_tolerance": 1e-05,
+  "robust_thresholds": [
+    {
+      "C_planned": 100,
+      "scope": "A_or_B_failure",
+      "minimum_releasable": 50,
+      "passing_quantities": "50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100"
+    },
+    {
+      "C_planned": 100,
+      "scope": "all_AB_states",
+      "minimum_releasable": 100,
+      "passing_quantities": "100"
+    },
+    {
+      "C_planned": 125,
+      "scope": "A_or_B_failure",
+      "minimum_releasable": 63,
+      "passing_quantities": "63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125"
+    },
+    {
+      "C_planned": 125,
+      "scope": "all_AB_states",
+      "minimum_releasable": 125,
+      "passing_quantities": "125"
+    },
+    {
+      "C_planned": 134,
+      "scope": "A_or_B_failure",
+      "minimum_releasable": 67,
+      "passing_quantities": "67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134"
+    },
+    {
+      "C_planned": 134,
+      "scope": "all_AB_states",
+      "minimum_releasable": null,
+      "passing_quantities": ""
+    },
+    {
+      "C_planned": 150,
+      "scope": "A_or_B_failure",
+      "minimum_releasable": 75,
+      "passing_quantities": "75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150"
+    },
+    {
+      "C_planned": 150,
+      "scope": "all_AB_states",
+      "minimum_releasable": null,
+      "passing_quantities": ""
+    }
+  ]
+}

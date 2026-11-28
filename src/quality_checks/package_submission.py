@@ -121,6 +121,10 @@ def build(root, output, disclosure):
         "C_ingress_checks.csv", "X474_segment_samples.csv", "C_site.csv", "C_storage_inventory.json", "anchors.geojson",
     ))
     paths.add(Path("docs/source_notes/a3_a5_x474_c_followup_2026-11-29.md"))
+    paths.update(Path("runs/a5_expanded_partial_c_v1")/name for name in (
+        "summary.json", "scenario_results.csv", "thresholds.csv", "robust_thresholds.csv", "custody_examples.csv",
+    ))
+    paths.add(Path("docs/source_notes/a5_partial_c_2026-11-29.md"))
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"
