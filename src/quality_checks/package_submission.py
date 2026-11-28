@@ -19,6 +19,7 @@ def build(root, output, disclosure):
         "apmcmthesis.cls", "apmcmthesis.cfg",
         "p1_rows.tex", "scenario_chain_rows.tex", "numeric_audit.json", "REPRODUCE.md", "SUBMISSION_CHECK.md",
         "scope_dispatch_rows.tex", "scope_dispatch_text.tex",
+        "expanded_plan_rows.tex",
     ))
     for texfile in ("main.tex", "q1_verified.tex"):
         path = root/"paper"/texfile
@@ -83,6 +84,11 @@ def build(root, output, disclosure):
         paths.update(location/name for name in (
             "summary.json", "exposure_1000m.csv", "exposure_2000m.csv", "road_intersections.geojson",
         ))
+    paths.update(Path("runs/a5_expanded_plans_v1")/name for name in (
+        "report.json", "west_frontier.geojson", "west_grid_diagnostics.csv",
+        "dispatch_by_grid.csv", "od_costs.csv",
+    ))
+    paths.add(Path("docs/source_notes/a5_expanded_plans_2026-11-28.md"))
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"

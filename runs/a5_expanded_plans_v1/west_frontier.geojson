@@ -1,0 +1,142 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            109.1979057,
+            22.9141475
+          ],
+          [
+            109.1978306,
+            22.9146911
+          ]
+        ]
+      },
+      "properties": {
+        "way": 1373581237,
+        "ref": null,
+        "name": null,
+        "node_a": 12717674607,
+        "node_b": 12717674608,
+        "length_m": 60.69212037373159,
+        "wet_sampled_m": 34.68121164213233,
+        "unknown_share": 0.0,
+        "reason": "wet closure",
+        "eligible_grids_if_only_edge_restored": 0,
+        "eligible_rations_if_only_edge_restored": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            109.1988605,
+            22.9112516
+          ],
+          [
+            109.1988283,
+            22.9107278
+          ]
+        ]
+      },
+      "properties": {
+        "way": 1373581237,
+        "ref": null,
+        "name": null,
+        "from_node": 12717674593,
+        "to_node": 12717674592,
+        "length_m": 58.10229987302508,
+        "wet_sampled_m": 29.05114993651254,
+        "coordinates": [
+          [
+            109.1988605,
+            22.9112516
+          ],
+          [
+            109.1988283,
+            22.9107278
+          ]
+        ],
+        "reason": "minimum-repair example"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            109.1979057,
+            22.9141475
+          ],
+          [
+            109.1979164,
+            22.9136731
+          ]
+        ]
+      },
+      "properties": {
+        "way": 1373581237,
+        "ref": null,
+        "name": null,
+        "from_node": 12717674607,
+        "to_node": 12717674606,
+        "length_m": 52.549010325146405,
+        "wet_sampled_m": 35.0326735500976,
+        "coordinates": [
+          [
+            109.1979057,
+            22.9141475
+          ],
+          [
+            109.1979164,
+            22.9136731
+          ]
+        ],
+        "reason": "minimum-repair example"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            109.1978306,
+            22.9146911
+          ],
+          [
+            109.1979057,
+            22.9141475
+          ]
+        ]
+      },
+      "properties": {
+        "way": 1373581237,
+        "ref": null,
+        "name": null,
+        "from_node": 12717674608,
+        "to_node": 12717674607,
+        "length_m": 60.69212037373159,
+        "wet_sampled_m": 34.68121164213233,
+        "coordinates": [
+          [
+            109.1978306,
+            22.9146911
+          ],
+          [
+            109.1979057,
+            22.9141475
+          ]
+        ],
+        "reason": "minimum-repair example"
+      }
+    }
+  ]
+}

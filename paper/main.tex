@@ -428,6 +428,15 @@ support after the terrain and observation screens.}
 \label{fig:a3-wider}
 \end{figure}
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/a3_scope_change.png}
+\caption{Water change before and after expanding the assessment area.
+Dark bars show the original box; added lengths show the surrounding
+common-support area. End labels report the full expanded estimates.}
+\label{fig:a3-scope-change}
+\end{figure}
+
 \section{Problem 4: Spatial Disaster Assessment}
 \subsection{Exposure and Assessment Units}
 For each 1 km grid, the flood fraction uses the valid image area. We
@@ -772,6 +781,66 @@ deliverable stock as the new inundation mask expands across the network.
 Closing eligible roads with high unknown shares reduces strict-case
 coverage from 24.18\% to 10.45\%, while the broad shortfall remains
 12,945.99 ration equivalents.
+
+\subsection{Western Access and Eastern Prepositioning}
+In the broad case, the west entrance reaches 134 demand grids on the
+nominal directed graph, with or without the G80 restriction proxy.
+It reaches zero after scenario wet-road closures. Using mutually
+exclusive causes, 105 grids (2,198.37 ration equivalents) fail the
+800 m connector limit and the other 135 (10,963.61 equivalents)
+lose directed connectivity. No grid is excluded solely by the
+45-minute cap. Joint relaxation to 60 minutes and 1,200 m restores
+no eligible grid.
+
+The first outgoing cut is an unnamed OSM way segment
+\texttt{1373581237}, 60.69 m long with 34.68 m of sampled wet exposure.
+Reopening that segment alone restores no delivery. A minimum-repair
+diagnostic route to grid \texttt{utm49\_1000\_315\_2534} crosses three
+closed segments of that same way. Restoring the full way in the model
+reconnects two grids with 283.18 equivalents of demand. These segments
+are field-check locations derived from the model.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.90\linewidth]{figures/a5_expanded_west_cut.png}
+\caption{Broad scenario access check. The west inset numbers three
+modeled closures on OSM way 1373581237 along a minimum-repair path.
+The eastern triangle marks the screened prepositioning candidate.}
+\label{fig:a5-west-cut}
+\end{figure}
+
+The eastern candidate was screened from 98 OSM junctions east of
+109.30$^\circ$ E, with at least 30 m of separation from water or absent
+support and a dry local link in all three scenarios. Ranking emphasizes
+additional broad-case top-ten demand reachable beyond the original
+entrances. We select node \texttt{4806281926} and cap its stock at 150.
+The same integer allotment is held across scenarios and again during
+the unknown-road stress test, which closes eligible non-bridge segments
+with at least 35\% unknown samples.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Expanded stock plans at 500 rations. Each scenario cell shows
+overall / top-ten ration coverage. The worst gap is in ration equivalents.}
+\label{tab:a5-expanded-plans}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Plan & Road rule & Strict & Central & Broad & Worst gap \\
+\midrule
+\inputtablerows expanded_plan_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rebalancing puts 500 rations at the southeast entrance. The preposition
+plan puts 350 there and 150 at the eastern candidate. Both reduce the
+worst gap by 284 rations and retain that gain under unknown-road closure.
+Eastern prepositioning increases broad top-ten coverage from 5.70\%
+under entrance rebalancing to 11.51\%. The central and broad graphs
+show no incoming route to the candidate from the original entrances.
+The 150 rations must already be at the candidate when access is lost.
+Field-confirmed storage and receipt are conditions for using this plan.
 
 \section{Sensitivity and Error Analysis}
 

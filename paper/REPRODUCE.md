@@ -93,6 +93,10 @@ To recompute the GIS overlays, run `src/data/prepare_expanded_hengzhou_exposure.
 
 The supplementary per-class RF archive under `runs/a2_team_per_class_rf_reference_v1/` records the upstream commit, split, thresholds, metrics and tile records. It uses the external WorldCover map and is included as an A2 comparison.
 
+Run `python src/data/compare_expanded_a5_plans.py . <fresh-run-directory>` to reproduce the western cut diagnostics, screen the eastern site and solve all three 500-ration plans on the expanded footprint. The packaged input graph, A4 ranks, scenario raster and settings suffice. Run `python src/quality_checks/render_expanded_a5_plans.py` to replay the six plan/network combinations from the archived OD table and recreate the map and LaTeX rows. The unknown-road stress applies each plan's original stock vector.
+
+Run `python src/quality_checks/plot_a3_scope_change.py` to check that original and added areas sum to the expanded totals for each scenario and recreate the two-panel A3 comparison.
+
 The P1 architecture diagram is drawn by src/quality_checks/plot_p1_architecture.py from the implemented architecture in src/a2/research_torch.py.
 
 ## Where the data enter
