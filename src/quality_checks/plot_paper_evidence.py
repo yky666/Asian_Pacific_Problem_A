@@ -52,85 +52,40 @@ def grid_map():
 
 
 def handoff():
-    fig, ax = plt.subplots(figsize=(8.0, 6.05))
+    fig, ax = plt.subplots(figsize=(8.3, 2.45))
     fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
     ax.set(xlim=(0, 1), ylim=(0, 1))
     ax.axis("off")
-    dark = "#183544"
-    blue = "#24647c"
-    teal = "#196953"
-    purple = "#6a4977"
+    blue, teal, purple = "#225e78", "#196953", "#684778"
 
-    def card(x, top, width, height, title, steps, product, accent, inset=False):
-        bottom = top - height
-        header = .043 if inset else .051
-        ax.add_patch(Rectangle((x, bottom), width, height, fc="white", ec=accent, lw=1.1))
-        ax.add_patch(Rectangle((x, top - header), width, header, fc=accent, ec="none"))
-        ax.text(x+.016, top-header/2, title, color="white", fontsize=11.8 if inset else 12.7,
-                va="center", fontweight="bold")
-        for index, step in enumerate(steps):
-            step_y = top - header - .029 - index*.035
-            ax.plot(x+.017, step_y, "o", c=accent, markersize=3.1)
-            ax.text(x+.032, step_y, step, fontsize=11.5, color=dark, va="center")
-        ax.add_patch(Rectangle((x+.002, bottom+.002), width-.004, .040, fc="#eef4f6", ec="none"))
-        ax.text(x+.016, bottom+.022, product, fontsize=11.3, color=accent,
-                fontweight="bold", va="center")
+    def card(x, y, title, detail, accent):
+        ax.add_patch(Rectangle((x, y), .293, .33, fc="#f6f9fa", ec=accent, lw=1))
+        ax.plot([x, x + .293], [y + .33, y + .33], color=accent, lw=2)
+        ax.text(x + .014, y + .23, title, fontsize=12, color=accent, fontweight="bold")
+        ax.text(x + .014, y + .048, detail, fontsize=10.2, color="#23353d",
+                va="bottom", linespacing=1.35)
 
-    card(.026, .98, .443, .224, "A1  Flood mapping benchmark", (
-        "Official optical, SAR and labels",
-        "Align tiles; split 614 / 136 / 164",
-        "Lee threshold vs. RGB + SAR RF",
-    ), "Held-out area and pixel metrics", blue)
-    card(.531, .98, .443, .224, "A2  Multisource fusion", (
-        "RGB, SAR and pre-event water",
-        "Attachment vs. GEOID pretraining",
-        "Land cover and four intensity classes",
-    ), "Frozen P1  ·  cutoff 0.941654", blue)
+    def arrow(start, end, color, dashed=False):
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=11,
+                                     lw=1.25, ls="--" if dashed else "-", color=color,
+                                     shrinkA=0, shrinkB=0))
 
-    ax.add_patch(Rectangle((.026, .379), .948, .323, fc="#f7f9fa", ec="#b6c5cb", lw=1.1))
-    ax.text(.045, .676, "A3  Hengzhou event mapping", fontsize=13.8,
-            color=dark, fontweight="bold", va="center")
-    card(.044, .644, .425, .241, "Radar water balance", (
-        "4 July Sentinel-1D: earlier water",
-        "7 July GF3B + AIRSAT-05",
-        "New and receded water, 52.4302 km²",
-    ), "Strict / central / broad masks", teal, inset=True)
-    card(.531, .644, .425, .241, "P1 transfer check", (
-        "Sentinel-2 + each 7 July SAR scene",
-        "Common support: 45.6212 km²",
-        "Screen against pre-event water",
-    ), "P1 agreement for exposure", purple, inset=True)
-
-    card(.026, .316, .443, .224, "A4  Exposure and rescue priority", (
-        "1 km grids and valid-area masks",
-        "Estimate population and road exposure",
-        "Score severity and rank rescue needs",
-    ), "Demand and priority by scenario", teal)
-    card(.531, .316, .443, .224, "A5  Emergency supply allocation", (
-        "Apply road and travel-time rules",
-        "Allocate 500 rations by scenario",
-        "Compare detours, staging and fallback",
-    ), "Delivery, gap and priority coverage", teal)
-
-    def arrow(points, color, dashed=False):
-        linestyle = "--" if dashed else "-"
-        if len(points) > 2:
-            xs, ys = zip(*points[:-1])
-            ax.plot(xs, ys, color=color, lw=1.6, ls=linestyle, solid_capstyle="round")
-        ax.add_patch(FancyArrowPatch(points[-2], points[-1], arrowstyle="-|>",
-                                     mutation_scale=13, lw=1.6, linestyle=linestyle,
-                                     color=color, shrinkA=0, shrinkB=0))
-
-    arrow([(.475,.871),(.525,.871)], blue)
-    arrow([(.752,.751),(.752,.650)], blue)
-    arrow([(.25,.397),(.25,.323)], teal)
-    arrow([(.69,.397),(.69,.350),(.44,.350),(.44,.323)], purple, dashed=True)
-    arrow([(.475,.203),(.525,.203)], teal)
-    ax.plot([.035,.071], [.041,.041], color=teal, lw=1.6)
-    ax.text(.082, .041, "Main workflow", fontsize=11.7, color=dark, va="center")
-    ax.plot([.418,.454], [.041,.041], color=purple, lw=1.6, ls="--")
-    ax.text(.466, .041, "P1 exposure check", fontsize=11.7, color=dark, va="center")
-    fig.savefig(OUT / "a1_to_a5_handoff.png", dpi=240, facecolor="white")
+    x0, x1, x2 = .009, .3535, .698
+    top, bottom = .62, .07
+    card(x0, top, "A1  Attachment benchmark", "Lee threshold and RGB + SAR RF\nSpatial holdout and area error", blue)
+    card(x1, top, "A2  Fusion and grading", "Optical water evidence and SAR\nFrozen P1 checkpoint", blue)
+    card(x2, top, "A3  Hengzhou transfer", "P1 on two event SAR scenes\nAgreement on common support", purple)
+    card(x0, bottom, "A3  Radar consensus", "Earlier and event water\nThree new-inundation masks", teal)
+    card(x1, bottom, "A4  Exposure and priority", "Grid, population and roads\nDemand and priority per scenario", teal)
+    card(x2, bottom, "A5  Supply allocation", "Accessible routes and inventory\nCoverage and unmet demand", teal)
+    for y, color in ((top + .165, blue), (bottom + .165, teal)):
+        for a, b in ((x0, x1), (x1, x2)):
+            arrow((a + .297, y), (b - .006, y), color)
+    ax.plot([x2 + .148, x2 + .148, x1 + .148], [top, .51, .51],
+            ls="--", color=purple, lw=1.25)
+    arrow((x1 + .148, .51), (x1 + .148, bottom + .337), purple, dashed=True)
+    ax.text(.57, .55, "Exposure cross-check", fontsize=9, color=purple)
+    fig.savefig(OUT / "a1_to_a5_handoff.png", dpi=300, facecolor="white")
     plt.close(fig)
 
 

@@ -24,15 +24,20 @@ hashes. The holdout tests space-separated samples within the attachment.
 The nearest cross-fold footprint distances for train--validation,
 train--holdout, and validation--holdout are 4.149, 22.825, and
 2.074 km. These checks operate on the union of the three raster footprints
-for each tile.
+for each tile. Figure~\ref{fig:a1-team-example} illustrates what the
+three aligned inputs contribute at the land--water boundary.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=.95\linewidth]{figures/q1_three_panel.png}
 \caption{Pre-event optical image, post-event SAR and official reference.
 The annotated outlines identify the land--water transition for illustration.}
 \label{fig:a1-team-example}
 \end{figure}
+
+The SAR panel shows the post-event return, while the optical panel
+shows land cover before the event. The reference panel specifies the
+positive pixels used to train and score the classifier.
 
 \subsection{Lee threshold and random forest}
 The Lee-style preprocessing combines the local $7\times7$ mean $m$ and
@@ -90,6 +95,11 @@ The holdout reference measures 27.770 km$^2$ and the RF estimates
 tiles without positive reference pixels, the RF falsely flags 0.144
 km$^2$ and the Lee threshold 0.043 km$^2$. These tiles are summarized by
 FP area because their individual percentage errors have a zero denominator.
+The RF has 30.484 km$^2$ of symmetric area disagreement
+($A_{\mathrm{FP}}+A_{\mathrm{FN}}$), comprising 71.8\% false-positive
+area. Its signed excess of 13.282 km$^2$ reflects the cancellation of
+some FP and FN area. The two quantities answer different questions
+about spatial error and the error in total estimated area.
 
 \subsection{Land-cover diagnostics and key factors}
 Sixteen validation regions from the attachment RGB supply four
@@ -119,16 +129,33 @@ Using 2,000, 4,000 and 8,000 pixels per tile raises IoU slightly
 0.122 km$^2$. Those larger sampling budgets were evaluated on validation
 only. The reported holdout uses the archived 2,000-pixel configuration.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
+\noindent We compare added optical predictors with a larger training sample.
+\par\smallskip
+{
 \centering
-\includegraphics[width=.93\linewidth]{../runs/a1_validation_study_v1/sampling_and_features.png}
+\includegraphics[width=.88\linewidth]{../runs/a1_validation_study_v1/sampling_and_features.png}
 \caption{A1 validation sensitivity to the number of sampled training
 pixels and to the input features. Holdout settings remain fixed.}
 \label{fig:a1-ablation}
+\par
+}
+\smallskip\noindent Adding predictors yields the larger gain. The larger sampling budgets
+slightly increase area MAE.
 \end{figure}
 
-\begin{figure}[htbp]
+
+\begin{figure}[H]
+\noindent The validation examples show where false positives and false negatives
+occur relative to the reference boundary.
+\par\smallskip
+{
 \centering
 \includegraphics[width=\linewidth]{../runs/a1_validation_views_v1/validation_predictions.png}
 \caption{Attachment validation examples: pre-event RGB, post-event SAR, the official positive label, RF scores, and error masks.}
+\label{fig:a1-errors}
+\par
+}
+\smallskip\noindent The error masks reveal omissions and detections outside the reference.
+These patterns motivate the hard-tile comparisons in A2.
 \end{figure}

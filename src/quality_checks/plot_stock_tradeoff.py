@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.patches import Rectangle
 from matplotlib.ticker import MaxNLocator
 
 
@@ -15,11 +16,9 @@ def main():
     root = Path(__file__).resolve().parents[2]
     path = root / "runs/a5_preposition_sensitivity_v1/scenario_comparison.csv"
     with path.open(newline="", encoding="utf-8-sig") as stream:
-        broad = {
-            (int(row["prepositioned"]), int(row["assumed_trapped_pct"])): row
-            for row in csv.DictReader(stream)
-            if row["scenario"] == "broad"
-        }
+        rows = list(csv.DictReader(stream))
+    broad = {(int(row["prepositioned"]), int(row["assumed_trapped_pct"])): row
+             for row in rows if row["scenario"] == "broad"}
 
     baseline = float(broad[0, 0]["gap"])
     amounts = sorted({amount for amount, _ in broad if amount > 0})
@@ -34,13 +33,27 @@ def main():
         [int(broad[amount, share]["newly_served_grids"]) for amount in amounts]
         for share in shares
     ])
+    for row in rows:
+        key = int(row["prepositioned"]), int(row["assumed_trapped_pct"])
+        if float(row["gap"]) > float(broad[key]["gap"]) + 0.001:
+            raise ValueError(f"The broad scenario does not have the largest gap for {key}")
+    milestones = []
+    for i, counts in enumerate(grids):
+        matches = np.flatnonzero(counts >= 2)
+        if matches.size:
+            milestones.append((i, int(matches[0])))
+    print(f"Verified {len(broad)} stock/loss settings.")
+    print("First tested batches reaching at least two extra grids:",
+          [(shares[i], amounts[j]) for i, j in milestones])
 
     with plt.rc_context({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False}):
         fig, (left, right) = plt.subplots(1, 2, figsize=(7.6, 2.63))
-        colors = plt.get_cmap("YlOrBr")(np.linspace(.38, .94, len(shares)))
-        for share, gaps, color in zip(shares, gap_increases, colors):
-            left.plot([0, *amounts], [0, *gaps], color=color, marker="o", ms=3.5, lw=1.6)
-            left.text(amounts[-1] + 4, round(gaps[-1]), f"{share}%", color="#49362b", va="center")
+        colors = ("#596067", "#0072B2", "#009E73", "#A35B00", "#80366C")
+        markers = ("o", "s", "^", "D", "P")
+        for share, gaps, color, marker in zip(shares, gap_increases, colors, markers, strict=True):
+            left.plot([0, *amounts], [0, *gaps], color=color, marker=marker, ms=3.8, lw=1.6)
+            left.text(amounts[-1] + 4, round(gaps[-1]), f"{share}%", color=color, va="center",
+                      fontsize=9, fontweight="semibold")
         left.set(xlim=(-4, 178), ylim=(-8, 160), xlabel="Rations prepositioned",
                  ylabel="Additional unmet rations")
         left.set_title("A  |  Cost of trapped stock", loc="left", fontweight="bold")
@@ -56,6 +69,9 @@ def main():
         for (row, column), count in np.ndenumerate(grids):
             right.text(column, row, str(count), ha="center", va="center",
                        color="white" if count >= 3 else "#173843", fontweight="semibold")
+        for row, column in milestones:
+            right.add_patch(Rectangle((column - .46, row - .44), .92, .88,
+                                      fill=False, ec="#A24800", lw=1.6))
         right.set_xticks(range(len(amounts)), amounts)
         right.set_yticks(range(len(shares)), [f"{share}%" for share in shares])
         right.set(xlabel="Rations prepositioned", ylabel="Assumed trapped share")
