@@ -122,28 +122,39 @@ Wooded slopes & 0 & 89 & 0 & 2.37\% / -- \\
 \end{tabular}
 \end{table}
 
-The validation SAR-only RF gives IoU 0.175 and MAE 0.622 km$^2$ per
-tile; the six-feature RF gives 0.444 and 0.116 km$^2$, respectively.
-Using 2,000, 4,000 and 8,000 pixels per tile raises IoU slightly
-(0.444, 0.447, 0.448), while area MAE rises from 0.116 to 0.118 and
-0.122 km$^2$. Those larger sampling budgets were evaluated on validation
-only. The reported holdout uses the archived 2,000-pixel configuration.
+Figure~\ref{fig:a1-ablation} compares feature sets at a fixed sampling
+budget and then varies the number of training pixels with the six
+features fixed. All of these comparisons use the validation fold.
+The holdout uses the archived 2,000-pixel configuration.
 
 \begin{figure}[H]
-\noindent We compare added optical predictors with a larger training sample.
-\par\smallskip
-{
-\centering
-\includegraphics[width=.88\linewidth]{../runs/a1_validation_study_v1/sampling_and_features.png}
-\caption{A1 validation sensitivity to the number of sampled training
-pixels and to the input features. Holdout settings remain fixed.}
+\centering\small
+\definecolor{aOneIoU}{HTML}{226680}
+\definecolor{aOneMAE}{HTML}{7D5100}
+\newcommand{\metricbar}[3]{%
+  \makebox[27pt][l]{\textcolor{#1}{\rule{#2}{3.1pt}}}%
+  \makebox[26pt][r]{#3}}
+\begin{tabular}{@{}lcc@{\hspace{14pt}}lcc@{}}
+\multicolumn{3}{@{}l}{\textbf{A. Features at 2,000 pixels per tile}} &
+\multicolumn{3}{l@{}}{\textbf{B. Pixels per tile with six features}} \\
+\addlinespace[2pt]
+Feature set & IoU & MAE (km$^2$) & Pixels & IoU & MAE (km$^2$) \\
+\midrule
+SAR stats & \metricbar{aOneIoU}{9.5pt}{0.1750} & \metricbar{aOneMAE}{25.9pt}{0.6225} &
+2,000 & \metricbar{aOneIoU}{24.0pt}{0.4437} & \metricbar{aOneMAE}{4.8pt}{0.1159} \\
+Lee + RGB & \metricbar{aOneIoU}{21.8pt}{0.4039} & \metricbar{aOneMAE}{6.5pt}{0.1572} &
+4,000 & \metricbar{aOneIoU}{24.2pt}{0.4473} & \metricbar{aOneMAE}{4.9pt}{0.1182} \\
+All six & \metricbar{aOneIoU}{24.0pt}{0.4437} & \metricbar{aOneMAE}{4.8pt}{0.1159} &
+8,000 & \metricbar{aOneIoU}{24.2pt}{0.4476} & \metricbar{aOneMAE}{5.1pt}{0.1217} \\
+\bottomrule
+\end{tabular}
+\caption{RF validation on 136 tiles at a cutoff of 0.50. Each metric
+uses a common bar scale across both panels. MAE is per tile.}
 \label{fig:a1-ablation}
-\par
-}
-\smallskip\noindent Adding predictors yields the larger gain. The larger sampling budgets
-slightly increase area MAE.
 \end{figure}
 
+Adding predictors yields the larger gain. Increasing the sample
+beyond 2,000 pixels per tile slightly raises IoU and area MAE.
 
 \begin{figure}[H]
 \noindent The validation examples show where false positives and false negatives
