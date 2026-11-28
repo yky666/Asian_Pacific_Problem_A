@@ -30,9 +30,9 @@ On \textbf{164 spatially separated held-out tiles}, our \textbf{five-channel CNN
 achieves IoU \textbf{0.534} and per-tile area MAE \textbf{0.064~km\boldmath$^2$}.
 The \textbf{RGB+SAR random forest} comparison achieves IoU 0.386 and MAE
 0.123~km$^2$. In the separate \textbf{dual-stream P1 experiment}, public
-pretraining reduces MAE from 0.0733 to 0.0623~km$^2$ and exposes a
+pretraining reduces MAE from 0.0729 to 0.0623~km$^2$ and exposes a
 trade-off between area accuracy and historical-water false alarms.
-For Hengzhou, \textbf{three radar-consensus scenarios} estimate \textbf{2.09--14.88~km\boldmath$^2$} of
+In the Liulan planning box, \textbf{three radar-consensus scenarios} estimate \textbf{2.09--14.88~km\boldmath$^2$} of
 new inundation within a \textbf{52.43~km\boldmath$^2$} common footprint. The scenarios imply
 different exposed populations and priority grids. In a supply exercise with
 \textbf{500~rations}, \textbf{holding stock at the original entrances} yields a worst shortfall
@@ -252,9 +252,11 @@ the geographic check provides separate evidence on extreme cases.
 
 \section{Problem 3: The Hengzhou Flood Event}
 \subsection{Observations, Alignment and Common Valid Footprint}
-The Liulan Reservoir study box spans $109.22^\circ$--$109.30^\circ$ E
-and $22.88^\circ$--$22.99^\circ$ N. It includes the reservoir and
-nearby corridor affected by the July flood.
+The Liulan planning box spans $109.22^\circ$--$109.30^\circ$ E
+and $22.88^\circ$--$22.99^\circ$ N. It defines the common A3--A5
+assessment area. A wider radar analysis follows the surrounding corridors
+and extends east toward Yunbiao, where published 7 July interpretations
+identify residual inundation outside the planning box [11].
 The optical baseline uses pre-event Sentinel-2 observations. Radar inputs
 include Sentinel-1D on 4 and 16 July [4], and GF3B and AIRSAT-05 on 7 July [5,6].
 We process the Sentinel-1D SAFE files in SNAP 14 with thermal-noise removal,
@@ -334,7 +336,13 @@ The three radar-consensus masks enter the primary
 A4--A5 comparison because they share a fixed observation footprint and
 separate pre-existing water, new inundation and recession. The P1 masks
 provide a transfer check and a separate exposure sensitivity. A2's
-tile-scale grade cutoffs are not applied to this whole event box.
+tile-scale grade cutoffs apply to the attachment evaluation.
+The published Dianjian-1 and DP-15 interpretations locate 7 July
+flooding along the Zhenlong River and near Jiajian and Futang in
+Yunbiao [11]. Their published map supports a regional comparison.
+Pixel-level validation requires the independently georeferenced
+classification and observation support for 7 July.
+
 \begin{figure}[H]
 \noindent Figure~\ref{fig:a3-p1-transfer} shows where the screened P1 detections
 agree across the two radar inputs.
@@ -369,6 +377,30 @@ water screening. This range isolates the effect of these processing
 choices on agreement between the two scenes.
 \end{figure}
 
+\subsection{Wider Radar Coverage Beyond the Planning Box}
+The wider window spans $109.17^\circ$--$109.38^\circ$ E and
+$22.86^\circ$--$23.04^\circ$ N. The same two event sensors, 4 July
+water rules, terrain screen and archived event thresholds add
+110.5807 km$^2$ of usable support around the planning box. The
+combined support covers 163.0109 of 429.3153 km$^2$ (38.0\%).
+Across the strict, central and broad settings the expanded estimates of
+new inundation are 12.64, 24.38 and 57.67 km$^2$. In the central
+setting, the net gain is 21.43 km$^2$ and new inundation occupies
+14.96\% of valid support. Of the additional 19.37 km$^2$ of central
+inundation, 15.24 km$^2$ lies east of the original box.
+Figure~\ref{fig:a3-wider} shows the valid footprint and the
+excluded areas. These are regional radar scenario estimates, with the
+core planning box defining the population and dispatch calculations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/a3_expanded_coverage.png}
+\caption{Wider 7 July radar assessment. The dashed line encloses the
+Liulan planning box used for A4 and A5. Gray areas lack usable common
+support after the terrain and observation screens.}
+\label{fig:a3-wider}
+\end{figure}
+
 \section{Problem 4: Spatial Disaster Assessment}
 \subsection{Exposure and Assessment Units}
 For each 1 km grid, the flood fraction uses the valid image area. We
@@ -393,15 +425,19 @@ E_{ik}=\sum_{m\ {\rm supported}}p_m
  \frac{|P_m\cap G_i\cap N_k|}{|P_m|},\qquad
 R_{ik}=\sum_\ell {\rm length}(L_\ell\cap G_i\cap N_k).
 \end{equation}
-The facility register identifies Hengzhou People's Hospital and a
-school used for evacuation in Xiaoyi. It records their unverified
-event-time access and capacity. Road exposure supplies the quantitative
-infrastructure term.
+The facility register identifies Hengzhou People's Hospital and Xiaoyi
+No. 1 Junior Middle School. The school reported 156 evacuees received
+during the 7 July field visit [14]. The 6 July preparation target was
+about 1,000 places [15]. Available places at 18:50 and the road access
+to the site require time-matched records. Road exposure supplies the
+quantitative infrastructure term in the 1 km planning grids.
 
 \begin{table}[htbp]
 \centering\small
 \caption{Scenario handoff from A3 new inundation to A4 exposure and
-A5 allocation. Five hundred ration equivalents are held at the original entrances.}
+A5 allocation. Five hundred ration equivalents are held at the original entrances.
+The school reported 156 evacuees received on 7 July [14], a reception
+count reported separately from modelled demand.}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Scenario & New area & Demand & Road & Delivered & Shortfall & Top ten \\
@@ -491,8 +527,14 @@ exposure. The travel model applies separate passability rules [8] [9].}
 \label{fig:a3-a4-overlay}
 \par
 }
-\smallskip\noindent The orange segments mark where to check access. The detail views
-show how their overlap varies within each corridor.
+\smallskip\noindent Clearing and
+repair were reported in the Dongxu approach toward Zhenlong on X579 on
+7 July [12]. The Liulan--Zhenlong main road reopened at 15:00 on
+11 July [16]. The 10 July police notice covers X579 from Dongxu toward
+Zhenlong and X474 from Tanbaipo in Xiaoyi toward Yunbiao, with an
+exception for specialist emergency vehicles [13]. The reports identify
+corridors for verification. Segment-level passability at 18:50 on 7 July
+remains unverified.
 \end{figure}
 
 \begin{figure}[H]
@@ -502,8 +544,9 @@ show how their overlap varies within each corridor.
 \centering
 \includegraphics[width=\linewidth]{figures/a4_priority_road_details.png}
 \caption{Equal-scale details of windows D--F from Figure~\ref{fig:a3-a4-overlay}.
-Purple outlines mark the selected grids. Orange shows road overlap
-with new inundation [8] [9].}
+Purple outlines mark selected grids. Orange shows modelled road overlap [8,9].
+X579 was under repair on 7 July [12]. The X474 police restriction dates to
+10 July [13].}
 \label{fig:a4-road-details}
 \par
 }
@@ -524,7 +567,11 @@ flows are allowed to vary by scenario. Outbound flow at each depot is
 bounded by releasable stock and inbound flow to each grid by supported
 demand. The archived replay [9] first maximizes minimum overall coverage,
 then favors the top-ten priorities and reduces transport cost.
-The network is evaluated separately for each $N_k$ and $V_k$. In the
+The network is evaluated separately for each $N_k$ and $V_k$ within
+the Liulan planning chain. The X579 repair and later X474 restriction
+inform dispatch checks [12,13]. The school count records evacuees
+received [14]. A field deployment also requires contemporaneous route
+access, shelter availability and a releasable-stock register. In the
 flood-closure comparison, an eligible road segment is treated as
 obstructed when at least 20 m and 20\% of that segment intersect the
 scenario inundation mask. Bridges and the separately identified G80
@@ -588,12 +635,10 @@ Two temporary sites, fixed stock & 81.90\% & 71.99\% & 14.20\% & 2,566.99 \\
 \end{tabular}
 \end{table}
 
-In the broad case with the original inventory, about 2,442.79 ration
-equivalents of demand lie beyond the road constraints. The exclusive
-cause tally assigns 354.60 to connection distances beyond 800 m,
-2,088.19 to loss of road connectivity after accounting for the connector
-limit, and zero solely to the 45-minute cap. This explains why a
-longer travel window alone gives little benefit in this comparison.
+In the broad case, 2,442.79 ration equivalents of demand are unreachable
+from the original entrances. Of these, 354.60 exceed the 800 m connector
+limit and 2,088.19 lose road connectivity. The 45-minute cap alone adds
+zero to this tally.
 
 \paragraph{Dispatch and fallback protocol.}
 Confirm the target grid's need, road access, receiving staff and
@@ -632,10 +677,9 @@ entrances and temporary stock sites.
 {
 \centering
 \includegraphics[width=.86\linewidth]{figures/a5_route_examples.png}
-\caption{Archived route examples under the central and broad flood
-scenarios, with the road network and new-inundation estimate in the same
-projection. Labels report modelled travel including last-mile connectors.
-The temporary-site examples assume stock is available at departure [9].}
+\caption{Central and broad route examples. Travel includes last-mile
+connectors [9]. The X579 and X474 reports identify corridors for dispatch
+checks [12,13].}
 \label{fig:a5-routes}
 \par
 }
@@ -683,13 +727,14 @@ the extra isolated grids that prepositioning can serve and the
 corresponding exposure to inventory loss.
 
 \section{References}
-\small
+\footnotesize
 \noindent [1] APMCM Organizing Committee, 2026 APMCM Problem A and Attachment 1, 2026.\par
 \noindent [2] LINKS, GEOID-Flood dataset, \url{https://huggingface.co/datasets/links-ads/geoid-flood}, accessed 2026-11-28.\par
 \noindent [3] European Space Agency, ESA WorldCover 2021, v200, \url{https://esa-worldcover.org/en}, accessed 2026-11-28.\par
 \noindent [4] Copernicus Data Space Ecosystem, Sentinel product catalogue, \url{https://dataspace.copernicus.eu/}, accessed 2026-11-28.\par
 \noindent [5] National Cryosphere Desert Data Center, Liulan Reservoir flood response imagery, GF3B acquisition of 7 July 2026, local product metadata.\par
-\noindent [6] Dongguan University of Technology, Liulan Reservoir AIRSAT-05 acquisition, \url{https://eslab.dgut.edu.cn/posts/guang-xi-heng-zhou-liu-lan-shui-ku-fa-sheng}, accessed 2026-11-28.\par
+\noindent [6] Dongguan University of Technology, Liulan Reservoir AIRSAT-05 acquisition (2026).\newline
+\url{https://eslab.dgut.edu.cn/posts/guang-xi-heng-zhou-liu-lan-shui-ku-fa-sheng}.\par
 \noindent [7] WorldPop, Gridded Population Estimates, \url{https://www.worldpop.org/}, accessed 2026-11-28.\par
 \noindent [8] OpenStreetMap contributors, Map data, \url{https://www.openstreetmap.org/copyright}, 2026-11-28.\par
 \noindent [9] OpenAI Codex, desktop client 26.1117.4957.0 and GPT-6 family,
@@ -697,20 +742,30 @@ OpenAI, 2026-11-26--2026-11-28.\par
 \noindent [10] Olofsson et al., Good practices for estimating area and
 assessing accuracy of land change, \emph{Remote Sensing of Environment},
 148, 42--57, 2014. \url{https://doi.org/10.1016/j.rse.2014.02.015}.\par
+\noindent [11] S. Shan et al., Dianjian-1 and Chinese Mini SAR Satellites
+for Rapid Flood Response, \emph{Remote Sensing}, 18(23), 4011, 2026.
+\url{https://doi.org/10.3390/rs18234011}.\par
+\noindent [12] Guangxi Daily, Field report on clearance of the Liulan--Zhenlong
+road, 8 July 2026. \url{https://m.tv.gxnews.com.cn/article.php?id=21967374}.\par
+\noindent [13] Hengzhou Public Security Bureau, Temporary traffic restrictions,
+10 July 2026, reproduced by Guangxi Radio and Television.
+\url{https://www.sina.cn/news/detail/5319572501829281.html}.\par
+\noindent [14] People's Daily, Hengzhou flood response field report, 8 July 2026.\newline
+\url{https://www.12371.cn/2026/07/08/ARTI1783471969284195.shtml}.\par
+\noindent [15] Guangming Online, Guangxi flood response and temporary accommodation,
+22 July 2026. \url{https://difang.neamco.com/gx/2026-07/22/content_38900154.htm}.\par
+\noindent [16] Guangxi Daily, Reopening of the Liulan--Zhenlong section of X579,
+12 July 2026. \url{https://v.gxnews.com.cn/a/21968872}.\par
 \normalsize
 \appendix
 \section{Software and Reproduction Materials}
-The A1 CNN uses PyTorch with CUDA, and the RF uses scikit-learn.
-NumPy, SciPy and Rasterio support processing and evaluation. The manifest,
-split, cutoffs, prediction GeoTIFFs and per-tile CSV allow the reported
-metrics to be read back and recomputed. SNAP 14 and
-Rasterio provide the radar and geospatial processing; SciPy records the
-planning solver. The associated source paths and evidence tables are
-indexed in the project handoff. The accompanying reproducibility package
-contains the result tables, raster masks, code, and numerical verification
-entry point. OpenAI Codex [9] contributed to data and experiment
-engineering, computation checks, figures, and manuscript drafting in
-Sections II--VI. The separate AI use statement records these contributions.
+The A1 CNN uses PyTorch with CUDA and the RF uses scikit-learn.
+SNAP 14 and Rasterio handle radar and geospatial processing. The
+allocation uses SciPy. The reproduction package includes the split
+and prediction records, raster masks, result tables, code and numerical
+audit. OpenAI Codex [9] assisted with engineering, numerical checks,
+figures and drafting in Sections II--VI. The AI use statement describes
+these contributions.
 \clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}

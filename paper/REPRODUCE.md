@@ -55,6 +55,8 @@ The same command recreates the equal-scale D--F detail panels and the cross-scen
 
 Run python src/quality_checks/plot_stock_tradeoff.py to redraw the broad-scenario prepositioning comparison from the archived stock sweep.
 
+Run python src/quality_checks/plot_a3_expanded_coverage.py to verify the wider A3 mask counts and regenerate the coverage map. The archived `coverage.json` records separate peripheral and combined areas plus the source fingerprints. To rebuild the wider masks, `src/data/extend_a3_radar_support.py earlier --help` documents the original calibrated Sentinel-1D, DEM and archived calibration inputs used to produce `a3_earlier_layers.tif`. Its `replay --help` documents the repeat with the supplied early layers, the original core grid and both original 7 July L2 scenes. Replay uses the frozen core thresholds. The original core assessment bands continue to supply A4 and A5.
+
 The P1 architecture diagram is drawn by src/quality_checks/plot_p1_architecture.py from the implemented architecture in src/a2/research_torch.py.
 
 ## Where the data enter

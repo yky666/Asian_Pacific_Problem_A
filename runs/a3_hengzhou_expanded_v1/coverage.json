@@ -1,0 +1,112 @@
+{
+  "extent_wgs84": [
+    109.17,
+    22.86,
+    109.38,
+    23.04
+  ],
+  "core_extent_wgs84": [
+    109.22,
+    22.88,
+    109.3,
+    22.99
+  ],
+  "extent_km2": 429.3153,
+  "periphery_km2": 329.3562,
+  "periphery_support_km2": {
+    "gf3b": 329.3562,
+    "airsat": 290.8171,
+    "both_event_radars": 290.6246,
+    "july4": 295.9801,
+    "all_filters": 110.5807,
+    "east_of_original_box": 83.125
+  },
+  "scenarios": {
+    "strict": {
+      "additional": {
+        "valid_km2": 110.58070000000001,
+        "initial_water_km2": 0.8985000000000001,
+        "event_water_km2": 10.974300000000001,
+        "new_km2": 10.5502,
+        "receded_km2": 0.47440000000000004,
+        "net_km2": 10.075800000000001,
+        "fraction_new": 0.09540724556816876
+      },
+      "extended": {
+        "valid_km2": 163.01090000000002,
+        "initial_water_km2": 3.0319000000000003,
+        "event_water_km2": 13.6522,
+        "new_km2": 12.6355,
+        "receded_km2": 2.0152,
+        "net_km2": 10.6203,
+        "fraction_new": 0.07751322150850035
+      },
+      "east_additional_new_km2": 8.9811,
+      "cutoffs": {
+        "gf3b": 4.127236843109131,
+        "airsat": 4.354195594787598
+      }
+    },
+    "central": {
+      "additional": {
+        "valid_km2": 110.58070000000001,
+        "initial_water_km2": 1.9794,
+        "event_water_km2": 20.3509,
+        "new_km2": 19.3745,
+        "receded_km2": 1.0030000000000001,
+        "net_km2": 18.3715,
+        "fraction_new": 0.17520688510743737
+      },
+      "extended": {
+        "valid_km2": 163.01090000000002,
+        "initial_water_km2": 5.3156,
+        "event_water_km2": 26.7406,
+        "new_km2": 24.384,
+        "receded_km2": 2.959,
+        "net_km2": 21.425,
+        "fraction_new": 0.1495850890952691
+      },
+      "east_additional_new_km2": 15.2447,
+      "cutoffs": {
+        "gf3b": 4.348834991455078,
+        "airsat": 4.60068645477295
+      }
+    },
+    "broad": {
+      "additional": {
+        "valid_km2": 110.58070000000001,
+        "initial_water_km2": 2.6249000000000002,
+        "event_water_km2": 44.5537,
+        "new_km2": 42.795100000000005,
+        "receded_km2": 0.8663000000000001,
+        "net_km2": 41.9288,
+        "fraction_new": 0.3870033378338173
+      },
+      "extended": {
+        "valid_km2": 163.01090000000002,
+        "initial_water_km2": 6.385800000000001,
+        "event_water_km2": 61.7609,
+        "new_km2": 57.6732,
+        "receded_km2": 2.2981000000000003,
+        "net_km2": 55.3751,
+        "fraction_new": 0.3537996538881756
+      },
+      "east_additional_new_km2": 33.0187,
+      "cutoffs": {
+        "gf3b": 4.589622974395752,
+        "airsat": 4.865662574768066
+      }
+    }
+  },
+  "sha256": {
+    "water_balance_masks.tif": "5eb0abf03629c982cafefe88f24f97886c6cfcf3430eaf8bb49b92f1112024d0",
+    "input_grid.tif": "71542c5a07b6a18d2b2c75cca93d38f5a2c3df543004d372305e590f393606e1",
+    "report.json": "547572aa4bc790464a10c2cc420e88f0b9f9028893b67f45ffce27d985814f74",
+    "GF3B_MH1_FSII_024323_E109.6_N23.2_20260707_L2_HH_L20001476793.tiff": "85ecc574653ad99db060b2c2ce8254cf6ba2022c44b96587c6468dbe9ee7eecb",
+    "AS05_AR_TD_004879_E109.3_N23.0_20260707150113_L2_VV_05_010.tiff": "05d075026955f78ff4c5e8320ce59cf56bbdfbd7673f24c684655a3f9124aeef",
+    "a3_earlier_layers.tif": "45369969d30d772fcdc4125435f91409337c0f59d3e06766c1e1b105ee3edf27",
+    "bands_04.dim": "6722c21f4c02189ebcfa65b5351fcb7ee6017dd5ffc83250437ed529cd936513",
+    "ellipsoid_dem.tif": "2b2a76d38e77d1a96f8eb76ffc00ce9557866503e0a9922145e864e5e60a8c31",
+    "s1d_20260704_sigma0_tc.tif": "b2266ba2ecd152dbe684106ae18ccc564cae1a42430bf49f625cb38a1bffe6af"
+  }
+}

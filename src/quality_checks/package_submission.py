@@ -29,6 +29,9 @@ def build(root, output, disclosure):
         "runs/a5_reachability_alternatives_v3/summary.json",
         "runs/a5_reachability_alternatives_v3/causes_per_grid.csv",
         "runs/a5_reachability_alternatives_v3/route_examples.geojson",
+        "runs/a3_hengzhou_expanded_v1/expanded_masks.tif",
+        "runs/a3_hengzhou_expanded_v1/a3_earlier_layers.tif",
+        "runs/a3_hengzhou_expanded_v1/coverage.json",
         "runs/a2_full_validation_v1_summary/model_summary.csv",
         "runs/a2_geoid_control_v1/test_comparison_per_tile.csv",
         "runs/a2_geoid_transfer_v1/test_comparison_per_tile.csv",
@@ -42,9 +45,15 @@ def build(root, output, disclosure):
         "docs/ai_usage/2026-11-26.md",
         "docs/ai_usage/2026-11-27.md",
         "docs/ai_usage/2026-11-28.md",
+        "docs/source_notes/a3_a5_external_evidence_followup_2026-11-28.md",
     ))
     paths.update(Path(f"runs/a4_s1d_{case}_consensus_exposure_v1/road_intersections.geojson")
                  for case in ("strict", "central", "broad"))
+    paths.update(Path("runs/a1_candidate_A_cnn_band4_v1")/name for name in (
+        "frozen_threshold.json", "optical_band4_audit.json", "run.json", "split_qc.json",
+        "summary.json", "test_per_tile_metrics.csv", "training.json", "training_history.json",
+        "val_per_tile_metrics.csv",
+    ))
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"
