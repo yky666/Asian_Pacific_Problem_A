@@ -1,15 +1,17 @@
 \documentclass{apmcmthesis}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{float}
 \usepackage{url}
-\setlength{\textfloatsep}{10pt plus 3pt minus 3pt}
-\setlength{\floatsep}{9pt plus 3pt minus 3pt}
-\setlength{\intextsep}{9pt plus 3pt minus 3pt}
-\renewcommand{\topfraction}{.88}
-\renewcommand{\bottomfraction}{.80}
-\renewcommand{\textfraction}{.09}
-\renewcommand{\floatpagefraction}{.78}
+\setlength{\textfloatsep}{9pt plus 5pt minus 3pt}
+\setlength{\floatsep}{8pt plus 4pt minus 2pt}
+\setlength{\intextsep}{8pt plus 4pt minus 2pt}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.87}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
 \makeatletter
 \let\inputtablerows\@@input
 \makeatother
@@ -47,6 +49,10 @@ and local delivery are confirmed.
 \clearpage
 \pagestyle{mainmatterstyle}
 \setcounter{page}{1}
+\flushbottom
+\setlength{\parskip}{0pt plus .75pt}
+\widowpenalty=4000
+\clubpenalty=3000
 
 \section{Introduction}
 Information from the July 2026 Hengzhou flood supports two decisions:
@@ -316,23 +322,21 @@ Broad & 3.7609 & 14.8781 & 1.4318 & 13.4463 & 28.38\% \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
-\noindent Figure~\ref{fig:a3-water-balance} places radar agreement and water
+Figure~\ref{fig:a3-water-balance} places radar agreement and water
 transitions on the same axes, so the reader can compare the location of
 change as well as its area.
-\par\smallskip
-{
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{../runs/a3_hengzhou_water_balance_v1/a3_water_balance.png}
 \caption{Radar agreement, new inundation and recession on the common Hengzhou footprint.}
 \label{fig:a3-water-balance}
-\par
-}
-\smallskip\noindent The consensus domain covers 52.45\% of the 99.9591 km$^2$ study box.
+\end{figure}
+
+The consensus domain covers 52.45\% of the 99.9591 km$^2$ study box.
 The mapped area and share therefore describe that common domain.
 Agreement between sensors screens out some scene-specific detections,
 while unknown coverage and shared errors limit the interpretation.
-\end{figure}
 
 On the 45.6212 km$^2$ that also supports the optical inputs, the frozen P1
 estimates 1.5106 km$^2$ of new inundation with GF3B and 1.7354 km$^2$
@@ -353,39 +357,35 @@ Yunbiao [11]. Their published map supports a regional comparison.
 Pixel-level validation requires the independently georeferenced
 classification and observation support for 7 July.
 
-\begin{figure}[H]
-\noindent Figure~\ref{fig:a3-p1-transfer} shows where the screened P1 detections
+Figure~\ref{fig:a3-p1-transfer} shows where the screened P1 detections
 agree across the two radar inputs.
-\par\smallskip
-{
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=.80\linewidth]{figures/a3_p1_transfer.png}
 \caption{P1 transfer after screening against 4 July water.}
 \label{fig:a3-p1-transfer}
-\par
-}
-\smallskip\noindent With quantile mapping and an optical white point of 0.30, the two
+\end{figure}
+
+With quantile mapping and an optical white point of 0.30, the two
 P1 runs agree on few locations. The screened P1 estimate
 (0.1884 km$^2$) and the central radar estimate (4.5482 km$^2$)
 differ by a factor of about 24 on the same optical-valid area.
-\end{figure}
 
-\begin{figure}[H]
-\noindent Figure~\ref{fig:a3-p1-sensitivity} then changes the input mapping while
+Figure~\ref{fig:a3-p1-sensitivity} then changes the input mapping while
 holding the checkpoint, cutoff and support fixed.
-\par\smallskip
-{
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=.86\linewidth]{figures/a3_p1_sensitivity.png}
 \caption{Frozen P1 under two SAR mappings and two optical white points
 on identical support, before the 4 July water exclusion [9].}
 \label{fig:a3-p1-sensitivity}
-\par
-}
-\smallskip\noindent The four input settings give 0.2807--0.4351 km$^2$ of agreement before
+\end{figure}
+
+The four input settings give 0.2807--0.4351 km$^2$ of agreement before
 water screening. This range isolates the effect of these processing
 choices on agreement between the two scenes.
-\end{figure}
 
 \subsection{External Evidence in the Disagreement Areas}
 We compare the two local maps with 30 m public SAR-derived masks [17]
@@ -513,7 +513,7 @@ central--broad respectively.
 Figure~\ref{fig:a4-grid} displays the severity grades over the full
 grid. It locates low-support and lower-priority zones alongside the
 grids that enter the rescue shortlist.
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a4_scenario_grids.png}
 \caption{Severity and top-ten priority under the three masks. Coordinates
@@ -521,23 +521,21 @@ are UTM 49N. Scores apply to each grid's valid observed portion.}
 \label{fig:a4-grid}
 \end{figure}
 
-\begin{figure}[H]
-\noindent Figure~\ref{fig:a4-road-comparison} compares scenario rankings and
+Figure~\ref{fig:a4-road-comparison} compares scenario rankings and
 inundation overlap on X579 and X474.
-\par\smallskip
-{
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=.95\linewidth]{figures/a4_priority_road_comparison.png}
 \caption{Sensitivity of the three selected grids and two road corridors.
 Ranks refer to the marked grids. Road lengths sum all intersecting
 segments along each named corridor in the study area [8] [9].}
 \label{fig:a4-road-comparison}
-\par
-}
-\smallskip\noindent X579 overlap increases from 0.35 to 0.88 to 2.18 km. X474 reaches
+\end{figure}
+
+X579 overlap increases from 0.35 to 0.88 to 2.18 km. X474 reaches
 0.67 km in the broad scenario. Verify access along these corridors
 before dispatch.
-\end{figure}
 
 Grid \texttt{utm49\_1000\_324\_2533} is the only grid in all three
 top-ten lists. It ranks first under the strict and central masks and
@@ -546,20 +544,19 @@ field checks. The overall shortlist is more sensitive. When the
 grid size increases from 1 km to 2 km, strict-to-broad rank correlation
 rises from 0.275 to 0.502, with less detail for local dispatch.
 
-\begin{figure}[H]
-\noindent Figure~\ref{fig:a3-a4-overlay} locates the priority grids and affected
+Figure~\ref{fig:a3-a4-overlay} locates the priority grids and affected
 road segments on the same extent for each scenario.
-\par\smallskip
-{
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a3_a4_rescue_overlay.png}
 \caption{New inundation, roads and rescue priorities on the same extent.
 Purple labels give the top-ten ranks. Orange marks potential road
 exposure. The travel model applies separate passability rules [8] [9].}
 \label{fig:a3-a4-overlay}
-\par
-}
-\smallskip\noindent Clearing and
+\end{figure}
+
+Clearing and
 repair were reported in the Dongxu approach toward Zhenlong on X579 on
 7 July [12]. The Liulan--Zhenlong main road reopened at 15:00 on
 11 July [16]. The 10 July police notice covers X579 from Dongxu toward
@@ -567,12 +564,10 @@ Zhenlong and X474 from Tanbaipo in Xiaoyi toward Yunbiao, with an
 exception for specialist emergency vehicles [13]. The reports identify
 corridors for verification. Segment-level passability at 18:50 on 7 July
 remains unverified.
-\end{figure}
 
-\begin{figure}[H]
-\noindent Panels D--F zoom in on the shared priority grid and the X579 and X474 corridors.
-\par\smallskip
-{
+Panels D--F zoom in on the shared priority grid and the X579 and X474 corridors.
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a4_priority_road_details.png}
 \caption{Equal-scale details of windows D--F from Figure~\ref{fig:a3-a4-overlay}.
@@ -580,11 +575,10 @@ Purple outlines mark selected grids. Orange shows modelled road overlap [8,9].
 X579 was under repair on 7 July [12]. The X474 police restriction dates to
 10 July [13].}
 \label{fig:a4-road-details}
-\par
-}
-\smallskip\noindent Panel D has 0.3145 km$^2$ of new inundation and about 56 supported
-exposed residents. No mapped road segment overlaps inundation within that grid.
 \end{figure}
+
+Panel D has 0.3145 km$^2$ of new inundation and about 56 supported
+exposed residents. No mapped road segment overlaps inundation within that grid.
 
 \subsection{Exposure and Priorities on the Wider Footprint}
 We apply the same grid origin, score weights, valid-area thresholds,
@@ -708,11 +702,10 @@ feasible deliveries, reallocate from usable entrances and update unmet
 demand by grid. The following comparisons illustrate this protocol. Appendix~\ref{app:letter}
 gives the recommendations to Hengzhou officials.
 
-\begin{figure}[H]
-\noindent Moving stock can reach isolated grids. The dispatch plan also needs to
+Moving stock can reach isolated grids. The dispatch plan also needs to
 account for the share of this stock that may become inaccessible.
-\par\smallskip
-{
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a5_stock_tradeoff.png}
 \caption{Prepositioning in the broad scenario. Panel A gives the increase
@@ -721,29 +714,26 @@ give the assumed trapped share. Panel B counts grids that receive supply
 and were unreachable from the original entrances. Outlined cells mark
 the smallest tested batch at each loss level that reaches two grids.}
 \label{fig:a5-stock}
-\par
-}
-\smallskip\noindent In the broad scenario, each inaccessible ration adds approximately
-one ration to the gap. Reaching another grid can therefore reduce total
-coverage if part of the stock cannot be distributed.
 \end{figure}
 
-\begin{figure}[H]
-\noindent These route examples show how connectivity affects delivery from
+In the broad scenario, each inaccessible ration adds approximately
+one ration to the gap. Reaching another grid can therefore reduce total
+coverage if part of the stock cannot be distributed.
+
+These route examples show how connectivity affects delivery from
 entrances and temporary stock sites.
-\par\smallskip
-{
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=.86\linewidth]{figures/a5_route_examples.png}
 \caption{Central and broad route examples. Travel includes last-mile
 connectors [9]. The X579 and X474 reports identify corridors for dispatch
 checks [12,13].}
 \label{fig:a5-routes}
-\par
-}
-\smallskip\noindent Temporary stock changes access where a feasible onward route exists.
-Field teams should verify the route connections and travel times before release.
 \end{figure}
+
+Temporary stock changes access where a feasible onward route exists.
+Field teams should verify the route connections and travel times before release.
 
 \subsection{Fixed-Stock Dispatch on the Expanded Footprint}
 The comparison fixes the original-entrance stock at 284 rations at the
