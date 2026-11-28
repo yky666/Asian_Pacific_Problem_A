@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETED",
+  "started_at_utc": "2026-11-28T12:59:28.253274+00:00",
+  "split_sha256": "15222a3667aaa440958458db9b4ec900016b612ef864015051547cf4619981fc",
+  "manifest_sha256": "bc8433e0b420ba35556ad5cd6be0924fbfa240434db5f56b6d79ee4b66fe8843",
+  "code_sha256": "566f619d1bdb42523ad5b24e05ea7195077c098cc56cee26a748be5ddcb77c97",
+  "split_version": "candidate_A_within_regions_v1_unlocked",
+  "split_sizes": {
+    "train": 614,
+    "val": 136,
+    "test": 164,
+    "excluded": 86
+  },
+  "channels": [
+    "optical_1",
+    "optical_2",
+    "optical_3",
+    "optical_4_assumed_nir",
+    "post_sar_hh"
+  ],
+  "band_4": "Raw optical DN; assumed NIR, spectral provenance unverified; TIFF declares Alpha",
+  "optical_mask": "All four optical DN equal to zero; TIFF alpha validity bypassed",
+  "radiometry": "Input DN / 255; invalid values filled with 0; no external data or weights",
+  "label": "Official label 1; permanent-water labeling protocol unavailable",
+  "model": "Early-fusion encoder-decoder using A2 research_torch convolution blocks and masked BCE + Dice",
+  "epochs": 20,
+  "batch_size": 12,
+  "seed": 42,
+  "width": 16,
+  "learning_rate": 0.001,
+  "checkpoint_selection": "Minimum masked validation BCE + Dice",
+  "completed_at_utc": "2026-11-28T13:00:38.365852+00:00",
+  "elapsed_seconds": 70.112578,
+  "model_sha256": "b8efffa84a8611c49a207c5ba1ae862ebefdf3f4aa775333549aaaa6ec7c3b00",
+  "threshold": 0.525,
+  "evaluation_code_sha256": "ef338c461a776a974e58e44d0c9b4951abda9bcdf2c29f87f7e2cb6526f3d985"
+}

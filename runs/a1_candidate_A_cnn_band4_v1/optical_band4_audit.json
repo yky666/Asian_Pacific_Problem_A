@@ -1,0 +1,36 @@
+{
+  "optical_tiles": 1000,
+  "gdal_band_interpretation": {
+    "red,green,blue,alpha": 1000
+  },
+  "raw_fourth_band_dn_counts": {
+    "total": 65536000,
+    "zero": 1916450,
+    "intermediate": 63618567,
+    "saturated": 983,
+    "zero_with_nonzero_visible": 2,
+    "nonzero_with_zero_visible": 2
+  },
+  "header_samples": {
+    "1001": {
+      "extra_samples": [
+        2
+      ],
+      "photometric": 2
+    },
+    "1667": {
+      "extra_samples": [
+        2
+      ],
+      "photometric": 2
+    },
+    "1975": {
+      "extra_samples": [
+        2
+      ],
+      "photometric": 2
+    }
+  },
+  "source": "2026-11-28 attachment audit",
+  "inference": "Observed values support testing an image band. The official problem and TIFF metadata do not identify the physical wavelength."
+}

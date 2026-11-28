@@ -4,16 +4,20 @@
 Problem 1 requires image preprocessing, a model for identifying inundated
 areas, and evaluation on independent samples. The attachment supplies
 1,000 triplets of pre-event optical imagery, post-event single-polarization
-SAR and a binary reference. The optical TIFF identifies its fourth channel
-as alpha. We use the three visible bands and retain the SAR values in
-their stored digital-number units. Label 1 is the official reference for
-evaluation. In four optical regions interpreted as apparent pre-event
+SAR and a binary reference. The optical TIFF declares the fourth band as
+alpha, although 97.1\% of its pixels take values strictly between 0 and 255.
+We include its raw digital numbers as putative near infrared (NIR) in the
+CNN. The wavelength awaits confirmation from the original product metadata.
+Label 1 is the official reference for evaluation. In four optical regions interpreted as apparent pre-event
 open water, 64 of 1,090 valid pixels carry label 1. This local check
 supports reporting area against the supplied reference with the label
 creation protocol unresolved.
 
-We bring RGB and SAR onto the reference grid and score only their common
-valid pixels. Cell area is calculated on the WGS84 ellipsoid. Sample 1038
+We align the optical and SAR imagery to the reference grid and score the
+common valid pixels. For the CNN, optical pixels with all four channels
+equal to zero are excluded. The RF uses alpha for optical validity.
+The resulting evaluation masks agree on all validation and holdout
+tiles. Cell area is calculated on the WGS84 ellipsoid. Sample 1038
 and other tiles with suspect geometry were excluded. The recorded
 spatial candidate has 614 training, 136 validation and 164 holdout tiles,
 with 86 exclusions including spatial buffers. We check union footprints
@@ -35,16 +39,28 @@ The annotated outlines identify the land--water transition for illustration.}
 \label{fig:a1-team-example}
 \end{figure}
 
-The SAR panel shows the post-event return, while the optical panel
-shows land cover before the event. The reference panel specifies the
-positive pixels used to train and score the classifier.
+\subsection{Primary method: five-channel CNN}
+The encoder--decoder fuses four pre-event optical channels with one
+post-event SAR channel. Inputs are divided by 255 and aligned by bilinear
+resampling. Validity masks use nearest-neighbor resampling. The encoder
+uses three scales with 16, 32 and 48 channels. The decoder upsamples
+bilinearly, joins encoder features through skip connections and
+produces one inundation score per pixel. A full-resolution skip also
+supplies the original five input channels to the prediction head.
 
-\subsection{Lee threshold and random forest}
+We train from scratch on Attachment 1 with AdamW at a learning rate of
+0.001, batch size 12 and seed 42. The loss adds class-weighted
+binary cross-entropy on valid pixels to per-tile soft Dice loss.
+Epoch 19 of 20 minimizes validation loss. The validation fold also
+sets the decision threshold by minimizing per-tile area MAE over
+cutoffs from 0.10 to 0.90 in steps of 0.025. The model and the selected
+threshold of 0.525 are frozen before scoring the holdout.
+
+\subsection{Comparison methods: Lee threshold and random forest}
 The Lee-style preprocessing combines the local $7\times7$ mean $m$ and
 the observed SAR intensity $I$ as $\hat I=m+w(I-m)$, with the weight
 derived from local variance and clipped to $[0,1]$. The threshold baseline
-labels $\hat I<50$ as positive. The threshold minimizes absolute
-aggregate area bias among the archived validation candidates.
+labels $\hat I<50$ as positive.
 The pixelwise random forest uses $\hat I$, its $5\times5$ neighborhood
 mean and standard deviation, and pre-event R, G and B. It has 100 trees,
 depth capped at 20, balanced class weights, and seed 42. Training uses
@@ -72,8 +88,8 @@ areas satisfy
 We report $\mathrm{MAE}=n^{-1}\sum_i|\hat A_i-A_i|$,
 $\mathrm{WAPE}=\sum_i|\hat A_i-A_i|/\sum_iA_i$ and signed area bias
 $\sum_i(\hat A_i-A_i)/\sum_i A_i$. IoU is calculated from pooled
-pixel counts. The readback check [9] recomputes 600 rows from 300 stored
-GeoTIFFs and the original official labels.
+pixel counts. For the CNN we read back 300 validation and holdout GeoTIFFs and
+recompute the pooled pixel counts against the official labels [9].
 
 \begin{table}[htbp]
 \centering\small
@@ -83,23 +99,25 @@ GeoTIFFs and the original official labels.
 Model & IoU & Prec. & Recall & MAE & FP & FN & Bias & WAPE \\
  & & & & \multicolumn{3}{c}{km$^2$} & \% & \% \\
 \midrule
-Lee threshold & 0.214 & 0.276 & 0.489 & 0.236 & 35.537 & 14.185 & $+76.89$ & 139.64 \\
+\textbf{Five-channel CNN} & \textbf{0.534} & 0.665 & 0.731 & \textbf{0.064} & 10.216 & 7.464 & $+9.91$ & 37.61 \\
 RGB+SAR RF & 0.386 & 0.466 & 0.690 & 0.123 & 21.883 & 8.601 & $+47.83$ & 72.44 \\
+Lee threshold & 0.214 & 0.276 & 0.489 & 0.236 & 35.537 & 14.185 & $+76.89$ & 139.64 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Pixel accuracy is 93.61\% for the Lee baseline and 96.08\% for RF.
-The holdout reference measures 27.770 km$^2$ and the RF estimates
-41.052 km$^2$, giving a signed error of $+13.282$ km$^2$. On the four
-tiles without positive reference pixels, the RF falsely flags 0.144
-km$^2$ and the Lee threshold 0.043 km$^2$. These tiles are summarized by
-FP area because their individual percentage errors have a zero denominator.
-The RF has 30.484 km$^2$ of symmetric area disagreement
-($A_{\mathrm{FP}}+A_{\mathrm{FN}}$), comprising 71.8\% false-positive
-area. Its signed excess of 13.282 km$^2$ reflects the cancellation of
-some FP and FN area. The two quantities answer different questions
-about spatial error and the error in total estimated area.
+The CNN achieves F1 of 0.6965 and pixel accuracy of 97.73\%.
+It estimates 30.522 km$^2$ against 27.770 km$^2$ in the holdout
+reference. The RF estimates 41.052 km$^2$. Relative to RF, the CNN
+reduces per-tile area MAE by 48.1\% and gains 14.9 percentage points
+of IoU. The comparison combines differences in architecture, input
+bands and threshold selection. Isolating the effect of the fourth
+band would require a matched-input ablation.
+
+On four tiles with zero positive reference pixels, the CNN maps
+0.281 km$^2$ as positive, the RF 0.144 km$^2$, and the Lee threshold
+0.043 km$^2$. These tiles are summarized by false-positive area
+because their relative area errors have a zero denominator.
 
 \subsection{Land-cover diagnostics and key factors}
 Sixteen validation regions from the attachment RGB supply four
@@ -109,18 +127,23 @@ make these diagnostics local to the selected regions.
 
 \begin{table}[htbp]
 \centering\small
-\caption{RF errors by RGB-interpreted validation region.}
-\begin{tabular}{lrrrr}
+\caption{CNN and RF errors by RGB-interpreted validation region.}
+\begin{tabular}{lrrr}
 \toprule
-Region type & Reference positives & FP pixels & FN pixels & FP / FN rate \\
+Region type & Reference positives & CNN FP / FN rate & RF FP / FN rate \\
 \midrule
-Apparent open water & 64 & 68 & 8 & 6.63\% / 12.50\% \\
-Built clusters & 22 & 8 & 16 & 0.16\% / 72.73\% \\
-Rectilinear fields & 56 & 10 & 10 & 0.33\% / 17.86\% \\
-Wooded slopes & 0 & 89 & 0 & 2.37\% / -- \\
+Apparent open water & 64 & 0.49\% / 67.19\% & 6.63\% / 12.50\% \\
+Built clusters & 22 & 0.27\% / 59.09\% & 0.16\% / 72.73\% \\
+Rectilinear fields & 56 & 0.10\% / 26.79\% & 0.33\% / 17.86\% \\
+Wooded slopes & 0 & 0.00\% / -- & 2.37\% / -- \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+In the apparent open-water regions, CNN false-positive area falls
+from the RF's 5,093 to 376 m$^2$, while missed reference area rises
+from 602 to 3,233 m$^2$. In wooded slopes, the CNN removes
+6,668 m$^2$ of false-positive area in the selected validation regions.
 
 Figure~\ref{fig:a1-ablation} compares feature sets at a fixed sampling
 budget and then varies the number of training pixels with the six
@@ -157,16 +180,10 @@ Adding predictors yields the larger gain. Increasing the sample
 beyond 2,000 pixels per tile slightly raises IoU and area MAE.
 
 \begin{figure}[H]
-\noindent The validation examples show where false positives and false negatives
-occur relative to the reference boundary.
-\par\smallskip
-{
 \centering
-\includegraphics[width=\linewidth]{../runs/a1_validation_views_v1/validation_predictions.png}
-\caption{Attachment validation examples: pre-event RGB, post-event SAR, the official positive label, RF scores, and error masks.}
+\includegraphics[width=.91\linewidth]{../runs/a1_validation_views_v1/validation_predictions.png}
+\caption{RF validation examples showing pre-event RGB, post-event SAR,
+the official positive label, RF scores, and errors at the reference boundary.}
 \label{fig:a1-errors}
-\par
-}
-\smallskip\noindent The error masks reveal omissions and detections outside the reference.
-These patterns motivate the hard-tile comparisons in A2.
 \end{figure}
+The RF error patterns motivate the hard-tile comparisons in Problem 2.

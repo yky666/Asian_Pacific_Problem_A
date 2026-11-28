@@ -1,0 +1,6 @@
+{
+  "projection": "EPSG:32650",
+  "buffer_m": 2000,
+  "violations": [],
+  "note": "Event identity and near-duplicate content require additional independent verification."
+}

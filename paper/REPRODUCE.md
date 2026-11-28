@@ -2,7 +2,43 @@
 
 Team apmcm26307344. This package contains code, configurations, archived numerical evidence, derived masks, manuscript source, figure inputs and the AI disclosure. The submission PDF and signed Control Sheet are separate submission items.
 
-## Verify the reported experiment chain
+## Problem 1 | Primary CNN and comparison methods
+
+The [CNN run](../runs/a1_candidate_A_cnn_band4_v1/summary.json) uses the four original optical bands and one post-event SAR channel. The optical TIFF declares band 4 as alpha. The CNN uses its original digital numbers under the NIR assumption, with wavelength provenance awaiting confirmation. The RF comparison uses RGB and SAR features, with alpha used for optical validity.
+
+The published run directory contains the split and model fingerprints, threshold sweep, training history and per-tile area and pixel metrics. The CNN, RF and Lee results share the same candidate-A spatial split. The two model runs also share the evaluation mask on all 300 validation and held-out images.
+
+### Refit the CNN
+
+The commands below use a CPU Python with Rasterio, NumPy, SciPy, scikit-learn, joblib, pyproj and Shapely, and a CUDA Python with NumPy and PyTorch 2.6.0+cu124. The recorded CUDA run used an RTX 4090. From the repository root, set the two interpreters and use the official Attachment 1 TAR and its extracted dataset directory. The audit and split generators take fresh output directories.
+
+```sh
+cpu=python
+gpu=/path/to/cuda/python
+audit=data/meta/attachment1_audit_v1
+splits=data/meta/a1_preparation_v1
+split="$splits/candidate_A_within_regions.csv"
+rf=runs/a1_candidate_A_corrected_rf_v1
+run=runs/a1_candidate_A_cnn_band4_reproduction
+
+"$cpu" src/quality_checks/audit_attachment.py /path/to/attachment1.tar \
+  "/path/to/Attachment 1 Model Training Dataset" "$audit"
+"$cpu" src/quality_checks/propose_a1_splits.py "$audit/manifest.csv" \
+  "$audit/raster_metadata.jsonl" configs/data/a1_candidate_review.json "$splits"
+"$cpu" src/a1/replay_team_rf.py "$audit" "$split" "$rf" --jobs 6
+
+code=src/a1/train_cnn_band4.py
+"$cpu" "$code" prepare "$run"
+"$gpu" "$code" fit "$run"
+"$cpu" "$code" validate "$run"
+"$cpu" "$code" prepare-test "$run"
+"$gpu" "$code" test "$run"
+"$cpu" "$code" report "$run"
+```
+
+An existing matching audit, split or RF archive can be reused in its prescribed location. The RF replay generates its own model and outputs as well as the Lee comparison. The CNN freezes the threshold using validation area MAE before loading the test rasters. See `summary.json` and `test_per_tile_metrics.csv` for the held-out evaluation. The original RF archive can be checked independently with `src/quality_checks/verify_a1_archived_predictions.py`.
+
+## Verify the archived experiment chain
 
 Extract the ZIP while preserving directories. Use Python 3.12 with NumPy 1.26.4 and Rasterio 1.4.4. For figure regeneration also install Matplotlib. From the package root run:
 
@@ -23,7 +59,7 @@ The P1 architecture diagram is drawn by src/quality_checks/plot_p1_architecture.
 
 ## Where the data enter
 
-- A1 uses official Attachment 1. The original training replay is src/a1/replay_team_rf.py and the raster-score verification is src/quality_checks/verify_a1_archived_predictions.py. A full rerun needs the official input, matching audit metadata and raster prediction archive.
+- A1 uses official Attachment 1. The CNN and RF replays are documented above. The archived A1–A2 chain uses the original RF benchmark.
 - A2 uses the recorded spatial split and configs/experiments/a2_research_v1.json. The GEOID comparison manifest identifies the public dataset revision, fixed cohorts and the fitted control. The original runs/a2_ai_research_v1 threshold and replay reports identify the separate P1 checkpoint. A full fit needs the source rasters and the documented CUDA/PyTorch runtime.
 - A3 ships the derived water-balance masks and the P1 paired masks, both in UTM 49N. Reprocessing from source needs the original GF3B, AIRSAT-05, Sentinel-1D and Sentinel-2 products, SNAP 14 and ancillary files.
 - A4 uses the three named consensus valid and new raster bands, WorldPop 100 m estimates and OSM geometry. Full GIS replay needs the WorldPop and OSM source data.

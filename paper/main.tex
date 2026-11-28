@@ -26,13 +26,12 @@
 Flood extent determines which communities enter an emergency supply plan
 and which routes remain available. We link \textbf{area-calibrated evaluation of
 flood maps} to \textbf{scenario-based exposure assessment} and \textbf{ration allocation}.
-On \textbf{164 spatially separated held-out tiles}, an \textbf{attachment-only random forest}
-raises IoU from \textbf{0.214} to \textbf{0.386} and reduces per-tile area MAE from
-\textbf{0.236} to \textbf{0.123~km\boldmath$^2$} relative to a \textbf{Lee-filtered SAR threshold}.
-An \textbf{attachment-trained dual-stream P1} further reduces MAE to
-\textbf{0.0733~km\boldmath$^2$}. A separate \textbf{pretraining experiment} reaches \textbf{0.0623~km\boldmath$^2$}
-and identifies a trade-off between area accuracy and historical-water
-false alarms.
+On \textbf{164 spatially separated held-out tiles}, our \textbf{five-channel CNN}
+achieves IoU \textbf{0.534} and per-tile area MAE \textbf{0.064~km\boldmath$^2$}.
+The \textbf{RGB+SAR random forest} comparison achieves IoU 0.386 and MAE
+0.123~km$^2$. In the separate \textbf{dual-stream P1 experiment}, public
+pretraining reduces MAE from 0.0733 to 0.0623~km$^2$ and exposes a
+trade-off between area accuracy and historical-water false alarms.
 For Hengzhou, \textbf{three radar-consensus scenarios} estimate \textbf{2.09--14.88~km\boldmath$^2$} of
 new inundation within a \textbf{52.43~km\boldmath$^2$} common footprint. The scenarios imply
 different exposed populations and priority grids. In a supply exercise with
@@ -67,8 +66,8 @@ one problem to the next.
 \label{fig:handoff}
 \end{figure}
 
-The attachment experiments establish the mapping benchmark. In Hengzhou,
-the paired P1 replay checks transfer, and the radar consensus supplies
+The attachment CNN is the primary mapping method for Problem 1.
+In Hengzhou, the paired P1 replay checks transfer, and the radar consensus supplies
 the three scenarios used for the main exposure and allocation estimates.
 
 \input{q1_verified}
@@ -106,8 +105,9 @@ cross-entropy and per-tile Dice loss:
  {\sum_x v_{ix}(p_{ix}+y_{ix})+1}\right].
 \end{split}
 \end{equation}
-In validation ablations, each score-map cutoff is chosen to approach
-the RF 0.65 missed area of 11.6705 km$^2$. Figure~\ref{fig:p1-architecture}
+The archived P1 validation ablations use the A1 random forest as their
+comparison. Each score-map cutoff is chosen to approach the RF 0.65
+missed area of 11.6705 km$^2$. Figure~\ref{fig:p1-architecture}
 shows where the two image streams and the auxiliary water evidence enter.
 
 \begin{figure}[!htbp]
@@ -646,10 +646,10 @@ Field teams should verify the route connections and travel times before release.
 \section{Sensitivity and Error Analysis}
 
 \paragraph{Reference error and validation.}
-The attachment comparison measures agreement with the supplied labels.
-It shows that adding RGB improves the RF benchmark, while the remaining
-false-positive area dominates the holdout error. Local land-cover
-diagnostics are useful for finding failure modes. A spatial-block
+The attachment CNN improves spatial agreement and per-tile area error
+relative to the RGB+SAR RF benchmark. Both methods overestimate the total
+positive area. The local land-cover diagnostics show a trade-off in apparent
+open water, where the CNN has fewer false positives and more false negatives. A spatial-block
 resampling of the paired error tables would quantify sampling
 uncertainty, and independent labels drawn with a known probability
 sampling design would support a reference-based area estimate [10].
@@ -671,9 +671,10 @@ closures affect coverage. Reweighting the priority score and checking
 road status at the event time would test whether these decisions hold.
 
 \section{Conclusion}
-The attachment experiments establish a spatially separated area-error
-benchmark and demonstrate how optical input, land-cover routing and
-public pretraining affect missed and falsely mapped area. Hengzhou
+The attachment CNN improves spatial overlap and area estimation relative
+to the Lee and RF benchmarks on the spatially separated holdout.
+The land-cover and public pretraining experiments characterize conditions
+associated with missed and falsely mapped area. Hengzhou
 transfer widens the evidence base through support-matched comparison
 of two SAR scenes and a pre-event water estimate. Across flood masks,
 changes in the location of inundation shift grid priorities and route
@@ -699,9 +700,10 @@ assessing accuracy of land change, \emph{Remote Sensing of Environment},
 \normalsize
 \appendix
 \section{Software and Reproduction Materials}
-The A1 archive was produced with Python, scikit-learn, NumPy, SciPy and
-Rasterio. Its manifest, split, cutoffs, prediction GeoTIFFs and per-tile CSV
-allow the reported metrics to be read back and recomputed. SNAP 14 and
+The A1 CNN uses PyTorch with CUDA, and the RF uses scikit-learn.
+NumPy, SciPy and Rasterio support processing and evaluation. The manifest,
+split, cutoffs, prediction GeoTIFFs and per-tile CSV allow the reported
+metrics to be read back and recomputed. SNAP 14 and
 Rasterio provide the radar and geospatial processing; SciPy records the
 planning solver. The associated source paths and evidence tables are
 indexed in the project handoff. The accompanying reproducibility package

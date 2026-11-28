@@ -72,7 +72,7 @@ def handoff():
 
     x0, x1, x2 = .009, .3535, .698
     top, bottom = .62, .07
-    card(x0, top, "A1  Attachment benchmark", "Lee threshold and RGB + SAR RF\nSpatial holdout and area error", blue)
+    card(x0, top, "A1  Attachment benchmark", "Five-channel CNN vs. RF\nSpatial holdout and area error", blue)
     card(x1, top, "A2  Fusion and grading", "Optical water evidence and SAR\nFrozen P1 checkpoint", blue)
     card(x2, top, "A3  Hengzhou transfer", "P1 on two event SAR scenes\nAgreement on common support", purple)
     card(x0, bottom, "A3  Radar consensus", "Earlier and event water\nThree new-inundation masks", teal)
