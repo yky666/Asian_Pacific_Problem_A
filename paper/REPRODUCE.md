@@ -124,3 +124,5 @@ Run python src/data/sweep_a5_x474_c_stock.py . <fresh-run-directory> to replay t
 Run python src/data/sweep_a5_partial_c_receipt.py . <fresh-run-directory> for the exact integer releasable-stock thresholds and custody examples. Run python src/quality_checks/plot_a5_partial_c.py to redraw the decision figure. Scenario-level deliveries are checked against grid totals inside the replay. Thresholds compare the same road and A/B states.
 
 Run python src/data/replay_a5_adaptive_c.py . <fresh-run-directory> to replay 3,024 capacity-based allocation cases. The exact scenarios and input fingerprints are packaged.
+
+Run python src/data/replay_a5_road_restoration.py . <fresh-run-directory> to replay the 81 restoration comparisons. Run python src/quality_checks/plot_a5_road_restoration.py to regenerate the figure. The archive includes the exact candidate endpoints and grid dispatch results.

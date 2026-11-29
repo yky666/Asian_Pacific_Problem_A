@@ -1032,7 +1032,8 @@ priority ranks. The dispatch scenarios show how stock loss and road
 closures affect coverage. The explicit area and intensity reweighting retains 10, 9 and 9 of
 the original top ten across the three expanded floods. The dynamic
 stock replay tests verified receipt and later trapping separately
-(Appendix~\ref{app:dynamic-c}).
+(Appendix~\ref{app:dynamic-c}). Conditional restoration shifts priority coverage at fixed stock
+(Appendix~\ref{app:road-restoration}).
 
 \section{Conclusion}
 The attachment CNN improves spatial overlap and area estimation relative
@@ -1310,6 +1311,41 @@ the intended split fails the planning requirement. Both sites must
 be able to accept the fallback. After commitment, rerun allocation
 with the inventory physically releasable. Public records still leave
 C's dry capacity and exact X474 access at the decision time unresolved.
+\clearpage
+\section{Conditional Road Restoration with Fixed Stock}
+\label{app:road-restoration}
+We compare nine segment sets with 250 rations held at each of A and B.
+Southeast and eastern outages, the unknown-road rule and the original
+travel limits apply throughout. An additional hub outage strands its
+stock and keeps its incident edges closed. The baseline closes the
+specified X474 segment in all floods. The restored sets comprise that
+segment alone or combine it with the additional cuts on the
+minimum-reopening paths to central priority ranks 1, 6 and 3.
+We retain the impaired travel weights on reopened segments. This
+comparison assumes conditional passage and does not schedule repair crews.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/a5_road_restoration.png}
+\caption{Conditional restoration locations and their effects on priority
+coverage. The road sets and their individual OSM endpoints are archived.}
+\label{fig:conditional-restoration}
+\end{figure}
+
+When A fails, X474 alone adds 158.86 and 281.92 reachable ration
+equivalents in the strict and central floods. The seven-segment set
+adds 969.65 and 1,398.54. Central top-ten coverage rises from 0.00\%
+to 5.48\% with X474 alone and to 12.74\% with either the five-segment
+rank-3 set or the seven-segment set. Under the broad flood, the tested
+sets add no reachable demand. No set increases delivered volume at the
+reported precision. The remaining hub already supplies about 250
+rations, and worst unmet demand remains 12,911.99 under either hub loss
+and 12,661.99 with both hubs available. The model therefore measures a
+change in which grids can be served at fixed stock.
+
+The July 10 corridor restriction and July 13 clearance account [13,23]
+provide later evidence for X474. Exact vehicle access on these
+segments at the dispatch time remains unverified.
 \clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}
