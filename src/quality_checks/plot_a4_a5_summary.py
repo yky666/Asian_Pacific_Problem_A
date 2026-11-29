@@ -240,6 +240,7 @@ def dispatch_row(ax, y, case, stock, used, result):
     for site, label, source_y in (
         ("west_ingress", "West", y+.048), ("southeast_ingress", "Southeast", y-.048)
     ):
+        ax.add_patch(Rectangle((.136,source_y-.036),.180,.072,fc="#eaf1f4",ec="none"))
         ax.text(.145,source_y,f"{label} · {stock[site]}",size=7.7,color=INK,va="center",weight="bold")
         for kind, portion in (("Held", stock[site]-used[site]),("Sent", used[site])):
             if portion < .005:
@@ -250,11 +251,10 @@ def dispatch_row(ax, y, case, stock, used, result):
                 level -= .026
             ax.annotate("",xy=(.54,target_y),xytext=(.329,level),
                         arrowprops=dict(arrowstyle="->",color=color,lw=.85,shrinkA=0,shrinkB=0))
-            label_y = (level+target_y)/2
-            if site == "west_ingress" and kind == "Sent" and stock[site]-used[site] >= .005:
-                label_y += .014
-            ax.text(.424,label_y,f"{portion:,.2f}",size=7.1,color=color,va="center",ha="center",
-                    bbox=dict(fc="#f2f7f8" if case != "central" else "white",ec="none",pad=.75))
+            # Keep the route line continuous and put each quantity beside it.
+            offset = -.015 if site == "southeast_ingress" else .015
+            ax.text(.424,(level+target_y)/2+offset,f"{portion:,.2f}",size=7.1,
+                    color=color,va="top" if offset < 0 else "bottom",ha="center")
 
     ax.text(.745,y+.025,f"{result['top10_delivered']:,.2f}",size=8.3,color=SEND,weight="bold",va="center")
     ax.text(.745,y-.038,f"{result['top10_coverage']:.1%} of need",size=7,color=MUTE,va="center")
