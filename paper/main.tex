@@ -34,47 +34,48 @@ effects on exposure, rescue priorities and deliveries from a fixed stock.
 \smallskip
 \noindent\textbf{Problem 1 --- Mapping new inundation.}
 A \textbf{five-channel convolutional neural network (CNN)} combines four
-pre-event optical channels with post-event SAR. With both models using
-the stored fourth channel, CNN and random forest achieve IoUs of 0.5343 and 0.3976
-on 164 spatially held-out tiles, and area MAE is 0.0637 and 0.1243 km$^2$.
-A \textbf{paired ablation} attributes a 13.2\% reduction in CNN area MAE
-to the added channel. Its near-infrared (NIR) identity is inferred.
+pre-event optical channels with post-event SAR. On 164 spatially held-out tiles,
+with the same channels, the CNN and random forest achieve IoUs of \textbf{0.5343 and 0.3976} and
+area MAEs of \textbf{0.0637 and 0.1243~km\textsuperscript{2} per tile}.
+A paired ablation shows a \textbf{13.2\% reduction} in CNN area MAE from
+the inferred near-infrared channel.
 
 \smallskip
 \noindent\textbf{Problem 2 --- Fusion and flood intensity.}
-A \textbf{dual-stream convolutional model (P1)} uses pre-event water
-evidence. \textbf{Training-set quantiles} define four positive inundation tiers.
-In the paired GEOID-Flood pretraining comparison, area MAE falls from
-0.0729 to 0.0623 km$^2$ and historical-water proxy false alarms rise from
-4.67\% to 6.73\%. Hengzhou uses a separate frozen, attachment-trained P1.
+Our \textbf{P1 dual-stream CNN} incorporates pre-event water evidence,
+and training-set quantiles define four positive inundation tiers.
+In the matched GEOID-Flood pretraining comparison, area MAE falls from
+\textbf{0.0729 to 0.0623~km\textsuperscript{2} per tile}, while the
+historical-water proxy false-alarm rate increases from 4.67\% to 6.73\%.
+A separate frozen, attachment-trained P1 is used for Hengzhou transfer.
 
 \smallskip
 \noindent\textbf{Problem 3 --- Hengzhou flood extent.}
-\textbf{Dual-radar agreement and baseline-water differencing} combine
-two 7 July radar scenes with a 4 July water estimate. Over 163.01 km$^2$
-of expanded common coverage, strict, central, and broad masks estimate
-12.64, 24.38, and 57.67 km$^2$ of new inundation. After subtracting
-receded water, net gains are 10.62, 21.43, and 55.38 km$^2$.
-These threshold scenarios describe the observation times. Peak extent remains unverified.
+\textbf{Dual-radar consensus and pre-event water-mask differencing}
+combine two 7 July radar scenes with the 4 July water estimate.
+On 163.01~km\textsuperscript{2} of common coverage, the strict, central
+and broad scenarios yield \textbf{12.64, 24.38 and 57.67~km\textsuperscript{2}}
+of new inundation. Net gains after recession are 10.62, 21.43 and
+55.38~km\textsuperscript{2}. These masks describe acquisition-time extent. Peak extent remains unverified.
 
 \smallskip
 \noindent\textbf{Problem 4 --- Spatial disaster severity.}
-\textbf{CRITIC and reciprocal-rank weighting}
-combine 13 indicators in a \textbf{disaster severity index}. The central
-scenario assigns 44, 43, 43, and 44 of 174 grids to grades
-I--IV. Strict and broad masks retain eight and seven of the central top ten.
-Changing one layer by $\pm20\%$ leaves rank correlation at
-or above 0.9976.
+A \textbf{13-indicator disaster severity index} combines CRITIC and
+reciprocal-rank weights. The central scenario assigns 44, 43, 43 and 44
+of 174 grids to grades I--IV. Strict and broad masks retain
+\textbf{8 and 7 of the central top ten}, while single-layer weight
+perturbations of $\pm20\%$ leave rank correlation at \textbf{0.9976 or higher}.
 
 \smallskip
 \noindent\textbf{Problem 5 --- Emergency supply allocation.}
-A \textbf{multi-scenario robust mixed-integer linear program (MILP)} allocates 500 ration
-equivalents over passable routes, prioritizing worst-case demand coverage.
-Moving stock from an isolated entrance cuts the expanded broad-scenario
-shortfall by 284 rations. Prepositioning 150 rations at the eastern site
-raises broad top-ten coverage from 5.70\% to 11.51\% when receipt and
-onward access are confirmed. The fallback tracks unreceived and trapped stock.
-\keywords{Flood mapping\quad Spatial validation\quad Disaster severity\quad Robust allocation}
+A \textbf{multi-scenario robust mixed-integer linear program (MILP)} allocates
+500 ration equivalents, maximizing worst-case demand coverage on feasible routes.
+Entrance rebalancing cuts the expanded broad-scenario gap by
+\textbf{284 ration equivalents}. With receipt and onward access confirmed,
+prepositioning 150 rations raises broad top-ten coverage from
+\textbf{5.70\% to 11.51\%}. The fallback tracks unreceived and trapped stock.
+\keywords{CNN segmentation, dual-stream fusion, dual-radar consensus,\\
+CRITIC weighting, disaster severity index, robust MILP}
 \end{abstract}
 
 \clearpage
