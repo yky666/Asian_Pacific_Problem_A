@@ -57,7 +57,8 @@ def thumbnail(ax, source, crop, placement):
         pixels = tuple(round(v * (w if i % 2 == 0 else h)) for i, v in enumerate(crop))
         data = np.asarray(img.crop(pixels).convert("RGB"))
     inset = ax.inset_axes(placement, transform=ax.transData)
-    inset.imshow(data, interpolation="antialiased")
+    # Embed the original crop pixels in vector exports instead of filtering at figure DPI.
+    inset.imshow(data, interpolation="none")
     inset.axis("off")
 
 
@@ -108,8 +109,8 @@ def study_architecture():
 
     module(1, bottom, 6.25, "A3  Hengzhou inundation")
     terrain = "a3_terrain_overlay.png"
-    thumbnail(ax, terrain, (.145, .160, .535, .828), (4.10, 4.26, 3.8, 1.98))
-    thumbnail(ax, terrain, (.662, .136, .974, .795), (4.09, 1.58, 2.25, 2.49))
+    thumbnail(ax, terrain, (.145, .160, .560, .828), (4.10, 4.26, 3.8, 1.98))
+    thumbnail(ax, terrain, (.662, .136, .974, .824), (4.09, 1.58, 2.25, 2.49))
     ax.text(6.43, 3.63, "Shared radar\ncoverage", size=8, color=INK, va="top",
             linespacing=1.13)
     ax.text(6.43, 2.69, "163.01 km²", size=8.3, color=PURPLE, weight="bold")

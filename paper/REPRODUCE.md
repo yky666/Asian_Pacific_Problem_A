@@ -90,7 +90,9 @@ study architecture, the P1 network and the A3 core/added area comparison.
 The study architecture uses the A1 matched holdout examples, the paired
 A2 holdout errors, the A3 terrain and plan view, the A4 central priority
 corridor and the A5 broad-scenario stock flows. Its text is sized for
-the template's 146.4 mm A4 text block. The A2 inset reads the same
+the template's 146.4 mm A4 text block. The PDF retains vector text,
+lines and scatter points. The image thumbnails embed the original PNG
+crop pixels. The A2 inset reads the same
 paired tables as the full-size comparison. The A3 area panel reads
 the frozen expanded coverage summary. Regenerate the paired-error,
 terrain and A4/A5 summary figures before rebuilding the architecture
