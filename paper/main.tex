@@ -1033,7 +1033,7 @@ closures affect coverage. The explicit area and intensity reweighting retains 10
 the original top ten across the three expanded floods. The dynamic
 stock replay tests verified receipt and later trapping separately
 (Appendix~\ref{app:dynamic-c}). Conditional restoration shifts priority coverage at fixed stock
-(Appendix~\ref{app:road-restoration}).
+(Appendix~\ref{app:road-restoration}). Crossing road and stock policies separates delivery gains from priority access gains (Appendix~\ref{app:road-stock}).
 
 \section{Conclusion}
 The attachment CNN improves spatial overlap and area estimation relative
@@ -1346,6 +1346,37 @@ change in which grids can be served at fixed stock.
 The July 10 corridor restriction and July 13 clearance account [13,23]
 provide later evidence for X474. Exact vehicle access on these
 segments at the dispatch time remains unverified.
+\clearpage
+\section{Road Restoration and Capacity-Based Stock}
+\label{app:road-stock}
+Four road sets are crossed with the two-hub split and five C batches
+(66, 67, 68, 125 and 134 rations). C is assumed to receive and release
+the selected batch. The remaining stock is divided between A and B,
+keeping total physical stock at 500. Both usable hubs and the two
+single-hub failures are tested across the three floods (216 cases).
+No stock is moved after a failure. The road sets remain conditional.
+
+At 67 rations at C, delivery after A or B loss rises from about 250
+to 284 or 283 rations, respectively, under every road set. The
+maximum shortfall across the three floods and either loss falls
+from 12,911.99 to 12,878.99 rations. After A loss, central top-ten
+coverage at this stock level is 3.41\% with roads closed, 8.89\% with
+X474 alone and 14.47\% with five or seven segments restored. The
+seven-segment set adds 1,398.54 reachable ration equivalents but
+yields the same delivery and priority coverage as the five-segment
+set. After B loss, central coverage is 14.42\% under all four road
+sets. Increasing C to 134 lowers the maximum single-loss gap to
+12,845.59, while the broad gap with both A and B usable increases by
+0.60 ration relative to the two-hub split.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/a5_restoration_stock.png}
+\caption{Road and stock comparison after one hub loss. The upper panels
+show delivery in the broad flood. The lower panels show priority
+coverage across the three floods.}
+\label{fig:road-stock}
+\end{figure}
 \clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}

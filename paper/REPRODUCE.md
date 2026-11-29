@@ -126,3 +126,5 @@ Run python src/data/sweep_a5_partial_c_receipt.py . <fresh-run-directory> for th
 Run python src/data/replay_a5_adaptive_c.py . <fresh-run-directory> to replay 3,024 capacity-based allocation cases. The exact scenarios and input fingerprints are packaged.
 
 Run python src/data/replay_a5_road_restoration.py . <fresh-run-directory> to replay the 81 restoration comparisons. Run python src/quality_checks/plot_a5_road_restoration.py to regenerate the figure. The archive includes the exact candidate endpoints and grid dispatch results.
+
+Run python src/data/replay_a5_restoration_stock.py . <fresh-run-directory> for 216 crossed road and stock cases. Run python src/quality_checks/plot_a5_restoration_stock.py to reproduce the figure from the archived runs. The facility candidate extractor takes the archived Guangxi PBF as an external input and produces the packaged candidate CSV and GeoJSON. Its fingerprint is in the facility summary.

@@ -1,0 +1,16 @@
+{
+  "source": "guangxi-260101.osm.pbf",
+  "source_sha256": "afc28a77aae060fe7bfa328edc903c5e7e9457c4ddf8794080a1b5b1c739f8bb",
+  "bbox": [
+    109.14,
+    22.83,
+    109.41,
+    23.07
+  ],
+  "rows": 62,
+  "counts": {
+    "settlement_survey_lead": 62
+  },
+  "capacity_and_event_status": "unknown",
+  "coordinates": "mapped points or representative area points, not entrance surveys"
+}

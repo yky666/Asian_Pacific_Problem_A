@@ -1,0 +1,1555 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3155700108,
+        "category": "settlement_survey_lead",
+        "name": "三里镇",
+        "lon": 109.3917952,
+        "lat": 23.0561446,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "town"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.3917952,
+          23.0561446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3155700111,
+        "category": "settlement_survey_lead",
+        "name": "云表镇",
+        "lon": 109.3858039,
+        "lat": 22.9062875,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "town"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.3858039,
+          22.9062875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3155700112,
+        "category": "settlement_survey_lead",
+        "name": "五里镇",
+        "lon": 109.3938582,
+        "lat": 22.9618298,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "town"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.3938582,
+          22.9618298
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3155700118,
+        "category": "settlement_survey_lead",
+        "name": "校椅镇",
+        "lon": 109.2351432,
+        "lat": 22.8338841,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "town"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2351432,
+          22.8338841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3909352213,
+        "category": "settlement_survey_lead",
+        "name": "宾州",
+        "lon": 109.407,
+        "lat": 23.0041,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.407,
+          23.0041
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3909352225,
+        "category": "settlement_survey_lead",
+        "name": "隆兴",
+        "lon": 109.404,
+        "lat": 23.0207,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.404,
+          23.0207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910631700,
+        "category": "settlement_survey_lead",
+        "name": "瞻顾",
+        "lon": 109.171,
+        "lat": 22.8473,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.171,
+          22.8473
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910631702,
+        "category": "settlement_survey_lead",
+        "name": "竹山",
+        "lon": 109.142,
+        "lat": 22.8454,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.142,
+          22.8454
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747325,
+        "category": "settlement_survey_lead",
+        "name": "草衣",
+        "lon": 109.198,
+        "lat": 22.9115,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.198,
+          22.9115
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747329,
+        "category": "settlement_survey_lead",
+        "name": "定里",
+        "lon": 109.195,
+        "lat": 22.9419,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.195,
+          22.9419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747334,
+        "category": "settlement_survey_lead",
+        "name": "何村",
+        "lon": 109.161,
+        "lat": 22.9541,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.161,
+          22.9541
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747338,
+        "category": "settlement_survey_lead",
+        "name": "黄村",
+        "lon": 109.161,
+        "lat": 22.9317,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.161,
+          22.9317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747340,
+        "category": "settlement_survey_lead",
+        "name": "老村",
+        "lon": 109.157,
+        "lat": 23.0117,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.157,
+          23.0117
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747342,
+        "category": "settlement_survey_lead",
+        "name": "六昌",
+        "lon": 109.191,
+        "lat": 23.0026,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.191,
+          23.0026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747343,
+        "category": "settlement_survey_lead",
+        "name": "六花",
+        "lon": 109.173,
+        "lat": 22.99,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.173,
+          22.99
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747344,
+        "category": "settlement_survey_lead",
+        "name": "陆村",
+        "lon": 109.14,
+        "lat": 22.9698,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.14,
+          22.9698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747346,
+        "category": "settlement_survey_lead",
+        "name": "木路",
+        "lon": 109.196,
+        "lat": 22.9933,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.196,
+          22.9933
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910747348,
+        "category": "settlement_survey_lead",
+        "name": "那罗",
+        "lon": 109.144,
+        "lat": 22.8879,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.144,
+          22.8879
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910748662,
+        "category": "settlement_survey_lead",
+        "name": "榃冷",
+        "lon": 109.18,
+        "lat": 22.9241,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.18,
+          22.9241
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910748663,
+        "category": "settlement_survey_lead",
+        "name": "榃桥",
+        "lon": 109.1660386,
+        "lat": 22.901617,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.1660386,
+          22.901617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910748668,
+        "category": "settlement_survey_lead",
+        "name": "五福",
+        "lon": 109.148,
+        "lat": 23.0027,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.148,
+          23.0027
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910748670,
+        "category": "settlement_survey_lead",
+        "name": "中团",
+        "lon": 109.173,
+        "lat": 22.9395,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.173,
+          22.9395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910748671,
+        "category": "settlement_survey_lead",
+        "name": "竹瓦",
+        "lon": 109.177,
+        "lat": 23.0162,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.177,
+          23.0162
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 3910905260,
+        "category": "settlement_survey_lead",
+        "name": "青桐",
+        "lon": 109.1953163,
+        "lat": 22.8938404,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.1953163,
+          22.8938404
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 4806278770,
+        "category": "settlement_survey_lead",
+        "name": "周璞",
+        "lon": 109.397,
+        "lat": 22.8349,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.397,
+          22.8349
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 4806278811,
+        "category": "settlement_survey_lead",
+        "name": "旺庄",
+        "lon": 109.399,
+        "lat": 22.8724,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.399,
+          22.8724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 5126807955,
+        "category": "settlement_survey_lead",
+        "name": "镇龙乡",
+        "lon": 109.243639,
+        "lat": 23.0322977,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "town"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.243639,
+          23.0322977
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 5154998377,
+        "category": "settlement_survey_lead",
+        "name": "罗村",
+        "lon": 109.3801132,
+        "lat": 23.0538279,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.3801132,
+          23.0538279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7939345339,
+        "category": "settlement_survey_lead",
+        "name": "上陈",
+        "lon": 109.3229066,
+        "lat": 22.9832482,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.3229066,
+          22.9832482
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7940974371,
+        "category": "settlement_survey_lead",
+        "name": "龚村",
+        "lon": 109.3432146,
+        "lat": 22.9378269,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.3432146,
+          22.9378269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7940981418,
+        "category": "settlement_survey_lead",
+        "name": "六贡",
+        "lon": 109.3824591,
+        "lat": 22.9684581,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.3824591,
+          22.9684581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999979686,
+        "category": "settlement_survey_lead",
+        "name": "三岔",
+        "lon": 109.359,
+        "lat": 22.9278,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.359,
+          22.9278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999979687,
+        "category": "settlement_survey_lead",
+        "name": "福塘",
+        "lon": 109.36,
+        "lat": 22.8992,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.36,
+          22.8992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999979688,
+        "category": "settlement_survey_lead",
+        "name": "振兴",
+        "lon": 109.38,
+        "lat": 22.8832,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.38,
+          22.8832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999979689,
+        "category": "settlement_survey_lead",
+        "name": "福龙",
+        "lon": 109.376,
+        "lat": 22.8972,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.376,
+          22.8972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999979690,
+        "category": "settlement_survey_lead",
+        "name": "南康",
+        "lon": 109.33,
+        "lat": 22.9261,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.33,
+          22.9261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999979691,
+        "category": "settlement_survey_lead",
+        "name": "甲俭",
+        "lon": 109.351,
+        "lat": 22.9177,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.351,
+          22.9177
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999979692,
+        "category": "settlement_survey_lead",
+        "name": "宿龙",
+        "lon": 109.313,
+        "lat": 22.9045,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.313,
+          22.9045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999979693,
+        "category": "settlement_survey_lead",
+        "name": "邓圩",
+        "lon": 109.298,
+        "lat": 22.9249,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.298,
+          22.9249
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999986666,
+        "category": "settlement_survey_lead",
+        "name": "临江",
+        "lon": 109.275,
+        "lat": 22.9034,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.275,
+          22.9034
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999986667,
+        "category": "settlement_survey_lead",
+        "name": "罗村",
+        "lon": 109.253,
+        "lat": 22.9092,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.253,
+          22.9092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999986668,
+        "category": "settlement_survey_lead",
+        "name": "旺安",
+        "lon": 109.2288065,
+        "lat": 22.9150294,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2288065,
+          22.9150294
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999986669,
+        "category": "settlement_survey_lead",
+        "name": "东圩",
+        "lon": 109.254,
+        "lat": 22.8983,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.254,
+          22.8983
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999986670,
+        "category": "settlement_survey_lead",
+        "name": "白衣",
+        "lon": 109.242,
+        "lat": 22.9164,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.242,
+          22.9164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999986671,
+        "category": "settlement_survey_lead",
+        "name": "下里",
+        "lon": 109.233,
+        "lat": 22.8923,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.233,
+          22.8923
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7999986672,
+        "category": "settlement_survey_lead",
+        "name": "六兰",
+        "lon": 109.265,
+        "lat": 22.922,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.265,
+          22.922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 8002101958,
+        "category": "settlement_survey_lead",
+        "name": "里造",
+        "lon": 109.287,
+        "lat": 22.8793,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.287,
+          22.8793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634881841,
+        "category": "settlement_survey_lead",
+        "name": "那麓",
+        "lon": 109.2201329,
+        "lat": 23.063406,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2201329,
+          23.063406
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634881882,
+        "category": "settlement_survey_lead",
+        "name": "古律",
+        "lon": 109.2097858,
+        "lat": 23.058543,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2097858,
+          23.058543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882054,
+        "category": "settlement_survey_lead",
+        "name": "那托",
+        "lon": 109.1894467,
+        "lat": 23.0497624,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.1894467,
+          23.0497624
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882329,
+        "category": "settlement_survey_lead",
+        "name": "六造",
+        "lon": 109.168918,
+        "lat": 23.0409654,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.168918,
+          23.0409654
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882330,
+        "category": "settlement_survey_lead",
+        "name": "都长",
+        "lon": 109.166781,
+        "lat": 23.0365922,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.166781,
+          23.0365922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882331,
+        "category": "settlement_survey_lead",
+        "name": "那旭",
+        "lon": 109.1728034,
+        "lat": 23.036716,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.1728034,
+          23.036716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882332,
+        "category": "settlement_survey_lead",
+        "name": "佛子",
+        "lon": 109.1790201,
+        "lat": 23.0275429,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.1790201,
+          23.0275429
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882384,
+        "category": "settlement_survey_lead",
+        "name": "银坑",
+        "lon": 109.1915989,
+        "lat": 23.0358083,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.1915989,
+          23.0358083
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882385,
+        "category": "settlement_survey_lead",
+        "name": "那桑",
+        "lon": 109.1931438,
+        "lat": 23.0294971,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.1931438,
+          23.0294971
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882436,
+        "category": "settlement_survey_lead",
+        "name": "六规",
+        "lon": 109.1974591,
+        "lat": 23.0424149,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.1974591,
+          23.0424149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882604,
+        "category": "settlement_survey_lead",
+        "name": "那从",
+        "lon": 109.2189672,
+        "lat": 23.0312847,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2189672,
+          23.0312847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882605,
+        "category": "settlement_survey_lead",
+        "name": "平旺",
+        "lon": 109.2293012,
+        "lat": 23.0248391,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2293012,
+          23.0248391
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882606,
+        "category": "settlement_survey_lead",
+        "name": "那龙",
+        "lon": 109.2368288,
+        "lat": 23.0398887,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2368288,
+          23.0398887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882607,
+        "category": "settlement_survey_lead",
+        "name": "上良",
+        "lon": 109.2266493,
+        "lat": 23.0561427,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2266493,
+          23.0561427
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 11634882851,
+        "category": "settlement_survey_lead",
+        "name": "三岔",
+        "lon": 109.1417105,
+        "lat": 22.9730806,
+        "capacity": "unknown",
+        "event_operation": "unknown",
+        "entry_verified": false,
+        "osm_capacity_tag": "",
+        "source_tags": {
+          "place": "village"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.1417105,
+          22.9730806
+        ]
+      }
+    }
+  ]
+}
