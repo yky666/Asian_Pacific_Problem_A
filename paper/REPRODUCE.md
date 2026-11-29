@@ -87,16 +87,10 @@ The JSON records the input hashes, highway placement check and all nine translat
 
 Run the following command from the project root to reproduce the
 study architecture, the P1 network and the A3 core/added area comparison.
-The study architecture uses the A1 matched holdout examples, the paired
-A2 holdout errors, the A3 terrain and plan view, the A4 central priority
-corridor and the A5 broad-scenario stock flows. Its text is sized for
-the template's 146.4 mm A4 text block. The PDF retains vector text,
-lines and scatter points. The image thumbnails embed the original PNG
-crop pixels. The A2 inset reads the same
-paired tables as the full-size comparison. The A3 area panel reads
-the frozen expanded coverage summary. Regenerate the paired-error,
-terrain and A4/A5 summary figures before rebuilding the architecture
-when their inputs change.
+The architecture uses the A1 band-4 comparison, paired A2 holdout
+errors, A3 expanded scenario summary, Q4 central ranking, and the A5
+expanded dispatch report. The mini-panels are drawn directly as vector
+graphics. The figure uses the template's 146.4 mm A4 text block.
 
     python src/quality_checks/plot_paper_review_figures.py
 
@@ -222,4 +216,9 @@ Detailed figures removed from the print layout remain in this archive with their
 
 Run `python src/quality_checks/plot_spatial_tradeoffs.py` to generate the Q4 DSI prism view and A5 prepositioning matrix from archived Q4 scores and A5 dispatch results. No model or inputs are changed.
 
-The manuscript embeds vector PDF exports for the paired A2 errors, the A2 grade confusion matrix, and the A5 flow and prepositioning figures. The A3 and A4 maps keep their archived raster masks and draw the legends, map labels and road overlays as vector elements. The shaded A3 mesh is exported as a separate high-resolution layer.
+The manuscript embeds vector PDF exports for the diagrams, charts, and
+thematic maps. A3 and A4 categorical maps draw native mask boundaries
+as polygons in projected coordinates. The terrain surface is vector
+geometry from the display DEM. The original A1 sensor-image panel
+retains its source pixels. The reference-link and source checks are in
+[REFERENCE_AUDIT.md](REFERENCE_AUDIT.md).

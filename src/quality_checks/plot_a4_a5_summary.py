@@ -21,6 +21,7 @@ from shapely.geometry import box
 
 from audit_q4_handoff import CASES, TEAM, replay_scenarios
 from plot_flood_rescue_overlay import context_roads, project
+from vector_raster_categories import category_paths, draw_category_paths
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -103,6 +104,7 @@ def exposure_map():
     cmap = ListedColormap([outside, unknown, low, *colors])
     fig = plt.figure(figsize=(9.2, 6.10), facecolor="white")
     source_names = dict(strict="q4_units_v2_strict.csv", central="q4_units_v3.csv", broad="q4_units_v2_broad.csv")
+    backgrounds = []
     with rasterio.open(RUNS/"a3_hengzhou_expanded_v1/expanded_masks.tif") as ds:
         assert ds.crs.to_epsg() == 32649
         domain = ds.read(ds.descriptions.index("domain")+1) == 1
@@ -129,7 +131,8 @@ def exposure_map():
             data[~valid] = 1
             data[~domain] = 0
             for ax, view in ((overview, ext), (detail, inset)):
-                ax.imshow(data, extent=ext, cmap=cmap, vmin=-.5, vmax=8.5, interpolation="none")
+                image = ax.imshow(data, extent=ext, cmap=cmap, vmin=-.5, vmax=8.5, interpolation="none")
+                backgrounds.append((ax, image, data, view))
                 if ax is detail:
                     ax.set_xticks([])
                 ax.add_collection(LineCollection(roads, color=ROAD, lw=.40, alpha=.72, zorder=2))
@@ -184,6 +187,18 @@ def exposure_map():
     ], loc="center left", bbox_to_anchor=(.075, .025), ncol=3, frameon=False,
         fontsize=10.4, columnspacing=1.1, handlelength=1.4)
     fig.savefig(FIGURES/"a4_exposure_priority_roads.png", dpi=300, facecolor="white")
+    left, right, bottom, top = ext
+    for ax, image, data, view in backgrounds:
+        minx, maxx, miny, maxy = view
+        rows, cols = data.shape
+        dx, dy = (right-left)/cols, (top-bottom)/rows
+        i0 = max(0, int(np.floor((top-maxy)/dy)))
+        i1 = min(rows, int(np.ceil((top-miny)/dy)))
+        j0 = max(0, int(np.floor((minx-left)/dx)))
+        j1 = min(cols, int(np.ceil((maxx-left)/dx)))
+        bounds = (left+j0*dx, left+j1*dx, top-i1*dy, top-i0*dy)
+        image.remove()
+        draw_category_paths(ax, category_paths(data[i0:i1, j0:j1], bounds), cmap.colors)
     fig.savefig(FIGURES/"a4_exposure_priority_roads.pdf", facecolor="white",
                 metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)

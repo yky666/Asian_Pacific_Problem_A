@@ -101,7 +101,8 @@ def preposition():
     ax.set_box_aspect((1.5,1,.8))
     clean_3d(ax)
     heat=fig.add_axes([.555,.20,.403,.64])
-    heat.imshow(coverage,aspect="auto",cmap="GnBu",norm=colors.Normalize(5.2,12),interpolation="none")
+    heat.pcolormesh(np.arange(8)-.5,np.arange(6)-.5,coverage,cmap="GnBu",norm=colors.Normalize(5.2,12))
+    heat.invert_yaxis()
     for r,c in np.ndindex(coverage.shape):
         value=coverage[r,c]
         heat.text(c,r,f"{value:.2f}",ha="center",va="center",

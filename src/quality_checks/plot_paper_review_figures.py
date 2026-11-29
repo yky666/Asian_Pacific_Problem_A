@@ -1,5 +1,6 @@
 """Draw the manuscript workflow, the exact P1 forward path and the A3 extent comparison."""
 
+import csv
 import json
 from pathlib import Path
 
@@ -9,7 +10,6 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from matplotlib.path import Path as DrawPath
 import numpy as np
-from PIL import Image
 
 from plot_submission_decisions import paired_error_arrays
 
@@ -50,18 +50,6 @@ def save(fig, name):
     plt.close(fig)
 
 
-def thumbnail(ax, source, crop, placement):
-    """Place a documented crop of an archived result at native aspect ratio."""
-    with Image.open(FIGURES / source) as img:
-        w, h = img.size
-        pixels = tuple(round(v * (w if i % 2 == 0 else h)) for i, v in enumerate(crop))
-        data = np.asarray(img.crop(pixels).convert("RGB"))
-    inset = ax.inset_axes(placement, transform=ax.transData)
-    # Embed the original crop pixels in vector exports instead of filtering at figure DPI.
-    inset.imshow(data, interpolation="none")
-    inset.axis("off")
-
-
 def study_architecture():
     # Match the 146.4 mm A4 text block. Font sizes are final print sizes.
     fig, ax = canvas(146.4/25.4, 3.65, (0, 12, 0, 7.62))
@@ -86,13 +74,14 @@ def study_architecture():
         ax.text(x+.15, y+.23, detail, size=8, color=INK, va="center")
 
     module(0, top, 3.14, "A1  Segmentation")
-    examples = "a1_cnn_rf_test_examples.png"
-    for i, (left, right, label) in enumerate(((.010, .149, "RGB"), (.179, .314, "Label"),
-                                               (.854, .987, "Error"))):
-        x = .13 + i*1.08
-        thumbnail(ax, examples, (left, .075, right, .430), (x, 4.99, 1.03, 1.26))
-        ax.text(x+.515, 4.82, label, color=INK, size=8, ha="center")
-    metric(0, top, "CNN IoU 0.534", "164 spatial holdout tiles")
+    tests = json.loads((ROOT/"runs/a1_band4_comparison_v1/summary.json").read_bytes())["test"]
+    for y, label, key, color in ((5.88, "CNN", "CNN + band 4", BLUE),
+                                 (5.27, "RF", "RF + band 4", "#9aa9b4")):
+        value = tests[key]["iou"]
+        ax.text(.23, y, label, size=8, color=INK, va="center")
+        ax.barh(y, 3.0*value, left=.91, height=.25, color=color)
+        ax.text(.98+3.0*value, y, f"{value:.3f}", size=8, va="center", color=INK)
+    metric(0, top, "Pooled holdout IoU", "164 spatial holdout tiles")
 
     module(0, bottom, 2.91, "A2  Flood fusion")
     control, pretrained = paired_error_arrays()
@@ -108,20 +97,42 @@ def study_architecture():
     metric(0, bottom, "0.0729 → 0.0623 km²", "Area MAE per tile")
 
     module(1, bottom, 6.25, "A3  Hengzhou inundation")
-    terrain = "a3_terrain_overlay.png"
-    thumbnail(ax, terrain, (.145, .160, .560, .828), (4.10, 4.26, 3.8, 1.98))
-    thumbnail(ax, terrain, (.662, .136, .974, .824), (4.09, 1.58, 2.25, 2.49))
-    ax.text(6.43, 3.63, "Shared radar\ncoverage", size=8, color=INK, va="top",
-            linespacing=1.13)
-    ax.text(6.43, 2.69, "163.01 km²", size=8.3, color=PURPLE, weight="bold")
+    scenarios = json.loads((ROOT/"runs/a3_hengzhou_expanded_v1/coverage.json").read_bytes())["scenarios"]
+    ax.text(4.12, 6.00, "New inundation (km²)", size=8.2, color=INK, weight="bold")
+    for y, case, color in zip((5.46, 4.70, 3.94), ("Strict", "Central", "Broad"),
+                              ("#bdabc6", PURPLE, "#524262"), strict=True):
+        value = scenarios[case.lower()]["extended"]["new_km2"]
+        ax.text(4.12, y, case, size=8, va="center", color=INK)
+        ax.barh(y, 1.82*value/60, left=5.35, height=.29, color=color)
+        ax.text(5.42+1.82*value/60, y, f"{value:.2f}", size=8, va="center", color=INK)
+    ax.hlines(3.39, 4.12, 7.88, color="#dce5e8", lw=.65)
+    ax.text(4.12, 2.90, "Shared radar coverage", size=8, color=INK)
+    ax.text(4.12, 2.29, "163.01 km²", size=12, color=PURPLE, weight="bold")
     metric(1, bottom, "24.38 km² newly flooded", "Central radar scenario")
 
     module(2, top, 3.14, "A4  Disaster severity")
-    thumbnail(ax, "a4_exposure_priority_roads.png", (.385, .540, .654, .735), (8.72, 4.68, 3.13, 1.59))
+    with (ROOT/"runs/q4_team_13_v1/q4_model_13.csv").open(encoding="utf-8-sig", newline="") as file:
+        top_grids = list(csv.DictReader(file))[:10]
+    cells = np.array([tuple(map(int, row["unit_id"].rsplit("_", 2)[1:])) for row in top_grids])
+    cells -= cells.min(axis=0)
+    step = min(2.95/(cells[:, 0].max()+1), 1.59/(cells[:, 1].max()+1))
+    for rank, (x, y) in enumerate(cells, 1):
+        left, lower = 9.14+x*step, 4.70+y*step
+        ax.add_patch(Rectangle((left,lower),step,step,facecolor=TEAL,edgecolor="white",lw=.8))
+        ax.text(left+step/2,lower+step/2,str(rank),size=8,ha="center",va="center",color="white")
     metric(2, top, "174 assessed grids", "13 severity indicators")
 
     module(2, bottom, 2.91, "A5  Relief dispatch")
-    thumbnail(ax, "a5_stock_dispatch_flow.png", (.683, .202, .982, .507), (8.72, 1.51, 3.11, 1.43))
+    report = json.loads((ROOT/"runs/a5_expanded_plans_v1/report.json").read_bytes())
+    plan = next(p for p in report["plans"] if (p["plan"],p["network"]) == ("current","wet_closure"))
+    labels = ("West retained", "Southeast sent")
+    stocks = plan["stock"]
+    used = dict(zip(stocks, plan["scenarios"]["broad"]["used_stock_by_site"], strict=True))
+    amounts = (stocks["west_ingress"]-used["west_ingress"], used["southeast_ingress"])
+    for y, label, count, color in zip((2.58, 1.93), labels, amounts, ("#a1adb8", TEAL), strict=True):
+        ax.text(8.78,y+.23,label,size=8,color=INK)
+        ax.barh(y,2.13*count/284,left=8.79,height=.23,color=color)
+        ax.text(8.85+2.13*count/284,y,f"{count:.0f}",size=8,va="center",color=INK)
     metric(2, bottom, "284 held · 216 sent", "Broad case, 500 rations")
 
     arrow(ax, [(3.43, 2.40), (3.92, 2.40)], PURPLE, dashed=True)

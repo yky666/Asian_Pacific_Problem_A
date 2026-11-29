@@ -3,6 +3,7 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{xurl}
+\usepackage[hidelinks,linktoc=all,hypertexnames=false]{hyperref}
 \setlength{\textfloatsep}{9pt plus 5pt minus 3pt}
 \setlength{\floatsep}{8pt plus 4pt minus 2pt}
 \setlength{\intextsep}{8pt plus 4pt minus 2pt}
@@ -112,7 +113,7 @@ to test how priorities and feasible deliveries change.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/workflow_revised.pdf}
-\caption{Research architecture and representative results. Frozen P1 provides an event transfer check (dashed). The three radar masks and their common observation support drive severity assessment and dispatch (solid). A5 shows the original entrance stocks in the expanded broad scenario.}
+\caption{Research architecture and representative results. A4 shows the locations of the central-scenario top ten on the assessment grid. Frozen P1 provides an event transfer check (dashed). The three radar masks and their common observation support drive severity assessment and dispatch (solid). A5 shows entrance stock outcomes in the expanded broad scenario.}
 \label{fig:handoff}
 \end{figure}
 
@@ -630,7 +631,7 @@ Broad & 174 & 50 & 100\% \\
 The comparison uses visible positive areas in the printed map. Source
 coverage and classification rasters are needed to estimate pixel-level
 accuracy or to resolve the P1 disagreement quantitatively. The
-7 July DP-15 and Dianjian-1 catalogues list offline application [12].
+The DP-15 and Dianjian-1 records [12] identify the acquisitions. Independent classification rasters were unavailable for this comparison.
 The next-day Sentinel-2B scene provides no optical check because its
 scene classification layer marks the expanded A3 domain as cloud [13].
 
@@ -1145,21 +1146,21 @@ before committing a batch.
 \setlength{\baselineskip}{10.8pt}
 \noindent [1] APMCM Organizing Committee, 2026 APMCM Problem A and Attachment 1, 2026.\par
 \noindent [2] OpenAI Codex, desktop client 26.1117.4957.0 and GPT-6 family,
-OpenAI, 2026-11-26--2026-11-29.\par
-\noindent [3] Zanaga et al., ESA WorldCover 10 m 2021 v200, 2022. \allowbreak \url{https://doi.org/10.5281/zenodo.7254221}.\par
+OpenAI, 2026-11-26--2026-11-30.\par
+\noindent [3] Zanaga et al., ESA WorldCover 10 m 2021 v200, 2022. \allowbreak \url{https://esa-worldcover.org/en/data-access}.\par
 \noindent [4] LINKS, GEOID-Flood dataset, \url{https://huggingface.co/datasets/links-ads/geoid-flood}, accessed 2026-11-28.\par
 \noindent [5] Excellinor-ai, Per-class RF for new-inundation mapping,
-v1.0, commit 4c4d3b9, 2026. \allowbreak \url{https://github.com/Excellinor-ai/q1-per-class-rf}.\par
+v1.0, commit 4c4d3b9, 2026. \allowbreak \url{https://github.com/Excellinor-ai/q1-per-class-rf/commit/4c4d3b9}.\par
 \noindent [6] S. Shan et al., Dianjian-1 and Chinese Mini SAR Satellites
-for Rapid Flood Response, \emph{Remote Sensing}, 18(23), 4011, 2026. \allowbreak \url{https://doi.org/10.3390/rs18234011}.\par
+for Rapid Flood Response, \emph{Remote Sensing}, 18(23), 4011, 2026. \allowbreak \url{https://www.mdpi.com/2072-4292/18/23/4011}.\par
 \noindent [7] Copernicus Data Space Ecosystem, Sentinel product catalogue, \url{https://dataspace.copernicus.eu/}, accessed 2026-11-28.\par
-\noindent [8] National Cryosphere Desert Data Center, Liulan Reservoir flood response imagery, GF3B acquisition of 7 July 2026, local product metadata.\par
+\noindent [8] National Cryosphere Desert Data Center, Liulan Reservoir flood response imagery, GF3B acquisition of 7 July 2026, local product metadata. \href{https://www.ncdc.ac.cn/portal/emergency?eid=b83aa559-cff6-4315-b4c6-f54b0bf9c32e}{Event catalogue}.\par
 \noindent [9] Dongguan University of Technology, Liulan Reservoir AIRSAT-05 acquisition (2026).\newline \allowbreak \url{https://eslab.dgut.edu.cn/posts/guang-xi-heng-zhou-liu-lan-shui-ku-fa-sheng}.\par
 \noindent [10] Xinhua, Firsthand reporting from the Hengzhou reservoir
 flood rescue, 7 July 2026. \allowbreak \url{https://www.xinhuanet.com/politics/20260707/f0888d6283084f7f8501b3fadc7d2cca/c.html}.\par
 \noindent [11] Zhou, C., Peng, C., and Zhang, C., Hydro-topographic
 organization of rapid flood evolution after a reservoir breach,
-Zenodo v2, 2026. \url{https://doi.org/10.5281/zenodo.21403922}.\par
+Zenodo v2, 2026. \url{https://zenodo.org/records/21403922}.\par
 \noindent [12] National Earth Observation Data Center, DP-15 and Dianjian-1
 imagery for the Guangxi flood of 7 July 2026. Catalogue records \allowbreak \url{https://doi.org/10.11878/db.202607.000028} and
 \url{https://doi.org/10.11878/db.202607.000024}.\par
@@ -1178,8 +1179,8 @@ network routing, 2013. \url{https://doi.org/10.1002/hyp.9740}.\par
 \noindent [23] Guangxi Daily, Evening field report from Xiaoyi No.~1
 Junior Middle School, 7 July 2026.
  \allowbreak \url{https://tv.gxnews.com.cn/staticpages/20260707/newgx6a4d1d2d-21967138.shtml}, accessed 2026-11-29.\par
-\noindent [24] Guangxi Daily, Field report on clearance of the Liulan--Zhenlong
-road, 8 July 2026. \url{https://m.tv.gxnews.com.cn/article.php?id=21967374}.\par
+\noindent [24] Guangxi Radio and Television, Field report on clearance toward Zhenlong,
+9 July 2026. \href{https://news.gxtv.cn/article/detail_5987155910af419299ece7e36843f979.html}{Publisher's report}.\par
 \noindent [25] Hengzhou Public Security Bureau, Temporary traffic restrictions,
 10 July 2026, reproduced by Guangxi Radio and Television. \allowbreak \url{https://www.sina.cn/news/detail/5319572501829281.html}.\par
 \noindent [26] Olofsson et al., Good practices for estimating area and
@@ -1194,6 +1195,7 @@ road clearance, 13 July 2026.
 \normalsize
 \clearpage
 \appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 \begingroup
 \small
 \setlength{\baselineskip}{12.75pt}
@@ -1208,9 +1210,7 @@ road clearance, 13 July 2026.
 The archive contains split manifests, raster masks, code, numerical
 outputs, and source hashes. PyTorch with CUDA and scikit-learn support
 A1, SNAP 14 and Rasterio process the geospatial inputs, and SciPy
-solves dispatch. OpenAI Codex [2] assisted with engineering, numerical
-checks, figures and drafting. The separate AI-use statement records
-these contributions.
+solves dispatch. The separate tool-use statement [2] identifies the sources of assistance and the documented checks.
 
 The dispatch maps use the archived three-indicator priority. Flood
 fraction, exposed population and road overlap are scaled and capped
@@ -1271,5 +1271,136 @@ Travel is 5.88 min on the strict dry B approach and 39.14 min on the nominal bro
 \subsection{Conditional air transfer}
 \label{app:air-transfer}
 With five reopened links and 500 rations, A's screened 2.92 km air leg takes 19.72 min including handling and dry carry. With G209 closed, B lost and C unstaffed at the banks, a 75-ration cap delivers 67.53/75/75 to \texttt{331\_2533}. Strict top-ten coverage rises from 5.12\% to 10.28\%, and the worst gap falls from 13,094.99 to 13,019.99. If A fails, C has no screened launch within dry-carry range. All air operations require field verification.
+\section{Supplementary Experimental Protocols and Results}
+\label{app:experiments}
+
+\subsection{A1: Attachment audit, split and fit settings}
+The audit retains 614 training, 136 validation and 164 test tiles.
+The remaining 86 tiles include spatial-buffer exclusions and geometry
+flags, including tile 1038. The cross-fold check compares the union of
+the optical, SAR and reference footprints for every retained tile and
+checks exact optical and SAR content hashes. The closest train/validation,
+train/test and validation/test footprint distances are 4.149, 22.825 and
+2.074 km. All comparisons use the official binary reference and
+the common valid area. In particular, a zero-positive tile is
+evaluated by false-positive area because relative error has no denominator.
+
+\begin{table}[!htbp]\centering\small
+\caption{Recorded A1 operating points. Cutoffs were fixed before the holdout evaluation.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Model & Fit or filter settings & Decision cutoff \\
+\midrule
+CNN with fourth channel & AdamW, batch 12, seed 42, epoch 19 & 0.525 \\
+Lee SAR threshold & Local $7\times7$ mean and variance & Filtered DN $<50$ \\
+RF & 100 trees, max depth 20, seed 42 & $p>0.50$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The CNN cutoff search used 0.10--0.90 in steps of 0.025 and selected
+the smallest validation area MAE. The RF training sample contained
+1,222,528 valid pixels at up to 2,000 per tile. The archive
+\path{runs/a1_band4_comparison_v1/summary.json} gives the pixel
+counts and area metrics by model and fold. The archived fourth-channel
+comparison toggles the stored optical band while holding the fold and
+evaluation domain fixed.
+
+\subsection{A2: Checkpoint lineage and intensity audit}
+The Hengzhou checkpoint is the archived attachment-trained P1.
+It shares the model family with the matched GEOID experiment.
+The latter uses 4,572 eligible GEOID tiles for two epochs of
+pretraining, then the same 12-epoch attachment schedule as its control.
+Its 1,146-tile public holdout is evaluated separately. The frozen replay
+and matched attachment control have distinct checkpoints. Their
+fingerprints and the threshold selection are recorded in
+\path{paper/numeric_audit.json}.
+
+The 136-tile validation matches the RF 0.65 missed-area target
+of 11.6705~km$^2$. The grade
+boundaries are 1.8482\%, 12.7166\% and 48.4413\%, with zero
+mapped area reported separately. The sensitivity envelope uses
+cutoffs at 95\%, 100\% and 105\% of the missed-area target and attributes
+unobserved pixels their full possible range. The envelope crosses a
+boundary in 17 RF, 6 archived W1 and 10 seed-42 HGB tiles.
+The geographic-fold check reports extreme reference tiles separately.
+Outputs are in \path{runs/a2_full_validation_v1_summary/}.
+
+\subsection{A3: Acquisition and scenario settings}
+The 4 July Sentinel-1D water estimate forms the baseline for the
+7 July GF3B/AIRSAT-05 consensus. The 16 July Sentinel-1D case
+illustrates a later stage. Calibrated Sentinel-1D VV/VH thresholds
+and July 7 log-DN anchor quantiles are applied separately.
+
+\begin{table}[!htbp]\centering\small
+\caption{A3 scenario parameters and area checks on the expanded observation domain.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scenario & 4 July VV/VH (dB) & 7 July quantile & New (km$^2$) & Net (km$^2$) \\
+\midrule
+Strict  & $-19/-26$ & 0.50 & 12.64 & 10.62 \\
+Central & $-17/-24$ & 0.65 & 24.38 & 21.43 \\
+Broad   & $-15/-22$ & 0.80 & 57.67 & 55.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 429.32~km$^2$ window has 163.01~km$^2$ of common support.
+The remainder is unknown. The frozen P1 replay instead uses
+the 45.6212~km$^2$ common optical--radar support in the core
+comparison. Under the principal quantile transform and optical
+white point 0.30, agreement is 0.4050~km$^2$ before the July 4
+water exclusion and 0.1884~km$^2$ afterward. The date-specific
+mask bands and source hashes are in
+\path{runs/a3_hengzhou_expanded_v1/coverage.json}.
+The DP-15 comparison uses grid-level co-location of visible areas
+from the published figure, with placement and shift sensitivity
+recorded in \path{runs/a3_a4_hengzhou_evidence_v1/}.
+
+\subsection{A4: Weight perturbations and 500 m reaggregation}
+Apply the central grade breaks to all three scenarios and report
+changes among the same 174 assessed cells. The central top-ten set
+shares eight cells with strict and seven with broad. The corresponding
+rank correlations are 0.8403 and 0.8521. Under random weight draws
+the median correlation is 0.9895 and the minimum is 0.8972.
+Reaggregation from 500 m gives a correlation of 0.9275 and keeps
+nine of the top ten. The road overlaps are modeled exposure from
+the radar masks and OSM geometry. The Q4 archive records the raw
+indicators, 13-indicator weights, scenario scores and handoff audit in
+\path{runs/q4_team_13_v1/}. The physical-grid join retains the two
+published population conventions used by the respective models.
+
+\subsection{A5: Feasible links, initial stocks and stress-test records}
+The original-entrance comparison fixes 284 ration equivalents at
+the west entrance, 216 at the southeast and zero at the north.
+Modeled closures use both a 20 m and 20\% wet-overlap criterion,
+with separate bridge and G80 rules. Candidate routes must meet a
+45-minute limit and an 800 m last-mile limit. The unknown-road
+stress closes eligible non-bridge segments with at least 35\%
+unknown samples. These rules specify the tested networks.
+
+\begin{table}[!htbp]\centering\small
+\caption{Expanded original-entrance replay with 500 stocked rations.
+Values are ration equivalents.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scenario & Delivered & Delivered to top ten & All-grid shortfall \\
+\midrule
+Strict  & 500.00 & 500.00 & 1,568.03 \\
+Central & 216.71 & 216.00 & 4,105.04 \\
+Broad   & 216.00 & 147.11 & 12,945.99 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The stock-release and site-failure comparisons in Appendices~\ref{app:a5-dispatch-stress}
+and~\ref{app:dynamic-c} use separate outcomes for stock not received,
+stock trapped after receipt, and stock releasable for onward travel.
+The run directories \path{runs/a5_expanded_plans_v1/},
+\path{runs/a5_expanded_preposition_sweep_v1/} and
+\path{runs/a5_expanded_partial_c_v1/} retain the scenario results and
+the original-entrance grid dispatch table. The grid-level audit in
+Appendix~\ref{app:target-handoff} records the applicable handoff conditions.
+
 \par\endgroup
 \end{document}

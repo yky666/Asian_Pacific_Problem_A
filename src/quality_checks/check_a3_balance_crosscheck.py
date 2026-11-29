@@ -12,6 +12,8 @@ from matplotlib.lines import Line2D
 import numpy as np
 import rasterio
 
+from vector_raster_categories import category_paths, draw_category_paths
+
 
 def run(balance, gf, air, out):
     with rasterio.open(balance) as src:
@@ -83,6 +85,10 @@ def run(balance, gf, air, out):
                  for color,label in zip(colors,labels,strict=True)]
         ax.legend(handles=handles,loc="lower left",fontsize=12)
     fig.savefig(out/"a3_water_balance.png",dpi=160)
+    for ax, (data, _, colors, _) in zip(axes, plot_data, strict=True):
+        extent = (bounds[0],bounds[2],bounds[1],bounds[3])
+        ax.images[0].remove()
+        draw_category_paths(ax, category_paths(data, extent), colors)
     fig.savefig(out/"a3_water_balance.pdf",metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
     print(json.dumps(report[names[0]],indent=2))

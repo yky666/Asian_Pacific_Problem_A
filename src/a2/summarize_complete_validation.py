@@ -137,7 +137,9 @@ def plot_grade_confusion(confusion, output):
         for r in confusion:
             if (r["study"], r["arm"]) == key and r["seed"] == "42":
                 matrix[int(r["grade_reference"]), int(r["grade_pred"])] = int(r["tiles"])
-        ax.imshow(matrix, cmap="Blues", vmin=0, interpolation="none")
+        ax.pcolormesh(np.arange(6)-.5, np.arange(6)-.5, matrix, cmap="Blues", vmin=0)
+        ax.set_aspect("equal")
+        ax.invert_yaxis()
         for i in range(5):
             for j in range(5):
                 ax.text(j, i, f"{int(matrix[i,j])}", ha="center", va="center", fontsize=13,
