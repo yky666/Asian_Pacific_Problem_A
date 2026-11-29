@@ -13,7 +13,13 @@ from sweep_a5_x474_c_stock import HUB_STATES, SEGMENT_WAY, SEGMENT_NODES
 PLANS=("closed","x474","x474_plus_3","x474_plus_6_3")
 DOSES=(0,66,67,68,125,134)
 
-def run(root,out):
+def inventory_cases():
+    for q in DOSES:
+        yield dict(C_preposition=q,A_placed=(500-q)//2,B_placed=(501-q)//2,
+                   C_releasable=q,C_staging=0,C_trapped=0,policy="balanced")
+
+
+def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True):
     inputs,cfg,data,_,graph,_=prepare_replay(root)
     run=root/"runs"
     pair=run/"a5_expanded_backup_hubs_v1/report.json"
@@ -55,14 +61,16 @@ def run(root,out):
                 if failed is not None:
                     od[failed]=np.inf
                 costs[case]=np.vstack((od,np.full(od.shape[1],np.inf)))
-            for q in DOSES:
-                a,b=(500-q)//2,(501-q)//2
-                stock=[a,b,q,0]
+            for inventory in inventory_factory():
+                a,b,q=(inventory[k] for k in ("A_placed","B_placed","C_preposition"))
+                stock=[a,b,inventory["C_releasable"],inventory["C_staging"]+inventory["C_trapped"]]
                 if failed is not None:
-                    stock[3],stock[failed]=stock[failed],0
+                    stock[3],stock[failed]=stock[3]+stock[failed],0
                 assert sum(stock)==500
                 ans,grids=optimize(data,costs,np.array(stock),dict.fromkeys(CASES,0),cfg,temporary_capacity=500)
                 label=dict(plan=plan,AB_state=state,C_preposition=q,A_placed=a,B_placed=b,stranded=stock[3])
+                if not baseline_only:
+                    label.update(inventory)
                 summaries.append(dict(**label,worst_gap=ans["worst_gap_rations"],min_top10=ans["worst_top10_coverage"]))
                 dispatch.extend(dict(**label,**row) for row in grids)
                 for case,r in ans["scenarios"].items():
@@ -70,11 +78,13 @@ def run(root,out):
                     reach=((costs[case][:3]<=cfg["minutes_one_way_limit"]) & (np.array(stock[:3])[:,None]>0)).any(axis=0)
                     assert r["delivered"]<=sum(stock[:3])+1e-5
                     np.testing.assert_allclose(r["delivered"],sum(t["delivered"] for t in grids if t["scenario"]==case),atol=1e-6)
-                    if q==0:
+                    if q==0 and a==b==250:
                         for k in ("delivered","gap","top10_coverage"):
                             np.testing.assert_allclose(r[k],float(old[plan,state,case][k]),atol=1e-6)
                     results.append(dict(**label,scenario=case,reachable_demand=float(demand[reach].sum()),
                         **{k:r[k] for k in ("demand","delivered","gap","top10_coverage","top10_delivered")}))
+    if not baseline_only:
+        return (*inputs,pair,third,segments,previous), results,summaries,dispatch
     lookup={(r["plan"],r["AB_state"],r["C_preposition"],r["scenario"]):r for r in results}
     for r in results:
         ref=lookup["closed",r["AB_state"],r["C_preposition"],r["scenario"]]

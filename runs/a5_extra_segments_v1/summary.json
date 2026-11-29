@@ -1,0 +1,28 @@
+{
+  "rows": 2340,
+  "paired_rows": 585,
+  "grid_rows": 390,
+  "input_sha256": {
+    "runs/a4_a5_hengzhou_scenarios_v1/osm_buffered_graph.json": "f18aa47a664c0cc6d72159692c353322dfafb140d39727b738298ef93906b23e",
+    "runs/a3_hengzhou_expanded_v1/expanded_masks.tif": "b93a003cbef6069ccf75bf204dcead3af5e7ef85f5ebad06c5cd61ef10a7ccbf",
+    "runs/a4_a5_hengzhou_expanded_v1/a4_grids_1000m.csv": "0f74c7b48bbb2d512083bd142bfcfa67c9b2bf002060acf918e1100d352bb052",
+    "runs/a5_expanded_plans_v1/report.json": "5a63ed112e5818d0c6f737a93c039e91962bde5c8c8800eea5e2cf6dff296360",
+    "configs/data/a5_hengzhou_planning_scenarios.json": "4f1bd9b9c7192a6cef1fcbba7f53e945b7f18a0431f6473a374c2724f8a4e1b9",
+    "runs/a5_expanded_backup_hubs_v1/report.json": "ddfcb6b1614e89cc566f62d801d915b32e13e44109d3f3b7f21dcf71a6774b94",
+    "runs/a5_expanded_third_backup_v3/summary.json": "f1eb027465f8af52229dcd63287a5a69764ce1d6a66ea6881d9b8ad0c9c24ecb",
+    "runs/a5_road_restoration_v1/segments.csv": "e715f0ca985833b31c1d4e9430edb0df6de44c6ce8c3617f00498f54dca8c316",
+    "runs/a5_road_restoration_v1/scenario_results.csv": "71ded63abdccbe89a0f7df9c156249f45fe62860136545e4652b78128c3b0b22"
+  },
+  "C_doses": [
+    0,
+    67,
+    134
+  ],
+  "AB_tilts": [
+    -100,
+    -50,
+    0,
+    50,
+    100
+  ]
+}
