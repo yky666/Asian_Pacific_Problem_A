@@ -1103,49 +1103,42 @@ support area accuracy estimates [25]. Priority checks include
 one-sensor detections, shorelines and road intersections.
 
 \subsection{Sensitivity from mapping to dispatch}
-\textbf{Intensity grades respond to proximity to a cutoff.}
-Matching missed area at 95\%, 100\% and 105\% of the RF target
-and allowing for unobserved pixels yields grade-boundary crossings
-for 17 RF, 6 archived W1 and 10 seed-42 HGB tiles on the validation
-fold. These counts describe the tested perturbations.
+At 95\%, 100\% and 105\% of the RF missed-area target, the
+uncertainty envelopes cross grade boundaries for 17 RF, 6 archived
+W1 and 10 seed-42 HGB tiles. In the original box, strict-to-broad
+inundation rises from 2.09 to 14.88~km$^2$ and supported ration
+demand increases about 20.2-fold.
 
-\textbf{Flood extent matters more than modest weight changes.}
-In the original box, strict-to-broad inundation rises from
-2.09 to 14.88~km$^2$, and supported ration demand grows about
-20.2-fold. Where the flood reaches matters for whom it exposes.
-In the expanded assessment, the strict and broad masks retain eight
-and seven of the central top ten. A $\pm20\%$ change in one
-indicator-layer weight keeps rank correlation at or above 0.9976.
-Reaggregating 500 m cells retains nine of the top ten.
+\textbf{Flood extent changes priorities more than the tested
+weight shifts.} Strict and broad retain eight and seven of the
+central top ten. Their rank correlations are 0.8403 and 0.8521,
+compared with at least 0.9976 for one-layer changes of $\pm20\%$
+(Figure~\ref{fig:road-coverage}A). The 500 m reaggregation
+retains nine of the top ten.
 
-\textbf{Coverage is conditional on releasable stock and access.}
-In the expanded broad case, confirmed eastern prepositioning of
-150 rations raises top-ten coverage from 5.70\% to 11.51\% at
-the same worst shortfall. If 38 of the rations are trapped, the
-worst shortfall rises by 38 and top-ten coverage is 10.04\%.
-The allocation should be recomputed when road access or releasable
-stock changes. Appendix~\ref{app:sensitivity-matrix} summarizes
-the controls and outputs for each comparison.
+In the broad case, confirmed eastern prepositioning of 150 rations
+raises top-ten coverage from 5.70\% to 11.51\%. Trapping 38 of them
+adds 38 to the worst shortfall and reduces coverage to 10.04\%.
+Appendix~\ref{app:sensitivity-matrix} gives the controls and further
+tests of indicator removal and stock release.
 
 \subsection{Road reopening at fixed inventory}
 \label{sec:road-stock}
-After A fails, reopening the specified X474 segment raises central
-top-ten coverage from 0.00\% to 5.48\% at 250/250 stock. Five or
-seven segments raise it to 12.74\%. With 67 rations assigned to C,
-the closed, X474-only, and five- or seven-segment graphs give
-3.41\%, 8.89\% and 14.47\%, respectively (Figure~\ref{fig:road-coverage}). The seven-segment set
-adds 1,398.54 reachable ration equivalents relative to closure
-in the central A-cut case. It matches five segments on aggregate
-delivery and priority coverage. Reachability measures demand that gains a feasible route. With only
-500 rations, extra feasible routes can leave actual delivery unchanged.
-The 10 July X474 restriction and 13 July clearance report concern later
-road conditions [24,26]. Any proposed reopening requires a field check
-of the entire route and its final connection.
+In the central case with A unavailable, the five-link set raises
+top-ten coverage from 0 to 12.74\% with 250 rations initially at each
+of A and B. With 67 at C, it raises coverage from 3.41\% to 14.47\%.
+Seven links reach another 101.43 ration equivalents over five
+under either stock plan. Delivery and coverage are unchanged
+in these comparisons (Figure~\ref{fig:road-coverage}B).
+The later X474 restriction and clearance reports [24,26] guide
+field checks on route and final access.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.73\linewidth]{figures/road_coverage_revised.pdf}
-\caption{Central-scenario top-ten coverage after A fails. Open dots show the 250/250 plan. Filled dots show the 67-at-C comparison. Five and seven reopened links give the same coverage.}
+\includegraphics[width=\linewidth]{figures/sensitivity_comparison.pdf}
+\caption{Rank and dispatch sensitivity. A compares each perturbation
+with the central ranking. B keeps total stock at 500 and compares
+road sets under each initial allocation in the central A-cut scenario.}
 \label{fig:road-coverage}
 \end{figure}
 
@@ -1465,6 +1458,48 @@ five-link option in this case. The archive
 \path{runs/a5_restoration_stock_v1/} retains the other inundation
 scenarios and A/B availability states. The separate partial-release
 audit is in \path{runs/a5_expanded_partial_c_v1/}.
+
+\begin{table}[H]\centering\small
+\caption{Central A-cut comparison of five and seven restored links.
+Demand and delivery are measured in ration equivalents.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Road set & Stock at C & Reachable demand & Delivered & Top-ten coverage \\
+\midrule
+Five links & 0 & 1,966.44 & 250.00 & 12.74\% \\
+Seven links & 0 & 2,067.87 & 250.00 & 12.74\% \\
+Five links & 67 & 2,323.70 & 284.00 & 14.47\% \\
+Seven links & 67 & 2,425.13 & 284.00 & 14.47\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Indicator removal and partial release at C}
+\label{app:partial-sensitivity}
+Removing cropland exposure (E6) causes the largest rank-correlation
+loss, 0.0506. Road exposure (E4) and inundation intensity (H3)
+follow at 0.0447 and 0.0372. Figure~\ref{fig:sensitivity-diagnostics}A
+compares all 13 indicators against the full central model.
+
+At fixed stock of 500 and a planned C batch of 134, each releasable
+quantity is evaluated over 12 cases: three flood masks, two X474 states
+and failure of A or B. Figure~\ref{fig:sensitivity-diagnostics}B tracks
+the maximum shortfall and minimum top-ten coverage over those cases.
+The plan first matches or exceeds the 250/250 fallback on both
+criteria when 67 rations are releasable at C. This threshold describes
+the single-hub-failure tests, with advance receipt and onward routes
+as specified in the replay.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/sensitivity_diagnostics.pdf}
+\caption{Sensitivity diagnostics from the frozen results.
+A shows the loss in correlation after removing each indicator.
+B shows two worst-case measures for each release quantity at C.
+Dashed lines show the 250/250 fallback, and the vertical line marks 67.}
+\label{fig:sensitivity-diagnostics}
+\end{figure}
 
 \par\endgroup
 \end{document}

@@ -222,3 +222,5 @@ as polygons in projected coordinates. The terrain surface is vector
 geometry from the display DEM. The original A1 sensor-image panel
 retains its source pixels. The reference-link and source checks are in
 [REFERENCE_AUDIT.md](REFERENCE_AUDIT.md).
+
+Run `python src/quality_checks/plot_sensitivity_comparison.py` to render the model-evaluation and appendix sensitivity panels from the frozen Q4 rankings, road reopening cases and partial stock release records. The script verifies the printed road comparison and the 67-ration threshold.
