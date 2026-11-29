@@ -27,54 +27,56 @@
 \begin{center}
 {\large\bfseries Flood Mapping and Emergency Supply Planning in Hengzhou}
 \end{center}
-Emergency dispatch depends on both where water spreads and which roads
-remain usable. For the July 2026 Hengzhou flood, we connect tile-scale
-mapping tests to three event-scale inundation scenarios and trace their
-effects on exposure, rescue priorities and deliveries from a fixed stock.
+We link satellite observations to relief delivery for the July 2026
+Hengzhou flood. The analysis carries observation coverage from image
+segmentation to flood scenarios, then uses the same scenarios to
+assess priority grids and route a fixed stock of supplies.
 
 \smallskip
 \noindent\textbf{Problem 1 --- Mapping new inundation.}
-A \textbf{five-channel convolutional neural network (CNN)} combines four
-pre-event optical channels with post-event SAR. On 164 spatially held-out tiles,
-with the same channels, the CNN and random forest achieve IoUs of \textbf{0.5343 and 0.3976} and
-area MAEs of \textbf{0.0637 and 0.1243~km\textsuperscript{2} per tile}.
-A paired ablation shows a \textbf{13.2\% reduction} in CNN area MAE from
-the inferred near-infrared channel.
+We align the optical and SAR images with the official labels, hold out
+spatially separated tiles, and compare a \textbf{five-channel CNN}
+with a random forest on common valid pixels. The CNN lowers area
+MAE from \textbf{0.1243 to 0.0637~km\textsuperscript{2} per tile}
+and achieves pooled IoU \textbf{0.5343}.
 
 \smallskip
 \noindent\textbf{Problem 2 --- Fusion and flood intensity.}
-Our \textbf{P1 dual-stream CNN} incorporates pre-event water evidence,
-and training-set quantiles define four positive inundation tiers.
-In the matched GEOID-Flood pretraining comparison, area MAE falls from
-\textbf{0.0729 to 0.0623~km\textsuperscript{2} per tile}, while the
-historical-water proxy false-alarm rate increases from 4.67\% to 6.73\%.
-A separate frozen, attachment-trained P1 is used for Hengzhou transfer.
+A \textbf{dual-stream CNN} combines radar and optical inputs with
+pre-event water evidence. Training quantiles define four positive
+intensity tiers, and area perturbations test grade boundaries.
+In a paired comparison, GEOID-Flood pretraining lowers area MAE
+by \textbf{14.5\%} while increasing the historical-water proxy
+false-alarm rate by 2.06 percentage points.
 
 \smallskip
 \noindent\textbf{Problem 3 --- Hengzhou flood extent.}
-\textbf{Dual-radar consensus and pre-event water-mask differencing}
-combine two 7 July radar scenes with the 4 July water estimate.
-On 163.01~km\textsuperscript{2} of common coverage, the strict, central
-and broad scenarios yield \textbf{12.64, 24.38 and 57.67~km\textsuperscript{2}}
-of new inundation. Net gains after recession are 10.62, 21.43 and
-55.38~km\textsuperscript{2}. These masks describe acquisition-time extent. Peak extent remains unverified.
+A separately frozen, attachment-trained P1 provides a transfer
+check on common sensor support. For planning, we combine two
+7 July radar observations and subtract estimated pre-event water
+to construct strict, central and broad scenarios. The expanded
+central map estimates \textbf{24.38~km\textsuperscript{2}} of new
+inundation, including \textbf{19.37~km\textsuperscript{2}} beyond
+the original box. Areas outside common radar coverage remain unknown.
 
 \smallskip
 \noindent\textbf{Problem 4 --- Spatial disaster severity.}
-A \textbf{13-indicator disaster severity index} combines CRITIC and
-reciprocal-rank weights. The central scenario assigns 44, 43, 43 and 44
-of 174 grids to grades I--IV. Strict and broad masks retain
-\textbf{8 and 7 of the central top ten}, while single-layer weight
-perturbations of $\pm20\%$ leave rank correlation at \textbf{0.9976 or higher}.
+We overlay each flood mask with population, infrastructure and
+response conditions. \textbf{CRITIC and reciprocal-rank weights}
+combine 13 indicators to rank eligible grids. Strict and broad
+flood masks retain \textbf{8 and 7 of the central top ten};
+single-layer weight changes of $\pm20\%$ leave rank correlation
+at \textbf{0.9976 or higher}.
 
 \smallskip
 \noindent\textbf{Problem 5 --- Emergency supply allocation.}
-A \textbf{multi-scenario robust mixed-integer linear program (MILP)} allocates
-500 ration equivalents, maximizing worst-case demand coverage on feasible routes.
-Entrance rebalancing cuts the expanded broad-scenario gap by
-\textbf{284 ration equivalents}. With receipt and onward access confirmed,
-prepositioning 150 rations raises broad top-ten coverage from
-\textbf{5.70\% to 11.51\%}. The fallback tracks unreceived and trapped stock.
+We estimate demand from exposed population and screen routes
+against each flood mask. A \textbf{multi-scenario robust MILP}
+allocates 500 rations to maximize worst-case coverage.
+Rebalancing the entrances recovers \textbf{284 rations} in the
+expanded broad case. With receipt and onward access confirmed,
+eastern prepositioning lifts broad top-ten coverage from
+\textbf{5.70\% to 11.51\%} at the same worst shortfall.
 \keywords{CNN segmentation, dual-stream fusion, dual-radar consensus,\\
 CRITIC weighting, disaster severity index, robust MILP}
 \end{abstract}
@@ -238,7 +240,7 @@ requires timely confirmation of access, receipt and onward delivery.
 \begin{table}[H]\centering\small
 \caption{Notation used in mapping, assessment and dispatch.}
 \label{tab:notation}
-\begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
 Symbol & Meaning \\
 \midrule
@@ -250,7 +252,7 @@ $G_i,P_m,p_m$ & Planning grid, population pixel and its estimated population \\
 $d_i^{(k)},x_{ji}^{(k)}$ & Demand at grid $i$ and rations sent there from site $j$ \\
 $s_j,\ell_j^{(k)},E_k$ & Site stock, unavailable stock and set of feasible routes \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 \end{samepage}
 
@@ -327,7 +329,7 @@ A1 CNN, RGB and SAR & 0.0733 & 0.496 & 11.994 & 8.024 \\
 
 \textbf{Public pretraining improved area estimates and increased
 false alarms over the historical-water proxy.} On the paired
-164-tile holdout, MAE fell from 0.0729 to 0.0623~km$^2$ per tile
+164-tile holdout, MAE fell from \textbf{0.0729 to 0.0623}~km$^2$ per tile
 (14.5\%), with lower errors on 90 tiles and higher errors on 74
 (Figure~\ref{fig:a2-paired-errors}). Signed aggregate error moved
 from $-1.711$ to $+0.095$~km$^2$. The historical-water false-alarm
@@ -637,7 +639,7 @@ scene classification layer marks the expanded A3 domain as cloud [12].
 
 \subsection{Wider Radar Coverage Beyond the Planning Box}
 \textbf{Most central-scenario inundation lies outside the original box.}
-Of the 24.38~km$^2$ mapped in the wider window, 19.37~km$^2$ lies
+Of the \textbf{24.38}~km$^2$ mapped in the wider window, \textbf{19.37}~km$^2$ lies
 outside the core, including 15.24~km$^2$ to its east.
 We keep both event sensors, the 4 July water rules, the terrain screen
 and the scenario thresholds fixed. The wider window spans
@@ -753,7 +755,7 @@ squares and 800 at secondary schools. These are planning proxies for
 capacity. With grid population $P_i$, travel time $t$ uses straight-line
 distance at 30 km/h and the kernel is zero beyond 45 min. C4 caps
 $U_i$ against the 95th percentile of positive scores.
-Within each layer the CRITIC [19] information
+Within each layer the \textbf{CRITIC} [19] information
 score is $I_j=s_j\sum_{\ell\in g}(1-r_{j\ell})$, where $s_j$ is
 the sample standard deviation and $r_{j\ell}$ is the Pearson
 correlation. Undefined correlations for constant indicators are
@@ -784,7 +786,7 @@ The top ten span 0.32--0.67 km$^2$ of inundation and 32--253 estimated exposed r
 \textbf{The flood extent shifts priorities more than the tested layer
 weights.} The strict and broad maps retain eight and seven of the
 central top ten, with rank correlations 0.840 and 0.852. Holding the
-central grade breaks fixed yields 19, 44 and 141 grade-IV grids
+central grade breaks fixed yields \textbf{19, 44 and 141 grade-IV grids}
 across the three scenarios (Figure~\ref{fig:q4-grade-count}).
 Mapped cropland exposure increases from 5.543 to 9.768 to 24.161~km$^2$.
 
@@ -838,8 +840,8 @@ route meets the 45 min one-way limit and the 800 m last-mile connection
 limit. With stock fixed before the flooding scenario resolves, dispatch
 flows are allowed to vary by scenario. Outbound flow at each depot is
 bounded by releasable stock and inbound flow to each grid by supported
-demand. We formulate a multi-scenario robust mixed-integer linear
-program (MILP) with shared inventory and scenario-dependent dispatch [2].
+demand. We formulate a \textbf{multi-scenario robust mixed-integer linear program (MILP)}
+with shared inventory and scenario-dependent dispatch [2].
 For scenario $k$, the network uses both new inundation $N_k$ and
 valid support $V_k$. The X579 repair and later X474 restriction
 inform dispatch checks [23,24]. The school count records evacuees
@@ -1024,10 +1026,10 @@ Plan & Road rule & Strict & Central & Broad & Worst gap \\
 
 \textbf{Rebalancing recovers 284 rations. Eastern prepositioning
 changes which grids receive them.} Moving all 500 rations to the
-southeast entrance in the expanded-window replay lowers the worst gap from 12,945.99 to 12,661.99
+southeast entrance in the expanded-window replay lowers the worst gap from \textbf{12,945.99 to 12,661.99}
 ration equivalents. Placing 150 of those rations at the eastern
 candidate achieves the same gap and raises broad-scenario top-ten
-coverage from 5.70\% to 11.51\% (Table~\ref{tab:a5-expanded-plans}).
+coverage from \textbf{5.70\% to 11.51\%} (Table~\ref{tab:a5-expanded-plans}).
 The gap reduction holds under the unknown-road closure rule.
 
 Under the central and broad road graphs, the original entrances have
@@ -1111,23 +1113,23 @@ demand increases about 20.2-fold.
 
 \textbf{Flood extent changes priorities more than the tested
 weight shifts.} Strict and broad retain eight and seven of the
-central top ten. Their rank correlations are 0.8403 and 0.8521,
-compared with at least 0.9976 for one-layer changes of $\pm20\%$
+central top ten. Their rank correlations are \textbf{0.8403 and 0.8521},
+compared with at least \textbf{0.9976} for one-layer changes of $\pm20\%$
 (Figure~\ref{fig:road-coverage}A). The 500 m reaggregation
 retains nine of the top ten.
 
 In the broad case, confirmed eastern prepositioning of 150 rations
 raises top-ten coverage from 5.70\% to 11.51\%. Trapping 38 of them
 adds 38 to the worst shortfall and reduces coverage to 10.04\%.
-Appendix~\ref{app:sensitivity-matrix} gives the controls and further
-tests of indicator removal and stock release.
+Appendices~\ref{app:sensitivity-matrix} and~\ref{app:distribution-diagnostics}
+give the perturbation controls, error distributions and stock trade-offs.
 
 \subsection{Road reopening at fixed inventory}
 \label{sec:road-stock}
 In the central case with A unavailable, the five-link set raises
 top-ten coverage from 0 to 12.74\% with 250 rations initially at each
 of A and B. With 67 at C, it raises coverage from 3.41\% to 14.47\%.
-Seven links reach another 101.43 ration equivalents over five
+Seven links reach another \textbf{101.43 ration equivalents} over five
 under either stock plan. Delivery and coverage are unchanged
 in these comparisons (Figure~\ref{fig:road-coverage}B).
 The later X474 restriction and clearance reports [24,26] guide
@@ -1499,6 +1501,75 @@ A shows the loss in correlation after removing each indicator.
 B shows two worst-case measures for each release quantity at C.
 Dashed lines show the 250/250 fallback, and the vertical line marks 67.}
 \label{fig:sensitivity-diagnostics}
+\end{figure}
+
+\clearpage
+\section{Distribution and Trade-off Diagnostics}
+\label{app:distribution-diagnostics}
+
+\subsection{Paired error distribution}
+The mean paired change in absolute tile error is
+$-0.01057$~km$^2$, with median $-0.00146$~km$^2$.
+The middle half lies between $-0.01573$ and $0.00553$~km$^2$.
+Figure~\ref{fig:sensitivity-paired-boxes} separates the marginal
+error distributions from the changes on the same tiles.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/sensitivity_paired_boxes.pdf}
+\caption{Absolute area errors and paired changes on the 164 attachment
+holdout tiles. Boxes span the interquartile range. Whiskers use the
+$1.5\,\mathrm{IQR}$ rule. Points beyond them remain in the plot.}
+\label{fig:sensitivity-paired-boxes}
+\end{figure}
+
+\subsection{Monte Carlo weight sensitivity}
+We replay 50 layer-weight draws from $\operatorname{Dirichlet}(8,5,3)$
+with seed 42, keeping the inputs and within-layer scores fixed.
+The rankings retain at least eight central top-ten grids in every draw.
+\textbf{43 of 50 draws retain at least nine}.
+This is a sensitivity check under the specified weight distribution
+(Figure~\ref{fig:sensitivity-monte-carlo}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/sensitivity_monte_carlo.pdf}
+\caption{Monte Carlo weight perturbation on the central flood map.
+Panel A gives the empirical cumulative distribution of rank correlation.
+The dashed line marks its median. Panel B counts top-ten overlap by draw.}
+\label{fig:sensitivity-monte-carlo}
+\end{figure}
+
+\clearpage
+\subsection{Stability of individual priority grids}
+Figure~\ref{fig:sensitivity-rank-stability} follows every grid that
+appears in at least one scenario's top ten. The overlap totals
+summarize shortlist retention. The individual ranks identify
+which grids move and which enter or leave as flood extent changes.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/sensitivity_rank_stability.pdf}
+\caption{Top-ten membership and rank under strict, central and broad
+flood scenarios. Rows follow the central ranking, then add grids that
+enter under the strict or broad mask.}
+\label{fig:sensitivity-rank-stability}
+\end{figure}
+
+\subsection{Conditional Pareto frontier for eastern stock}
+We compare the 500-ration fallback with eastern batches from 25
+to 150 under an assumed trapped share of 50\%. For each batch,
+we record the maximum shortfall and minimum top-ten coverage over
+the three flood scenarios and two road rules. Dominance favors a
+smaller shortfall and a higher coverage.
+All seven tested choices are nondominated under these conditions.
+Moving from fallback to the 150-ration batch increases the minimum
+top-ten coverage from \textbf{5.70\% to 8.61\%} and adds
+\textbf{75 rations} to the worst shortfall.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/sensitivity_pareto.pdf}
+\caption{Conditional Pareto frontier across the evaluated prepositioning
+quantities with 50\% of the eastern batch trapped. The fallback has no
+eastern batch. Markers denote the evaluated choices.}
+\label{fig:sensitivity-pareto}
 \end{figure}
 
 \par\endgroup

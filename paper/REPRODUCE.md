@@ -226,3 +226,5 @@ retains its source pixels. The reference-link and source checks are in
 Run `python src/quality_checks/plot_sensitivity_comparison.py` to render the model-evaluation and appendix sensitivity panels from the frozen Q4 rankings, road reopening cases and partial stock release records. The script verifies the printed road comparison and the 67-ration threshold.
 
 The Grade IV dot grids, stock-disposition arrows, and direct road-comparison labels incorporate layout ideas from the team's revised figure proof. The panels are regenerated from the same archived results with the paper's plotting scripts.
+
+Run `python src/quality_checks/plot_supplementary_sensitivity.py` to rebuild the four distribution and trade-off figures. It uses the paired 164-tile comparison, replays the archived Q4 ranking and its 50 Dirichlet draws, and computes the conditional Pareto frontier directly from the prepositioning sweep.
