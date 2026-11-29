@@ -85,6 +85,14 @@ The JSON records the input hashes, highway placement check and all nine translat
 
 ## Verify the archived experiment chain
 
+Run the following command from the project root to reproduce the
+vector workflow, the P1 architecture figure and the A3 core/added area
+comparison. The area panel reads the frozen expanded A3 coverage
+summary and separates unknown support from mapped inundation.
+
+    python src/quality_checks/plot_paper_review_figures.py
+
+
 Extract the ZIP while preserving directories. Use Python 3.12 with NumPy 1.26.4 and Rasterio 1.4.4. For figure regeneration also install Matplotlib. From the package root run:
 
     python src/quality_checks/audit_submission_chain.py . --output audit_recomputed.json --write-tex

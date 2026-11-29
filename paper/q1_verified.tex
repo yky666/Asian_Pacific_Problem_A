@@ -102,7 +102,10 @@ $\mathrm{WAPE}=\sum_i|\hat A_i-A_i|/\sum_iA_i$ and signed area bias
 $\sum_i(\hat A_i-A_i)/\sum_i A_i$. IoU is calculated from pooled
 pixel counts. For the CNN we read back 300 validation and holdout GeoTIFFs and
 recompute the pooled pixel counts against the official labels [2].
-Table~\ref{tab:a1-holdout} reports the holdout scores.
+\textbf{On the same 164 held-out tiles, the CNN improves both
+overlap and area accuracy.} With the same optical channels and SAR,
+the CNN and RF reach IoU 0.534 and 0.398 and area MAE 0.0637 and
+0.1243~km$^2$ per tile, respectively (Table~\ref{tab:a1-holdout}).
 
 \begin{table}[htbp]
 \centering\small

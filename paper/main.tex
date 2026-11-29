@@ -90,20 +90,25 @@ onward access are confirmed. The fallback tracks unreceived and trapped stock.
 \clubpenalty=3000
 
 \section{Introduction}
-Information from the July 2026 Hengzhou flood supports two decisions:
-where to prioritize field checks and how to allocate relief supplies [1].
-An inundation map supports both when the valid observation footprint and
-the distinction between new and pre-existing water are carried forward.
-We evaluate area estimates on spatially separated attachment tiles,
-compare sensor interpretations over a common event footprint, and
-deliver scenario-specific demand, route costs and priority to the
-allocation model. Figure~\ref{fig:handoff} shows which outputs pass from
-one problem to the next.
+Which communities need relief, and which can be reached with the
+available stock? The July 2026 Hengzhou flood puts both questions on
+the same map [1]. The answer depends on where water is newly present,
+where the satellite evidence is usable, and where roads still connect
+supply points to affected grids. We carry these distinctions from
+attachment validation through event mapping, disaster grading and
+dispatch (Figure~\ref{fig:handoff}).
+
+\textbf{The planning result depends on where the flood reaches.}
+Expanding the central map adds 19.37~km$^2$ of new inundation outside
+the core box. Under the broad scenario and original allocation,
+loss of west-entrance access strands 284 of the 500 rations.
+We trace how these changes alter priorities and what stock placement
+can achieve under each network condition.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.94\linewidth]{figures/workflow_revised.pdf}
-\caption{Study workflow and the information passed between stages. The dashed path is the P1 exposure cross-check.}
+\includegraphics[width=\linewidth]{figures/workflow_revised.pdf}
+\caption{From attachment validation to Hengzhou dispatch. Radar consensus supplies the three planning masks. The dashed path shows the separate P1 exposure cross-check.}
 \label{fig:handoff}
 \end{figure}
 
@@ -205,8 +210,8 @@ shows where the two image streams and the auxiliary water evidence enter.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.87\linewidth]{figures/p1_network_revised.pdf}
-\caption{P1 dual-stream network. Feature stacks show channel count and relative scale. Dashed paths are skip connections [2].}
+\includegraphics[width=\linewidth]{figures/p1_network_revised.pdf}
+\caption{P1 dual-stream network. Labels give feature channels and their spatial scale relative to the input. Dashed arrows show skip connections [2].}
 \label{fig:p1-architecture}
 \end{figure}
 
@@ -231,17 +236,16 @@ A1 CNN, RGB and SAR & 0.0733 & 0.496 & 11.994 & 8.024 \\
 \end{tabular}
 \end{table}
 
-Across the matched controls, pretraining reduces absolute area error on
-90 of 164 tiles and moves signed area error from $-1.711$ to $+0.095$ km$^2$.
-The proxy false-alarm fraction changes from 4.67\% to 6.73\% on the
-attachment holdout and from 15.61\% to 36.07\% on the public holdout.
-The Hengzhou transfer uses the frozen attachment-trained P1 (0.0733 km$^2$ MAE).
-The two paired controls are separate fits, with 0.0729 km$^2$ for attachment-only
-training and 0.0623 km$^2$ with public pretraining.
-
-The matched mean MAE falls by 14.5\%, but 74 of the 164 tiles worsen (Figure~\ref{fig:a2-paired-errors}).
-The accompanying rise in historical-water false alarms limits the
-case for replacing the attachment-trained checkpoint in the event replay.
+\textbf{Public pretraining improved area estimates and increased
+false alarms over the historical-water proxy.} On the paired
+164-tile holdout, MAE fell from 0.0729 to 0.0623~km$^2$ per tile
+(14.5\%), with lower errors on 90 tiles and higher errors on 74
+(Figure~\ref{fig:a2-paired-errors}). Signed aggregate error moved
+from $-1.711$ to $+0.095$~km$^2$. The historical-water false-alarm
+rate rose from 4.67\% to 6.73\% on the attachment holdout and
+from 15.61\% to 36.07\% on the public holdout. The Hengzhou replay
+uses a separate frozen attachment-trained P1 checkpoint with
+holdout MAE of 0.0733~km$^2$ per tile.
 
 We regenerated both A1 and A2 holdout validity rules from Attachment~1.
 All 164 masks agree pixel by pixel, and their reference counts match the
@@ -545,22 +549,25 @@ The next-day Sentinel-2B scene provides no optical check because its
 scene classification layer marks the expanded A3 domain as cloud [13].
 
 \subsection{Wider Radar Coverage Beyond the Planning Box}
-The wider window spans $109.17^\circ$--$109.38^\circ$ E and
-$22.86^\circ$--$23.04^\circ$ N. The same two event sensors, 4 July
-water rules, terrain screen and archived event thresholds add
-110.5807 km$^2$ of usable support around the planning box. The
-combined support covers 163.0109 of 429.3153 km$^2$ (38.0\%).
-Across the strict, central and broad settings the expanded estimates of
-new inundation are 12.64, 24.38 and 57.67 km$^2$. Their net gains are 10.62, 21.43 and 55.38 km$^2$, and their new
-fractions of valid support are 7.75\%, 14.96\% and 35.38\%. Of the additional 19.37 km$^2$ of central
-inundation, 15.24 km$^2$ lies east of the original box.
-Figure~\ref{fig:a3-area} compares new inundation and net gain. We
-evaluate population exposure, priority and dispatch on both footprints.
+\textbf{Most central-scenario inundation lies outside the original box.}
+Of the 24.38~km$^2$ mapped in the wider window, 19.37~km$^2$ lies
+outside the core, including 15.24~km$^2$ to its east.
+We keep both event sensors, the 4 July water rules, the terrain screen
+and the scenario thresholds fixed. The wider window spans
+$109.17^\circ$--$109.38^\circ$ E and $22.86^\circ$--$23.04^\circ$ N.
+It adds 110.58~km$^2$ of usable support, for 163.01~km$^2$
+of 429.32~km$^2$ in total.
+
+Figure~\ref{fig:a3-area} separates new inundation inside the core and in
+the added area. Strict, central and broad estimates cover 12.64, 24.38
+and 57.67~km$^2$, or 7.75\%, 14.96\% and 35.38\% of the same valid
+support. Net gains after accounting for recession are 10.62, 21.43
+and 55.38~km$^2$. A4 and A5 compare consequences on both footprints.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.84\linewidth]{figures/a3_area_revised.pdf}
-\caption{New inundation and net water gain over the expanded common observation footprint.}
+\includegraphics[width=\linewidth]{figures/a3_area_revised.pdf}
+\caption{Left: new inundation in the core and added area, with net water gain marked by diamonds. Right: common radar support and unknown area across the expanded window.}
 \label{fig:a3-area}
 \end{figure}
 
@@ -575,7 +582,7 @@ retaining 74.7\% and 97.0\%, respectively. Grid cells below the
 threshold are shown as unassessed.
 
 \begin{figure}[!tbp]\centering
-\includegraphics[width=.86\linewidth]{figures/a4_exposure_priority_roads.png}
+\includegraphics[width=\linewidth]{figures/a4_exposure_priority_roads.png}
 \caption{Population exposure, potential road exposure and top-ten DSI
 grids in the strict, central and broad scenarios. Maps and corridor
 insets use matched extents and a shared population scale. Lavender
@@ -673,7 +680,18 @@ residents. The leading grids cluster in the eastern flood corridor.
 The top ten span 0.32--0.67 km$^2$ of inundation and 32--253 estimated exposed residents per grid. Figure~\ref{fig:q4-atlas} compares changes in the top ten with population and road exposure.
 
 \subsection{Stability and limits}
-Mapped cropland exposure is 5.543, 9.768 and 24.161 km$^2$ in the strict, central and broad masks. Strict and broad rank correlations with central are 0.840 and 0.852, retaining eight and seven top-ten cells. With fixed central breaks they grade 19 and 141 cells as IV. A layer-weight change of $\pm20\%$ gives $\rho\ge0.9976$. For 50 Dirichlet draws, median and minimum $\rho$ are 0.9895 and 0.8972. Reaggregating 500 m cells gives $\rho=0.9275$ and nine shared top-ten cells. Removing cropland has the largest individual effect ($\rho=0.9494$). Flood extent shifts the shortlist more than the tested layer-weight changes.
+\textbf{The flood extent shifts priorities more than the tested layer
+weights.} The strict and broad maps retain eight and seven of the
+central top ten, with rank correlations 0.840 and 0.852. Holding the
+central grade breaks fixed yields 19, 44 and 141 grade-IV grids
+across the three scenarios (Figure~\ref{fig:q4-grade-count}).
+Mapped cropland exposure increases from 5.543 to 9.768 to 24.161~km$^2$.
+
+Changing one layer weight by $\pm20\%$ gives $\rho\ge0.9976$.
+Across 50 Dirichlet weight draws, median and minimum $\rho$ are
+0.9895 and 0.8972. Reaggregating 500 m cells yields $\rho=0.9275$
+and nine shared top-ten cells. Cropland has the largest individual
+effect in the leave-one-indicator-out comparison ($\rho=0.9494$).
 
 \begin{figure}[!htbp]
 \centering
@@ -795,7 +813,7 @@ Figure~\ref{fig:a5-dispatch-flow} shows how the expanded-domain scenarios route 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.77\linewidth]{figures/a5_stock_dispatch_flow.png}
+\includegraphics[width=\linewidth]{figures/a5_stock_dispatch_flow.png}
 \caption{Dispatch flows across the expanded-domain scenarios with the same entrance stocks. Ribbon widths represent delivered or retained ration equivalents.}
 \label{fig:a5-dispatch-flow}
 \end{figure}
@@ -901,15 +919,18 @@ Plan & Road rule & Strict & Central & Broad & Worst gap \\
 \end{tabular}
 \end{table}
 
-In Table~\ref{tab:a5-expanded-plans}, rebalancing puts 500 rations at the southeast entrance. The preposition
-plan puts 350 there and 150 at the eastern candidate. Both lower the worst gap from
-12,945.99 to 12,661.99 ration equivalents, a reduction of 284 also
-retained under the unknown-road closure rule.
-Eastern prepositioning increases broad top-ten coverage from 5.70\%
-under entrance rebalancing to 11.51\%. The central and broad graphs
-show no incoming route to the candidate from the original entrances.
-The 150 rations must already be at the candidate when access is lost.
-Field-confirmed storage and receipt are conditions for using this plan.
+\textbf{Rebalancing recovers 284 rations. Eastern prepositioning
+changes which grids receive them.} Moving all 500 rations to the
+southeast entrance lowers the worst gap from 12,945.99 to 12,661.99
+ration equivalents. Placing 150 of those rations at the eastern
+candidate achieves the same gap and raises broad-scenario top-ten
+coverage from 5.70\% to 11.51\% (Table~\ref{tab:a5-expanded-plans}).
+The gap reduction holds under the unknown-road closure rule.
+
+Under the central and broad road graphs, the original entrances have
+no incoming route to the candidate. Stock must arrive in advance.
+Field-confirmed access, storage and receipt determine whether
+the prepositioning plan can be used.
 
 \paragraph{Prepositioning quantity and fallback.}
 For eastern batches of 0--150 rations in steps of 25, the balance starts
@@ -949,6 +970,7 @@ central A-cut case, conditional road reopening allows B to cover
 101.43. If B is cut, a prepared C road--boat handoff serves 67 in
 that central case. Appendix~\ref{app:target-handoff} gives the detailed route conditions.
 
+\clearpage
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 \subsection{Letter to the Local Emergency Management Authority}
 \label{sec:letter}
@@ -998,16 +1020,23 @@ of the entire route and its final connection.
 \end{figure}
 
 \section{Conclusion}
-The attachment CNN improves spatial overlap and area estimation relative
-to the Lee and RF benchmarks on the spatially separated holdout.
-The land-cover and public pretraining experiments characterize conditions
-associated with missed and falsely mapped area. Hengzhou
-transfer widens the evidence base through support-matched comparison
-of two SAR scenes and a pre-event water estimate. Across flood masks,
-changes in the location of inundation shift grid priorities and route
-availability. With fixed stock, the planning comparison quantifies
-the extra isolated grids that prepositioning can serve and the
-corresponding exposure to inventory loss.
+The attachment CNN achieved IoU 0.534 and area MAE 0.0637~km$^2$
+per tile on the spatial holdout. The paired fusion experiment shows
+why area error and false alarms over historical water should be
+reported together.
+
+In Hengzhou, the expanded radar analysis finds 19.37~km$^2$ of
+central-scenario new inundation outside the core. The three masks
+change which grids enter the priority list and which roads can
+support dispatch. This is the practical value of carrying the
+observation footprint through the assessment.
+
+With the 500-ration budget fixed, entrance rebalancing improves
+overall service in the worst case. Eastern prepositioning directs
+more of the same stock to high-priority grids when advance receipt
+and onward access are confirmed. The field recommendation is to
+update road status, verify receiving capacity and rerun the
+allocation before committing a batch.
 
 \section{References}
 \footnotesize
