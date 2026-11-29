@@ -477,7 +477,7 @@ The validation matrix evaluates the represented classes.
 The geographic folds assess extreme cases separately.
 
 As a supplementary land-cover comparison, five class-specific RFs
-use WorldCover routing [5]. Their archived 164-tile test set matches
+use WorldCover routing (Appendix~\ref{app:routing-archive}). Their archived 164-tile test set matches
 the attachment holdout by tile ID. Recomputed from the archived
 predictions, pooled IoU is 0.445, tile area MAE is 0.0766 km$^2$ and
 aggregate area bias is $+13.36\%$ under that archive's area convention.
@@ -489,9 +489,9 @@ The Liulan planning box spans $109.22^\circ$--$109.30^\circ$ E
 and $22.88^\circ$--$22.99^\circ$ N. It provides the core benchmark
 for a wider A3--A5 assessment. The expanded analysis follows the surrounding corridors
 and extends east toward Yunbiao, where published 7 July interpretations
-identify residual inundation outside the planning box [6].
+identify residual inundation outside the planning box [5].
 The optical baseline uses pre-event Sentinel-2 observations. Radar inputs
-include Sentinel-1D on 4 and 16 July [7], and GF3B and AIRSAT-05 on 7 July [8,9].
+include Sentinel-1D on 4 and 16 July [6], and GF3B and AIRSAT-05 on 7 July [7,8].
 We process the Sentinel-1D SAFE files in SNAP 14 with thermal-noise removal,
 $\sigma^0$ calibration and Range--Doppler terrain correction, using a 10 m
 UTM 49N grid and excluding layover and shadow. The two 7 July acquisitions
@@ -558,7 +558,7 @@ All three masks measure sensitivity to the specified thresholds on that
 domain. Shared sensor errors can persist, and same-day independent
 pixel labels are unavailable. The masks describe the 7 July acquisition
 times. Field reports of falling water in Liulan and continued inundation
-in Dongxu [10] leave peak timing and extent unresolved.
+in Dongxu [9] leave peak timing and extent unresolved.
 
 On the 45.6212 km$^2$ that also supports the optical inputs, the frozen P1
 estimates 1.5106 km$^2$ (3.31\%) of new inundation with GF3B and
@@ -577,7 +577,7 @@ water screening. This range isolates the effect of these processing
 choices on agreement between the two scenes.
 
 \subsection{External Evidence in the Disagreement Areas}
-We compare the two local maps with 30 m public SAR-derived masks [11]
+We compare the two local maps with 30 m public SAR-derived masks [10]
 on valid overlaps, applying our same pre-event water exclusion. The
 7 July product uses the same GF3B acquisition with independent
 processing. It flags 2.427 of the 4.363 km$^2$ mapped only by central
@@ -588,11 +588,11 @@ area within its support. Its earlier timing makes this evidence of
 earlier flooding in the disagreement zone.
 
 On 7 July, a separate Dianjian-1 and DP-15 study maps residual
-inundation along the Zhenlong River [6]. The published figure supplies
+inundation along the Zhenlong River [5]. The published figure supplies
 spatial context; its source masks and support are not released with the
 article. These sources corroborate flooding at event scale.
 
-We also checked the visible DP-15 flood overlay in Shan et al.~[6,
+We also checked the visible DP-15 flood overlay in Shan et al.~[5,
 Figure 5] against the expanded A3 masks on 7 July. Placement using
 the map ticks and scale gives a median offset of 52~m and a maximum
 of 133~m at 12 check points along the mapped G80. On the 1~km grid,
@@ -613,7 +613,7 @@ threshold. This explains its complete co-location with the visible
 overlay and helps set the order of field checks.
 
 \begin{table}[!htbp]\centering\small
-\caption{Comparison with the visible 7 July DP-15 overlay [6] at
+\caption{Comparison with the visible 7 July DP-15 overlay [5] at
 nominal placement. Each row uses the same 174 eligible cells, of which
 50 have a visible DP-15 flood signal.}
 \label{tab:a3-dp15-support}
@@ -631,9 +631,9 @@ Broad & 174 & 50 & 100\% \\
 The comparison uses visible positive areas in the printed map. Source
 coverage and classification rasters are needed to estimate pixel-level
 accuracy or to resolve the P1 disagreement quantitatively. The
-The DP-15 and Dianjian-1 records [12] identify the acquisitions. Independent classification rasters were unavailable for this comparison.
+The DP-15 and Dianjian-1 records [11] identify the acquisitions. Independent classification rasters were unavailable for this comparison.
 The next-day Sentinel-2B scene provides no optical check because its
-scene classification layer marks the expanded A3 domain as cloud [13].
+scene classification layer marks the expanded A3 domain as cloud [12].
 
 \subsection{Wider Radar Coverage Beyond the Planning Box}
 \textbf{Most central-scenario inundation lies outside the original box.}
@@ -664,9 +664,9 @@ beyond the core boundary and shows where radar coverage remains unknown.
 \centering
 \includegraphics[width=\linewidth]{figures/a3_terrain_overlay.pdf}
 \caption{Central-scenario inundation across the original and expanded windows.
-The terrain panel uses Copernicus elevation [14] with eightfold vertical
+The terrain panel uses Copernicus elevation [13] with eightfold vertical
 exaggeration. The plan view retains the full radar footprint and the mapped
-river network [15]. Flood area is calculated on the original radar grid.}
+river network [14]. Flood area is calculated on the original radar grid.}
 \label{fig:a3-terrain}
 \end{figure}
 
@@ -693,8 +693,8 @@ ten relative to the central scenario. Dashed outlines mark exits.}
 
 \subsection{Indicators and computation}
 Exposure estimates use the
-new-water mask, WorldPop counts [17], ESA WorldCover land cover
-[3] and OpenStreetMap road and facility records [18].
+new-water mask, WorldPop counts [16], ESA WorldCover land cover
+[3] and OpenStreetMap road and facility records [17].
 WorldCover cropland overlap measures affected area in the mapped
 land-cover class. The Q4 team uses facility points to represent key
 services and a 30 m DEM for slope. For grid $G_i$, the flooded area is
@@ -742,7 +742,7 @@ For E6 the reference is 0.2365 km$^2$. E2 caps the exposed share at one and is z
 one minus the clipped ratio to 60 min, 30 min and $15^\circ$,
 respectively. Hospital access adds a walking leg at 5 km/h to a shortest
 network time from one of three candidate nodes. C2 compares pre- and
-post-event times. The shelter measure adapts 2SFCA [19].
+post-event times. The shelter measure adapts 2SFCA [18].
 \[
  R_j=\frac{K_j}{\sum_i P_i f(t_{ij})},\qquad
  U_i=\sum_j R_j f(t_{ij}),\qquad
@@ -753,14 +753,14 @@ squares and 800 at secondary schools. These are planning proxies for
 capacity. With grid population $P_i$, travel time $t$ uses straight-line
 distance at 30 km/h and the kernel is zero beyond 45 min. C4 caps
 $U_i$ against the 95th percentile of positive scores.
-Within each layer the CRITIC [20] information
+Within each layer the CRITIC [19] information
 score is $I_j=s_j\sum_{\ell\in g}(1-r_{j\ell})$, where $s_j$ is
 the sample standard deviation and $r_{j\ell}$ is the Pearson
 correlation. Undefined correlations for constant indicators are
 set to zero. Missing C5 values use the observed median.
 The within-layer weight is $w_j=v_j/\sum_{\ell\in g}v_\ell$,
 where $v_j=\max(0.05,I_j/\sum_{\ell\in g}I_\ell)$.
-Ordering hazard, exposure and response capacity gives rank-reciprocal layer weights [21] and
+Ordering hazard, exposure and response capacity gives rank-reciprocal layer weights [20] and
 \begin{equation}
  \mathrm{DSI}_i=S_{iH}^{0.545} S_{iE}^{0.273}(1-S_{iC})^{0.182}.
 \end{equation}
@@ -768,7 +768,7 @@ E5 is zero on all assessed grids, giving zero CRITIC information.
 The floor of 0.05 before renormalization yields weight 0.048 in
 Table~\ref{tab:q4-indicators}. Its score contribution remains zero.
 Facility coverage limits interpretation of this overlap. The field
-headcount of 156 [22] and later report of over 1,700 beds [23] at Xiaoyi
+headcount of 156 [21] and later report of over 1,700 beds [22] at Xiaoyi
 No.~1 Junior Middle School describe different measures at different times.
 
 \subsection{Results and grading}
@@ -842,8 +842,8 @@ demand. We formulate a multi-scenario robust mixed-integer linear
 program (MILP) with shared inventory and scenario-dependent dispatch [2].
 For scenario $k$, the network uses both new inundation $N_k$ and
 valid support $V_k$. The X579 repair and later X474 restriction
-inform dispatch checks [24,25]. The school count records evacuees
-received [22]. A field deployment also requires contemporaneous route
+inform dispatch checks [23,24]. The school count records evacuees
+received [21]. A field deployment also requires contemporaneous route
 access, shelter availability and a releasable-stock register. In the
 flood-closure comparison, an eligible road segment is treated as
 obstructed when at least 20 m and 20\% of that segment intersect the
@@ -1080,24 +1080,52 @@ that central case. Appendix~\ref{app:target-handoff} gives the detailed route co
 \input{recommendation_letter}
 
 \section{Model Evaluation and Sensitivity}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsection{Strengths and scope of validation}
+\textbf{Area and overlap are evaluated on identical support.}
+The 164-tile spatial holdout compares the CNN and RF with the same
+stored channels and valid pixels. The CNN improves pooled IoU and
+per-tile area MAE (Table~\ref{tab:a1-holdout}). Its aggregate area
+bias is still $+9.91\%$. In the open-water validation regions,
+it lowers false-positive area and raises omission area
+(Table~\ref{tab:a1-regions}). Reporting both error components shows
+where an accurate tile total could obscure displaced flood boundaries.
 
-\paragraph{Merits of spatial evaluation.}
-With matched inputs the CNN improves overlap and per-tile area error over RF.
-Both overestimate total positive area. Local open-water examples show fewer
-CNN false positives and more omissions. Spatial-block resampling could quantify
-paired uncertainty, and probability-sampled labels could support an area estimate [26].
-
-\paragraph{Limitations of event coverage.}
-Across the radar thresholds, core inundation rises from 2.09 to 14.88 km$^2$
-($7.13\times$) and supported demand rises about $20.2\times$ as the masks
-reach different populations. Time-matched independent labels should target
+\textbf{Transfer evidence has a distinct scope.}
+The paired A2 experiment measures a 14.5\% reduction in area MAE
+after public pretraining, alongside a rise in the historical-water
+proxy false-alarm rate from 4.67\% to 6.73\%. These results concern
+the same 164 attachment tiles. In Hengzhou, the frozen P1 replay and
+the radar comparison test agreement across acquisitions. The radar
+estimates apply to shared coverage at the acquisition times.
+A probability sample of independent, time-matched labels would
+support area accuracy estimates [25]. Priority checks include
 one-sensor detections, shorelines and road intersections.
 
-\paragraph{Planning sensitivity.}
-Population resolution affects exposure estimates. Flood extent shifts the
-priority shortlist. Test road access and stock loss when comparing dispatch
-plans. The replay separates verified receipt from later trapping
-(Appendix~\ref{app:dynamic-c}).
+\subsection{Sensitivity from mapping to dispatch}
+\textbf{Intensity grades respond to proximity to a cutoff.}
+Matching missed area at 95\%, 100\% and 105\% of the RF target
+and allowing for unobserved pixels yields grade-boundary crossings
+for 17 RF, 6 archived W1 and 10 seed-42 HGB tiles on the validation
+fold. These counts describe the tested perturbations.
+
+\textbf{Flood extent matters more than modest weight changes.}
+In the original box, strict-to-broad inundation rises from
+2.09 to 14.88~km$^2$, and supported ration demand grows about
+20.2-fold. Where the flood reaches matters for whom it exposes.
+In the expanded assessment, the strict and broad masks retain eight
+and seven of the central top ten. A $\pm20\%$ change in one
+indicator-layer weight keeps rank correlation at or above 0.9976.
+Reaggregating 500 m cells retains nine of the top ten.
+
+\textbf{Coverage is conditional on releasable stock and access.}
+In the expanded broad case, confirmed eastern prepositioning of
+150 rations raises top-ten coverage from 5.70\% to 11.51\% at
+the same worst shortfall. If 38 of the rations are trapped, the
+worst shortfall rises by 38 and top-ten coverage is 10.04\%.
+The allocation should be recomputed when road access or releasable
+stock changes. Appendix~\ref{app:sensitivity-matrix} summarizes
+the controls and outputs for each comparison.
 
 \subsection{Road reopening at fixed inventory}
 \label{sec:road-stock}
@@ -1111,7 +1139,7 @@ in the central A-cut case. It matches five segments on aggregate
 delivery and priority coverage. Reachability measures demand that gains a feasible route. With only
 500 rations, extra feasible routes can leave actual delivery unchanged.
 The 10 July X474 restriction and 13 July clearance report concern later
-road conditions [25,27]. Any proposed reopening requires a field check
+road conditions [24,26]. Any proposed reopening requires a field check
 of the entire route and its final connection.
 
 \begin{figure}[!htbp]
@@ -1121,24 +1149,16 @@ of the entire route and its final connection.
 \label{fig:road-coverage}
 \end{figure}
 
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
 \section{Conclusion}
-The attachment CNN achieved IoU 0.534 and area MAE 0.0637~km$^2$
-per tile on the spatial holdout. The paired fusion experiment shows
-why area error and false alarms over historical water should be
-reported together.
+The spatial holdout supports the five-channel CNN's area and overlap
+estimates. In Hengzhou, mapping 19.37~km$^2$ of central-scenario
+inundation outside the core changes which grids and routes enter the plan.
 
-In Hengzhou, the expanded radar analysis finds 19.37~km$^2$ of
-central-scenario new inundation outside the core. The three masks
-change which grids enter the priority list and which roads can
-support dispatch. This is the practical value of carrying the
-observation footprint through the assessment.
-
-With stock fixed at 500 rations, southeast rebalancing recovers
-the 284 rations held at the west entrance in the expanded broad case.
-Confirmed eastern prepositioning raises coverage of broad top-ten
-demand from 5.70\% to 11.51\%. The letter translates these results
-into checks on road status, receiving capacity and releasable stock
-before committing a batch.
+With 500 rations, southeast rebalancing recovers 284 rations in the
+expanded broad case. Confirmed eastern prepositioning increases its
+top-ten coverage from 5.70\% to 11.51\%. The letter translates these
+findings into checks on access, receipt and releasable stock.
 
 \clearpage
 \section{References}
@@ -1149,47 +1169,45 @@ before committing a batch.
 OpenAI, 2026-11-26--2026-11-30.\par
 \noindent [3] Zanaga et al., ESA WorldCover 10 m 2021 v200, 2022. \allowbreak \url{https://esa-worldcover.org/en/data-access}.\par
 \noindent [4] LINKS, GEOID-Flood dataset, \url{https://huggingface.co/datasets/links-ads/geoid-flood}, accessed 2026-11-28.\par
-\noindent [5] Excellinor-ai, Per-class RF for new-inundation mapping,
-v1.0, commit 4c4d3b9, 2026. \allowbreak \url{https://github.com/Excellinor-ai/q1-per-class-rf/commit/4c4d3b9}.\par
-\noindent [6] S. Shan et al., Dianjian-1 and Chinese Mini SAR Satellites
+\noindent [5] S. Shan et al., Dianjian-1 and Chinese Mini SAR Satellites
 for Rapid Flood Response, \emph{Remote Sensing}, 18(23), 4011, 2026. \allowbreak \url{https://www.mdpi.com/2072-4292/18/23/4011}.\par
-\noindent [7] Copernicus Data Space Ecosystem, Sentinel product catalogue, \url{https://dataspace.copernicus.eu/}, accessed 2026-11-28.\par
-\noindent [8] National Cryosphere Desert Data Center, Liulan Reservoir flood response imagery, GF3B acquisition of 7 July 2026, local product metadata. \href{https://www.ncdc.ac.cn/portal/emergency?eid=b83aa559-cff6-4315-b4c6-f54b0bf9c32e}{Event catalogue}.\par
-\noindent [9] Dongguan University of Technology, Liulan Reservoir AIRSAT-05 acquisition (2026).\newline \allowbreak \url{https://eslab.dgut.edu.cn/posts/guang-xi-heng-zhou-liu-lan-shui-ku-fa-sheng}.\par
-\noindent [10] Xinhua, Firsthand reporting from the Hengzhou reservoir
+\noindent [6] Copernicus Data Space Ecosystem, Sentinel product catalogue, \url{https://dataspace.copernicus.eu/}, accessed 2026-11-28.\par
+\noindent [7] National Cryosphere Desert Data Center, Liulan Reservoir flood response imagery, GF3B acquisition of 7 July 2026, local product metadata. \href{https://www.ncdc.ac.cn/portal/emergency?eid=b83aa559-cff6-4315-b4c6-f54b0bf9c32e}{Event catalogue}.\par
+\noindent [8] Dongguan University of Technology, Liulan Reservoir AIRSAT-05 acquisition (2026).\newline \allowbreak \url{https://eslab.dgut.edu.cn/posts/guang-xi-heng-zhou-liu-lan-shui-ku-fa-sheng}.\par
+\noindent [9] Xinhua, Firsthand reporting from the Hengzhou reservoir
 flood rescue, 7 July 2026. \allowbreak \url{https://www.xinhuanet.com/politics/20260707/f0888d6283084f7f8501b3fadc7d2cca/c.html}.\par
-\noindent [11] Zhou, C., Peng, C., and Zhang, C., Hydro-topographic
+\noindent [10] Zhou, C., Peng, C., and Zhang, C., Hydro-topographic
 organization of rapid flood evolution after a reservoir breach,
 Zenodo v2, 2026. \url{https://zenodo.org/records/21403922}.\par
-\noindent [12] National Earth Observation Data Center, DP-15 and Dianjian-1
+\noindent [11] National Earth Observation Data Center, DP-15 and Dianjian-1
 imagery for the Guangxi flood of 7 July 2026. Catalogue records \allowbreak \url{https://doi.org/10.11878/db.202607.000028} and
 \url{https://doi.org/10.11878/db.202607.000024}.\par
-\noindent [13] Copernicus Sentinel-2 L2A, 8 July 2026, tile 49QCF.
+\noindent [12] Copernicus Sentinel-2 L2A, 8 July 2026, tile 49QCF.
 Scene classification layer accessed via Element 84 Earth Search, \allowbreak \url{https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_49QCF_20260708_0_L2A}.\par
-\noindent [14] Copernicus DEM, GLO-30 surface elevation, tile N22 E109. \allowbreak \url{https://copernicus-dem-30m.s3.amazonaws.com/readme.html}.\par
-\noindent [15] Lehner, B. and Grill, G., Global river hydrography and
+\noindent [13] Copernicus DEM, GLO-30 surface elevation, tile N22 E109. \allowbreak \url{https://copernicus-dem-30m.s3.amazonaws.com/readme.html}.\par
+\noindent [14] Lehner, B. and Grill, G., Global river hydrography and
 network routing, 2013. \url{https://doi.org/10.1002/hyp.9740}.\par
-\noindent [16] Amap, Liulan Reservoir place record. \allowbreak \url{https://www.amap.com/place/B0FFGXAIC5}.\par
-\noindent [17] WorldPop, Gridded Population Estimates, \url{https://www.worldpop.org/}, accessed 2026-11-28.\par
-\noindent [18] OpenStreetMap contributors, Map data, \url{https://www.openstreetmap.org/copyright}, 2026-11-28.\par
-\noindent [19] W. Luo and F. Wang, Measures of spatial accessibility to health care in a GIS environment, \emph{Environment and Planning B}, 30(6), 865--884, 2003. \url{https://doi.org/10.1068/b29120}.\par
-\noindent [20] D. Diakoulaki, G. Mavrotas and L. Papayannakis, Determining objective weights in multiple criteria problems: the CRITIC method, \emph{Computers \& Operations Research}, 22(7), 763--770, 1995. \url{https://doi.org/10.1016/0305-0548(94)00059-H}.\par
-\noindent [21] W. G. Stillwell, D. A. Seaver and W. Edwards, A comparison of weight approximation techniques in multiattribute utility decision making, \emph{Organizational Behavior and Human Performance}, 28(1), 62--77, 1981. \url{https://doi.org/10.1016/0030-5073(81)90015-5}.\par
-\noindent [22] People's Daily, Hengzhou flood response field report, 8 July 2026.\newline \allowbreak \url{https://www.12371.cn/2026/07/08/ARTI1783471969284195.shtml}.\par
-\noindent [23] Guangxi Daily, Evening field report from Xiaoyi No.~1
+\noindent [15] Amap, Liulan Reservoir place record. \allowbreak \url{https://www.amap.com/place/B0FFGXAIC5}.\par
+\noindent [16] WorldPop, Gridded Population Estimates, \url{https://www.worldpop.org/}, accessed 2026-11-28.\par
+\noindent [17] OpenStreetMap contributors, Map data, \url{https://www.openstreetmap.org/copyright}, 2026-11-28.\par
+\noindent [18] W. Luo and F. Wang, Measures of spatial accessibility to health care in a GIS environment, \emph{Environment and Planning B}, 30(6), 865--884, 2003. \url{https://doi.org/10.1068/b29120}.\par
+\noindent [19] D. Diakoulaki, G. Mavrotas and L. Papayannakis, Determining objective weights in multiple criteria problems: the CRITIC method, \emph{Computers \& Operations Research}, 22(7), 763--770, 1995. \url{https://doi.org/10.1016/0305-0548(94)00059-H}.\par
+\noindent [20] W. G. Stillwell, D. A. Seaver and W. Edwards, A comparison of weight approximation techniques in multiattribute utility decision making, \emph{Organizational Behavior and Human Performance}, 28(1), 62--77, 1981. \url{https://doi.org/10.1016/0030-5073(81)90015-5}.\par
+\noindent [21] People's Daily, Hengzhou flood response field report, 8 July 2026.\newline \allowbreak \url{https://www.12371.cn/2026/07/08/ARTI1783471969284195.shtml}.\par
+\noindent [22] Guangxi Daily, Evening field report from Xiaoyi No.~1
 Junior Middle School, 7 July 2026.
  \allowbreak \url{https://tv.gxnews.com.cn/staticpages/20260707/newgx6a4d1d2d-21967138.shtml}, accessed 2026-11-29.\par
-\noindent [24] Guangxi Radio and Television, Field report on clearance toward Zhenlong,
+\noindent [23] Guangxi Radio and Television, Field report on clearance toward Zhenlong,
 9 July 2026. \href{https://news.gxtv.cn/article/detail_5987155910af419299ece7e36843f979.html}{Publisher's report}.\par
-\noindent [25] Hengzhou Public Security Bureau, Temporary traffic restrictions,
+\noindent [24] Hengzhou Public Security Bureau, Temporary traffic restrictions,
 10 July 2026, reproduced by Guangxi Radio and Television. \allowbreak \url{https://www.sina.cn/news/detail/5319572501829281.html}.\par
-\noindent [26] Olofsson et al., Good practices for estimating area and
+\noindent [25] Olofsson et al., Good practices for estimating area and
 assessing accuracy of land change, \emph{Remote Sensing of Environment},
 148, 42--57, 2014. \url{https://doi.org/10.1016/j.rse.2014.02.015}.\par
-\noindent [27] Nanning Rural Revitalization Group, Hengzhou flood response and
+\noindent [26] Nanning Rural Revitalization Group, Hengzhou flood response and
 road clearance, 13 July 2026.
  \allowbreak \url{https://nnxczxjt.com/portal/article/index.html?cid=1&id=284&mid=}, accessed 2026-11-29.\par
-\noindent [28] Guangxi Daily, Reopening of the Liulan--Zhenlong section of X579,
+\noindent [27] Guangxi Daily, Reopening of the Liulan--Zhenlong section of X579,
 12 July 2026. \url{https://v.gxnews.com.cn/a/21968872}.\par
 
 \normalsize
@@ -1218,7 +1236,7 @@ at 0.30, 100 people and 500 m before weighting them by
 $(0.40,0.45,0.15)$. This scenario-specific rank feeds A5. Archived maps locate these dispatch ranks.
 
 \subsection{Archived Sensitivities and Road Checks}
-The archive contains the omitted maps and sensitivity outputs. Core-box road exposure is 0.348/0.876/2.182 km on X579 and 0/0.009/0.666 km on X474. For the 7 July replay, retain the scenario closures until segment, time, vehicle class and final access are confirmed. Later reports [24,25,28] guide field checks.
+The archive contains the omitted maps and sensitivity outputs. Core-box road exposure is 0.348/0.876/2.182 km on X579 and 0/0.009/0.666 km on X474. For the 7 July replay, retain the scenario closures until segment, time, vehicle class and final access are confirmed. Later reports [23,24,27] guide field checks.
 
 \section{Backup Dispatch and Verification}
 \label{app:a5-dispatch-stress}
@@ -1307,6 +1325,7 @@ comparison toggles the stored optical band while holding the fold and
 evaluation domain fixed.
 
 \subsection{A2: Checkpoint lineage and intensity audit}
+\label{app:routing-archive}
 The Hengzhou checkpoint is the archived attachment-trained P1.
 It shares the model family with the matched GEOID experiment.
 The latter uses 4,572 eligible GEOID tiles for two epochs of
@@ -1325,6 +1344,12 @@ unobserved pixels their full possible range. The envelope crosses a
 boundary in 17 RF, 6 archived W1 and 10 seed-42 HGB tiles.
 The geographic-fold check reports extreme reference tiles separately.
 Outputs are in \path{runs/a2_full_validation_v1_summary/}.
+
+The class-specific RF archive is a supplementary experiment within
+this study. Its test tile IDs match the 164-tile attachment holdout.
+Its per-tile area convention is kept with the predictions in
+\path{runs/a2_team_per_class_rf_reference_v1/}. WorldCover is the
+external land-cover source [3].
 
 \subsection{A3: Acquisition and scenario settings}
 The 4 July Sentinel-1D water estimate forms the baseline for the
@@ -1401,6 +1426,45 @@ The run directories \path{runs/a5_expanded_plans_v1/},
 \path{runs/a5_expanded_partial_c_v1/} retain the scenario results and
 the original-entrance grid dispatch table. The grid-level audit in
 Appendix~\ref{app:target-handoff} records the applicable handoff conditions.
+
+\section{Sensitivity Design and Replication Checks}
+\label{app:sensitivity-matrix}
+The comparisons below use the archived samples, footprints and
+inventory. The named controls specify which parts of the calculation
+stay fixed as the input changes.
+
+\begin{table}[!htbp]\centering\small
+\caption{Sensitivity controls, outcome measures and recorded effects.}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{.13\linewidth}p{.27\linewidth}p{.23\linewidth}p{.29\linewidth}@{}}
+\toprule
+Test & Varied input & Fixed inputs & Outcome \\
+\midrule
+A1 RF & 2,000, 4,000 or 8,000 pixels per training tile & Six inputs, spatial fold, cutoff 0.50 & Validation IoU 0.4437, 0.4473, 0.4476.
+Area MAE 0.1159, 0.1182, 0.1217 km$^2$ per tile. \\
+A2 grading & 95\%, 100\%, 105\% of the missed-area target & Validation tile set and intensity breaks & Grade-boundary crossings:
+17 RF, 6 archived W1, 10 seed-42 HGB. \\
+A3 footprint & Radar threshold scenario & Expanded common support and sensor pair & New inundation 12.64, 24.38, 57.67 km$^2$.
+The common support is 163.01 km$^2$. \\
+A4 ranking & Single-layer weight $\pm20\%$, random weight draws, or 500 m reaggregation & Scenario and central assessment as the comparison base & Rank correlation at least 0.9976 in the single-layer check.
+Median 0.9895 across weight draws and 0.9275 for reaggregation. \\
+A5 stock loss & Eastern batch in steps of 25 from 0 to 150.
+Trapped shares of 25\%, 50\%, 75\% and 100\% & 500 rations and recorded road rules & 222 scenario rows.
+At 150 rations and 25\% loss, 38 rations are trapped and broad top-ten coverage is 10.04\%. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reading the road-reopening comparison}
+Figure~\ref{fig:road-coverage} isolates the central flood scenario
+with site A unavailable. The two inventories differ in the quantity
+committed to C, so comparisons along each series hold inventory
+constant. The seven-link option expands reachability relative
+to closure. Its delivered quantity and top-ten coverage match the
+five-link option in this case. The archive
+\path{runs/a5_restoration_stock_v1/} retains the other inundation
+scenarios and A/B availability states. The separate partial-release
+audit is in \path{runs/a5_expanded_partial_c_v1/}.
 
 \par\endgroup
 \end{document}
