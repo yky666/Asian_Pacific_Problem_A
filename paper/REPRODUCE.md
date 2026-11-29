@@ -122,3 +122,5 @@ Run python src/data/stress_a5_third_backup.py . <fresh-run-directory> for the th
 Run python src/data/sweep_a5_x474_c_stock.py . <fresh-run-directory> to replay the 900 fixed-stock cases and C ingress checks. Run python src/quality_checks/plot_a5_x474_c_sweep.py against the archived outputs to reconcile deliveries and draw the dose plot. Use the storage-audit script with the same source PBF and the packaged C_site.csv to recreate the C neighborhood inventory.
 
 Run python src/data/sweep_a5_partial_c_receipt.py . <fresh-run-directory> for the exact integer releasable-stock thresholds and custody examples. Run python src/quality_checks/plot_a5_partial_c.py to redraw the decision figure. Scenario-level deliveries are checked against grid totals inside the replay. Thresholds compare the same road and A/B states.
+
+Run python src/data/replay_a5_adaptive_c.py . <fresh-run-directory> to replay 3,024 capacity-based allocation cases. The exact scenarios and input fingerprints are packaged.

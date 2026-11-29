@@ -1029,8 +1029,10 @@ shorelines and mapped road intersections.
 \paragraph{Sensitivity of the planning decision.}
 Population resolution and score weights affect exposure estimates and
 priority ranks. The dispatch scenarios show how stock loss and road
-closures affect coverage. Reweighting the priority score and checking
-road status at the event time would test whether these decisions hold.
+closures affect coverage. The explicit area and intensity reweighting retains 10, 9 and 9 of
+the original top ten across the three expanded floods. The dynamic
+stock replay tests verified receipt and later trapping separately
+(Appendix~\ref{app:dynamic-c}).
 
 \section{Conclusion}
 The attachment CNN improves spatial overlap and area estimation relative
@@ -1271,6 +1273,43 @@ use the two-point fallback if C cannot substantiate the receiving
 bay and releasable quantity needed for the intended plan. After
 commitment, use actual releasable stock and the verified graph,
 and keep unavailable stock at its recorded location.
+\clearpage
+\section{Capacity-Based Stock Assignment Before Departure}
+\label{app:dynamic-c}
+We compare fixed 183/183/134 stock, early 250/250 A/B fallback,
+and an adaptive split that commits only the verified C receipt limit
+$q$ (capped at 134), divides the remaining $500-q$ between A and B,
+and gives any odd ration to B. Later trapping of 0, 1, 5 or 10 rations
+is tested separately from receipt. The 3,024 evaluations cross fourteen
+receipt limits, two X474 states, three A/B states, three stock policies
+and three floods. Other road rules remain fixed.
+
+With a verified limit of 67 and no later loss, adaptive 216/217/67
+reduces the maximum gap across the single-hub failures from 12,911.99
+to 12,878.99 ration equivalents. With A cut, its central top-ten coverage
+is 3.41\% or 8.89\% for closed or open X474. At limits of 66 and 68,
+the adaptive maximum gaps are 12,878.99 and 12,877.99, respectively.
+At a limit of 67 with five later trapped at C, the adaptive single-loss
+maximum rises to 12,883.99, while the no-A/B-loss broad gap is 12,666.99.
+This latter gap exceeds early fallback by five. Across the tested
+positive limits, any modeled later loss fails the fallback gap test
+when both A and B remain usable. The 134 limit also misses that test
+by 0.60 ration at full receipt because of C's broad-scenario service cap.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/a5_adaptive_c.png}
+\caption{Dynamic assignment under the closed X474 setting. The dotted
+vertical reference is the fixed split's 67-ration post-commitment
+threshold. The open X474 results are archived separately.}
+\end{figure}
+
+Before commitment, use the verified limit and check later stock-loss
+exposure. Use early A/B fallback when C receipt is unverified or
+the intended split fails the planning requirement. Both sites must
+be able to accept the fallback. After commitment, rerun allocation
+with the inventory physically releasable. Public records still leave
+C's dry capacity and exact X474 access at the decision time unresolved.
 \clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}

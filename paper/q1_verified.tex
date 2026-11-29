@@ -8,8 +8,8 @@ The attachment supplies
 1,000 triplets of pre-event optical imagery, post-event single-polarization
 SAR and a binary reference. The optical TIFF declares the fourth band as
 alpha, although 97.1\% of its pixels take values strictly between 0 and 255.
-We include its raw digital numbers as putative near infrared (NIR) in the
-CNN. The wavelength awaits confirmation from the original product metadata.
+The CNN uses the stored fourth-band digital numbers. Its spectral identity
+requires confirmation from the original product metadata.
 Label 1 is the official reference for evaluation. In four optical regions interpreted as apparent pre-event
 open water, 64 of 1,090 valid pixels carry label 1. This local check
 supports reporting area against the supplied reference with the label
