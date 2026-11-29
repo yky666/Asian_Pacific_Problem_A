@@ -27,58 +27,65 @@
 \begin{center}
 {\large\bfseries Flood Mapping and Emergency Supply Planning in Hengzhou}
 \end{center}
-We link satellite observations to relief delivery for the July 2026
-Hengzhou flood. The analysis carries observation coverage from image
-segmentation to flood scenarios, then uses the same scenarios to
-assess priority grids and route a fixed stock of supplies.
+For the July 2026 Hengzhou flood, we trace how incomplete satellite
+coverage and alternative flood extents change rescue priorities and
+feasible relief deliveries. The resulting maps carry both inundation
+and observation coverage into the assessment and dispatch models.
 
 \smallskip
 \noindent\textbf{Problem 1 --- Mapping new inundation.}
-We align the optical and SAR images with the official labels, hold out
-spatially separated tiles, and compare a \textbf{five-channel CNN}
-with a random forest on common valid pixels. The CNN lowers area
-MAE from \textbf{0.1243 to 0.0637~km\textsuperscript{2} per tile}
+We fit a \textbf{five-channel CNN} with an encoder--decoder that fuses
+four pre-event optical bands with post-event SAR. The loss combines
+class-weighted cross-entropy with soft Dice, and the validation fold
+sets the cutoff by minimizing per-tile area error. On \textbf{164 spatial
+holdout tiles}, the CNN cuts area MAE from \textbf{0.1243 to
+0.0637~km\textsuperscript{2} per tile} relative to a random forest
 and achieves pooled IoU \textbf{0.5343}.
 
 \smallskip
 \noindent\textbf{Problem 2 --- Fusion and flood intensity.}
-A \textbf{dual-stream CNN} combines radar and optical inputs with
-pre-event water evidence. Training quantiles define four positive
-intensity tiers, and area perturbations test grade boundaries.
-In a paired comparison, GEOID-Flood pretraining lowers area MAE
-by \textbf{14.5\%} while increasing the historical-water proxy
-false-alarm rate by 2.06 percentage points.
+The \textbf{dual-stream CNN} P1 encodes optical and SAR inputs separately.
+A shared decoder combines both streams with pre-event cues for surface
+water, water interiors and shorelines. Training-set quartiles of the
+inundated fraction define four positive grades, and cutoff perturbations
+identify tiles whose grades can change. On the paired attachment holdout,
+GEOID-Flood pretraining cuts area MAE by \textbf{14.5\%} and raises the
+historical-water proxy false-alarm rate by \textbf{2.06 percentage points}.
 
 \smallskip
 \noindent\textbf{Problem 3 --- Hengzhou flood extent.}
-A separately frozen, attachment-trained P1 provides a transfer
-check on common sensor support. For planning, we combine two
-7 July radar observations and subtract estimated pre-event water
-to construct strict, central and broad scenarios. The expanded
-central map estimates \textbf{24.38~km\textsuperscript{2}} of new
-inundation, including \textbf{19.37~km\textsuperscript{2}} beyond
-the original box. Areas outside common radar coverage remain unknown.
+A frozen attachment-trained P1 checks transfer on common optical--radar
+coverage. The \textbf{dual-radar consensus} requires agreement between two
+7 July scenes, then excludes water mapped on 4 July. Threshold changes
+give strict, central and broad planning scenarios. The scenarios share
+\textbf{163.01~km\textsuperscript{2}} of valid radar coverage in the wider
+window. The central scenario maps \textbf{24.38~km\textsuperscript{2}} of new
+inundation, including \textbf{19.37~km\textsuperscript{2}} outside the original
+box. Unobserved areas remain unknown.
 
 \smallskip
 \noindent\textbf{Problem 4 --- Spatial disaster severity.}
-We overlay each flood mask with population, infrastructure and
-response conditions. \textbf{CRITIC and reciprocal-rank weights}
-combine 13 indicators to rank eligible grids. Strict and broad
-flood masks retain \textbf{8 and 7 of the central top ten};
-single-layer weight changes of $\pm20\%$ leave rank correlation
+A \textbf{disaster severity index} combines 13 indicators of hazard,
+exposure and response capacity for \textbf{174 grids} with at least
+30\% radar coverage. We use \textbf{CRITIC weighting} within layers,
+reciprocal-rank weights across layers and quartiles for four relative
+severity grades. Strict and broad maps retain \textbf{8 and 7 of the
+central top ten}. These flood extents shift priorities more than
+$\pm20\%$ changes to one layer at a time, which leave rank correlation
 at \textbf{0.9976 or higher}.
 
 \smallskip
 \noindent\textbf{Problem 5 --- Emergency supply allocation.}
-We estimate demand from exposed population and screen routes
-against each flood mask. A \textbf{multi-scenario robust MILP}
-allocates 500 rations to maximize worst-case coverage.
-Rebalancing the entrances recovers \textbf{284 rations} in the
-expanded broad case. With receipt and onward access confirmed,
-eastern prepositioning lifts broad top-ten coverage from
-\textbf{5.70\% to 11.51\%} at the same worst shortfall.
-\keywords{CNN segmentation, dual-stream fusion, dual-radar consensus,\\
-CRITIC weighting, disaster severity index, robust MILP}
+A \textbf{multi-scenario robust mixed-integer linear program} (MILP)
+maximizes minimum demand coverage across scenarios. It fixes where 500
+rations are held and adapts shipments to exposed population and feasible
+routes in each scenario. In the expanded broad case, moving stock
+to the southeast entrance recovers \textbf{284 rations}. Placing 150
+rations in the east, with receipt and onward access confirmed, raises
+broad top-ten coverage from \textbf{5.70\% to 11.51\%} at the same
+maximum shortfall.
+\keywords{five-channel CNN, dual-stream CNN, dual-radar consensus,\\
+disaster severity index, CRITIC weighting, robust mixed-integer linear program}
 \end{abstract}
 
 \clearpage
