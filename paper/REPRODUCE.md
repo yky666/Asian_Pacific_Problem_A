@@ -126,7 +126,7 @@ The letter's action diagram is set directly in
 `paper/recommendation_letter.tex` from the three recommendations.
 
 Run `python src/quality_checks/plot_a4_a5_summary.py` to reproduce the
-printed PDF exposure map and dispatch flow figure, along with their PNG previews. The map reads the three
+printed PDF exposure map and an independent dispatch flow, along with their PNG previews. The map reads the three
 Q4 population tables, the scenario road intersections and radar support
 bands, and the archived mapped roads. It replays the team's frozen
 13-indicator sensitivity calculation in a temporary folder for the
@@ -135,8 +135,11 @@ against the archived Q4 results. The flow figure reads
 the expanded original-entrance plan with the same 500 rations under
 strict, central and broad wet-road closures. It checks entrance stock
 use, deliveries, gaps and the scenario-specific top ten
-against the archived dispatch tables. The earlier DSI grade map and
-example route map are also included in the archive.
+against the archived dispatch tables. The manuscript uses the team-supplied
+vector layout in [a5_west_stock_dispatch.pdf](figures/a5_west_stock_dispatch.pdf).
+Its values come from the current-plan wet-closure rows of
+[report.json](../runs/a5_expanded_plans_v1/report.json).
+The earlier DSI grade map and example route map are also included.
 
 From the package root, with NumPy, SciPy, Rasterio, Shapely, PyProj and Matplotlib installed, run:
 
