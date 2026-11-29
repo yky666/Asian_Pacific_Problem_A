@@ -111,19 +111,30 @@ one problem to the next.
 
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 \subsection{Problem Restatement}
-Using Attachment~1, identify newly inundated areas and evaluate area
-estimation on independent samples. Improve uncertain cases through
-multisource fusion and assign four flood-intensity tiers. Apply the
-fusion method in Hengzhou and estimate new inundation and its share.
-Assess regional severity, then use the maps and exposure estimates to
-allocate relief supplies and advise the local emergency authority.
+\noindent\textbf{A1. Identify new inundation.}
+Align Attachment~1 imagery and labels. On independent tiles, assess area error, spatial overlap and land-cover patterns of false detections and omissions.
+
+\noindent\textbf{A2. Improve mapping and grade intensity.}
+Fuse complementary inputs for difficult tiles. Define four intensity levels using inundated area or share, and test their sensitivity to area error.
+
+\noindent\textbf{A3. Map the Hengzhou event.}
+Select an extent and pre-event and event imagery. Apply the A2 model and map new inundation. Report its area, share and net water-area change.
+
+\noindent\textbf{A4. Assess spatial severity.}
+Select assessment units and evaluate where inundation, population and infrastructure exposure, and response conditions combine to produce severe impacts.
+
+\noindent\textbf{A5. Plan emergency deliveries.}
+Set a decision time and estimate need, stock and feasible routes. Optimize supply allocation and explain monitoring and dispatch conditions in a letter to local authorities.
 
 \subsection{Problem Analysis}
-The attachment holdout tests mapping within the study data. The field
-case introduces different sensor scales and observation footprints,
-so we compare transfer on matched support. The resulting flood scenarios
-feed exposure and severity by grid, and the routing graph determines
-which part of that demand can be served.
+\noindent\textbf{Attachment validation.}
+False detections and omissions can cancel in total area. Spatially separated tiles let us check area error and overlap together, and assess whether fusion changes false alarms over historical water.
+
+\noindent\textbf{Event transfer.}
+The two event radars differ in acquisition time and viewing geometry. Compare P1 and radar agreement on shared valid coverage. Separate new inundation from net change using the pre-event mask, and tie the estimates to observation times.
+
+\noindent\textbf{Severity and dispatch.}
+Overlay the three flood scenarios with population and infrastructure. Severity also reflects response capacity. Dispatch depends on need, passable routes and releasable stock, so its priority order is computed separately for each scenario.
 
 \subsection{Model Assumptions}
 The official labels define the attachment reference. Event-area
@@ -304,9 +315,9 @@ FN are group totals in km$^2$. The all-tile row includes the groups above.}
 \cmidrule(lr){3-4}\cmidrule(l){5-6}
 Group & Tiles & FP & FN & FP & FN \\
 \midrule
-High commission only & 9 & 5.190 & .566 & 3.514 & .935 \\
-High omission only & 9 & 1.105 & 1.338 & .526 & 1.932 \\
-High in both (1577) & 1 & .432 & .113 & .200 & .150 \\
+High commission only & 9 & 5.190 & 0.566 & 3.514 & 0.935 \\
+High omission only & 9 & 1.105 & 1.338 & 0.526 & 1.932 \\
+High in both (1577) & 1 & 0.432 & 0.113 & 0.200 & 0.150 \\
 All validation tiles & 136 & 22.658 & 8.300 & 12.554 & 11.670 \\
 \bottomrule
 \end{tabular}
@@ -569,6 +580,16 @@ inundation and 3,348.82 of 3,451.56 estimated exposed residents,
 retaining 74.7\% and 97.0\%, respectively. Grid cells below the
 threshold are shown as unassessed.
 
+\begin{figure}[!tbp]\centering
+\includegraphics[width=.86\linewidth]{figures/a4_exposure_priority_roads.png}
+\caption{Population exposure, potential road exposure and top-ten DSI
+grids in the strict, central and broad scenarios. Maps and corridor
+insets use matched extents and a shared population scale. Lavender
+marks unknown flood status. Blue outlines mark grids entering the top
+ten relative to the central scenario. Dashed outlines mark exits.}
+\label{fig:q4-atlas}
+\end{figure}
+
 \subsection{Indicators and computation}
 Exposure estimates use the
 new-water mask, WorldPop counts [17], ESA WorldCover land cover
@@ -591,21 +612,21 @@ C indicators are coded toward response capacity.}
 \toprule
 Layer & Code & Indicator & Weight \\
 \midrule
-Hazard & H1 & Newly inundated area (km$^2$) & .305 \\
- & H2 & Newly inundated share of pre-event land & .297 \\
- & H3 & Flood intensity tier, 1--4 & .398 \\
+Hazard & H1 & Newly inundated area (km$^2$) & 0.305 \\
+ & H2 & Newly inundated share of pre-event land & 0.297 \\
+ & H3 & Flood intensity tier, 1--4 & 0.398 \\
 \midrule
-Exposure & E1 & Estimated exposed population (persons) & .172 \\
- & E2 & Exposed share of grid population & .064 \\
- & E3 & Inundated built-up area (km$^2$) & .207 \\
- & E4 & Road length intersecting inundation (km) & .282 \\
- & E5 & Mapped key facilities intersecting inundation & .048 \\
- & E6 & Inundated cropland (km$^2$) & .226 \\
+Exposure & E1 & Estimated exposed population (persons) & 0.172 \\
+ & E2 & Exposed share of grid population & 0.064 \\
+ & E3 & Inundated built-up area (km$^2$) & 0.207 \\
+ & E4 & Road length intersecting inundation (km) & 0.282 \\
+ & E5 & Mapped key facilities intersecting inundation & 0.048 \\
+ & E6 & Inundated cropland (km$^2$) & 0.226 \\
 \midrule
-Response & C1 & Hospital travel time (min) & .244 \\
- & C2 & Increase in travel time (min) & .152 \\
- & C4 & Relative shelter accessibility (2SFCA) & .401 \\
- & C5 & Mean slope (degrees) & .204 \\
+Response & C1 & Hospital travel time (min) & 0.244 \\
+ & C2 & Increase in travel time (min) & 0.152 \\
+ & C4 & Relative shelter accessibility (2SFCA) & 0.401 \\
+ & C5 & Mean slope (degrees) & 0.204 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -655,16 +676,6 @@ is \texttt{333\_2533}, with DSI 0.829 and 225 estimated exposed
 residents. The leading grids cluster in the eastern flood corridor.
 The top ten span 0.32--0.67 km$^2$ of inundation and 32--253 estimated exposed residents per grid. Figure~\ref{fig:q4-atlas} compares changes in the top ten with population and road exposure.
 
-\begin{figure}[!htbp]\centering
-\includegraphics[width=.86\linewidth]{figures/a4_exposure_priority_roads.png}
-\caption{Population exposure, potential road exposure and top-ten DSI
-grids in the strict, central and broad scenarios. Maps and corridor
-insets use matched extents and a shared population scale. Lavender
-marks unknown flood status. Blue outlines mark grids entering the top
-ten relative to the central scenario. Dashed outlines mark exits.}
-\label{fig:q4-atlas}
-\end{figure}
-
 \subsection{Stability and limits}
 Mapped cropland exposure is 5.543, 9.768 and 24.161 km$^2$ in the strict, central and broad masks. Strict and broad rank correlations with central are 0.840 and 0.852, retaining eight and seven top-ten cells. With fixed central breaks they grade 19 and 141 cells as IV. A layer-weight change of $\pm20\%$ gives $\rho\ge0.9976$. For 50 Dirichlet draws, median and minimum $\rho$ are 0.9895 and 0.8972. Reaggregating 500 m cells gives $\rho=0.9275$ and nine shared top-ten cells. Removing cropland has the largest individual effect ($\rho=0.9494$). Flood extent shifts the shortlist more than the tested layer-weight changes.
 
@@ -693,9 +704,9 @@ is exposure. A5 demand uses one ration per supported exposed person.}
 \toprule
 Mask & Flood (km$^2$) & Q4 exposed & A5 demand & A5 rank \\
 \midrule
-Strict  & .3117 & 54.30 & 67.53 & 6 \\
-Central & .3747 & 80.51 & 101.43 & 6 \\
-Broad   & .4953 & 146.42 & 185.11 & 16 \\
+Strict  & 0.3117 & 54.30 & 67.53 & 6 \\
+Central & 0.3747 & 80.51 & 101.43 & 6 \\
+Broad   & 0.4953 & 146.42 & 185.11 & 16 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -841,6 +852,19 @@ coverage from 24.18\% to 10.45\%, while the broad shortfall remains
 12,945.99 ration equivalents.
 
 \subsection{Western Access and Eastern Prepositioning}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.84\linewidth]{figures/a5_preposition_matrix.png}
+\caption{Eastern prepositioning on the expanded footprint. Panel A
+measures worst shortfall relative to 12,661.99 rations with full
+southeast fallback. Panel B measures coverage of broad-scenario top-ten
+demand. At zero planned eastern stock all rows show the same
+fallback. Bars and cells represent the evaluated settings.
+Both road rules give these metrics at the displayed precision.}
+\label{fig:east-dose}
+\end{figure}
+
+
 In the broad case, the west entrance reaches 134 demand grids on the
 nominal directed graph, with or without the G80 restriction proxy.
 It reaches zero after scenario wet-road closures. Using mutually
@@ -900,18 +924,6 @@ stock. The retained eastern stock uses the assumed onward routes.
 Figure~\ref{fig:east-dose} summarizes 222 dispatch cases across three
 flood and two road scenarios.
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.84\linewidth]{figures/a5_preposition_matrix.png}
-\caption{Eastern prepositioning on the expanded footprint. Panel A
-measures worst shortfall relative to 12,661.99 rations with full
-southeast fallback. Panel B measures coverage of broad-scenario top-ten
-demand. At zero planned eastern stock all rows show the same
-fallback. Bars and cells represent the evaluated settings.
-Both road rules give these metrics at the displayed precision.}
-\label{fig:east-dose}
-\end{figure}
-
 Across both road rules the broad scenario sets the worst gap. A
 successful transfer keeps this gap at 12,661.99 rations. Moving 50,
 100 or 150 rations raises broad top-ten coverage to 7.64\%, 9.58\%
@@ -941,7 +953,6 @@ central A-cut case, conditional road reopening allows B to cover
 101.43. If B is cut, a prepared C road--boat handoff serves 67 in
 that central case. Appendix~\ref{app:target-handoff} gives the detailed route conditions.
 
-\clearpage
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 \subsection{Letter to the Local Emergency Management Authority}
 \label{sec:letter}
@@ -1013,6 +1024,7 @@ corresponding exposure to inventory loss.
 
 \section{References}
 \footnotesize
+\setlength{\baselineskip}{10.8pt}
 \noindent [1] APMCM Organizing Committee, 2026 APMCM Problem A and Attachment 1, 2026.\par
 \noindent [2] OpenAI Codex, desktop client 26.1117.4957.0 and GPT-6 family,
 OpenAI, 2026-11-26--2026-11-29.\par
@@ -1063,6 +1075,11 @@ road clearance, 13 July 2026.
 
 \normalsize
 \appendix
+\begingroup
+\small
+\setlength{\baselineskip}{12.75pt}
+\titlespacing*{\section}{0pt}{2.1ex plus .3ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .2ex}{.9ex}
 \renewcommand{\thesection}{\Alph{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \titleformat{\section}
@@ -1135,4 +1152,5 @@ Travel is 5.88 min on the strict dry B approach and 39.14 min on the nominal bro
 \subsection{Conditional air transfer}
 \label{app:air-transfer}
 With five reopened links and 500 rations, A's screened 2.92 km air leg takes 19.72 min including handling and dry carry. With G209 closed, B lost and C unstaffed at the banks, a 75-ration cap delivers 67.53/75/75 to \texttt{331\_2533}. Strict top-ten coverage rises from 5.12\% to 10.28\%, and the worst gap falls from 13,094.99 to 13,019.99. If A fails, C has no screened launch within dry-carry range. All air operations require field verification.
+\par\endgroup
 \end{document}
