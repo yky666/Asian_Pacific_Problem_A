@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle, Wedge
 from matplotlib.path import Path as DrawPath
 import numpy as np
 
@@ -202,36 +202,54 @@ def area_comparison():
     assert all(row["extended"]["valid_km2"] == coverage for row in rows)
     unknown = stats["extent_km2"]-coverage
 
-    fig = plt.figure(figsize=(9.8, 3.25), facecolor="white")
-    area = fig.add_axes([.095, .24, .56, .60])
-    support = fig.add_axes([.72, .24, .26, .60])
+    expected = [[2.09, 5.01, 14.88], [12.64, 24.38, 57.67], [10.62, 21.43, 55.38]]
+    np.testing.assert_allclose([inside,total,net], expected, atol=.005, rtol=0)
+    fig = plt.figure(figsize=(146.4/25.4, 1.96), facecolor="white")
+    area = fig.add_axes([.123,.218,.543,.615])
+    fig.text(.016,.92,"Inundation by scenario (km²)",fontsize=9.4,weight="bold",color=INK)
     y = np.arange(len(cases))
-    area.barh(y, inside, height=.51, color=BLUE, label="Inside original box")
-    area.barh(y, outside, left=inside, height=.51, color="#409387", label="Added area")
-    area.scatter(net, y, marker="D", s=31, fc="white", ec=INK, lw=1.1, zorder=3, label="Net water gain")
-    for i, value in enumerate(total):
-        area.text(value+1.0, i, f"{value:.2f}", va="center", size=12.7, color=INK, weight="bold")
-    area.set(yticks=y, yticklabels=cases, ylim=(2.55,-.55), xlim=(0, 67), xticks=[0, 15, 30, 45, 60],
-             xlabel="Area (km²)")
-    area.set_title("New inundation by footprint", loc="left", fontweight="bold", color=INK, size=12)
-    area.grid(axis="x", lw=.6, color="#dce5e8")
+    area.hlines(y,inside,total,color="#acbec9",linewidth=1.35)
+    area.scatter(inside,y,marker="o",s=32,fc="white",ec=BLUE,lw=1,zorder=3)
+    area.scatter(total,y,marker="o",s=36,color=TEAL,zorder=3)
+    area.scatter(net,y,marker="D",s=22,fc="white",ec=PURPLE,lw=1,zorder=3)
+    for i in range(len(cases)):
+        for value,color,shift,align in (
+            (inside[i],BLUE,-.23,"bottom"),(total[i],TEAL,-.23,"bottom"),(net[i],PURPLE,.24,"top")
+        ):
+            area.text(value,i+shift,f"{value:.2f}",va=align,ha="center",fontsize=8.1,color=color,weight="bold")
+    area.set(yticks=y,yticklabels=cases,ylim=(2.54,-.51),xlim=(0,62.5),xticks=[0,15,30,45,60])
+    area.grid(axis="x",lw=.65,color="#dce5e8")
     area.set_axisbelow(True)
-    area.spines[["left","top","right"]].set_visible(False)
+    area.spines[["left","right","top"]].set_visible(False)
     area.spines["bottom"].set_color("#a8b7be")
-    area.tick_params(length=0, labelsize=12, colors=MUTE)
-    area.xaxis.label.set(color=MUTE, fontsize=12)
+    area.tick_params(length=0,pad=4,labelsize=8,color=MUTE,labelcolor=MUTE)
+    for label in area.get_yticklabels():
+        label.set(weight="bold",color=INK)
 
+    obs = coverage/stats["extent_km2"]
+    support = fig.add_axes([.704,.032,.283,.93])
+    support.set(xlim=(0,1),ylim=(0,1))
     support.axis("off")
-    support.set(xlim=(0,1), ylim=(0,1))
-    support.set_title("Expanded window support", loc="left", fontweight="bold", color=INK, size=12)
-    obs = coverage/(coverage+unknown)
-    support.add_patch(Rectangle((0,.60), obs, .13, fc=TEAL, ec="none"))
-    support.add_patch(Rectangle((obs,.60), 1-obs, .13, fc="#d9d8e2", ec="none"))
-    support.text(0,.84,f"{obs:.0%} observed", size=14, color=TEAL, weight="bold")
-    support.text(0,.42,f"{coverage:.2f} km² valid", size=12.8, color=INK)
-    support.text(0,.27,f"{unknown:.2f} km² unknown", size=12.8, color=MUTE)
-    fig.legend(*area.get_legend_handles_labels(), loc="lower left", bbox_to_anchor=(.085,.035),
-               frameon=False, ncol=3, fontsize=11.6, handlelength=1.4, columnspacing=1.2)
+    box(support,0,0,1,1,"none","#eef5f7",lw=0)
+    support.text(.075,.894,"Radar observation",fontsize=9.4,color=INK,weight="bold")
+    support.text(.075,.776,"Expanded window",fontsize=7.9,color=MUTE)
+    ring = fig.add_axes([.771,.385,.146,.363])
+    ring.set(xlim=(-1.15,1.15),ylim=(-1.15,1.15),aspect="equal")
+    ring.axis("off")
+    ring.add_patch(Wedge((0,0),1,0,360,width=.20,fc="#d3dee3",ec="none"))
+    ring.add_patch(Wedge((0,0),1,90-360*obs,90,width=.20,fc=TEAL,ec="none"))
+    ring.text(0,.13,f"{obs:.0%}",size=12.6,color=TEAL,weight="bold",ha="center",va="center")
+    ring.text(0,-.31,"observed",size=6.8,color=MUTE,ha="center",va="center")
+    support.text(.075,.274,f"{coverage:.2f} km² observed",size=8.2,color=TEAL,weight="bold")
+    support.text(.075,.158,f"{unknown:.2f} km² unknown",size=7.9,color=MUTE)
+    support.text(.075,.063,f"{stats['extent_km2']:.2f} km² total",size=7.9,color=MUTE)
+
+    for x, marker, color, label in (
+        (.025,"○",BLUE,"New in core"),(.205,"●",TEAL,"New in full window"),
+        (.442,"◇",PURPLE,"Net gain in full window"),
+    ):
+        fig.text(x,.027,marker,fontsize=9,color=color,va="bottom")
+        fig.text(x+.026,.027,label,fontsize=7.2,color=INK,va="bottom")
     save(fig, "a3_area_revised.pdf")
 
 

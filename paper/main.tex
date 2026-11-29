@@ -100,7 +100,8 @@ the same map [1]. The answer depends on where water is newly present,
 where the satellite evidence is usable, and where roads still connect
 supply points to affected grids. We carry these distinctions from
 attachment validation through event mapping, disaster grading and
-dispatch (Figure~\ref{fig:handoff}).
+dispatch (Figure~\ref{fig:handoff}). The dashed link marks the P1 transfer
+check. The solid links carry radar masks and observation support to A4 and A5.
 
 \textbf{The planning result depends on where the flood reaches.}
 Expanding the central map adds 19.37~km$^2$ of new inundation outside
@@ -115,7 +116,7 @@ to test how priorities and feasible deliveries change.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/workflow_revised.pdf}
-\caption{Research architecture and representative results. A4 shows the locations of the central-scenario top ten on the assessment grid. Frozen P1 provides an event transfer check (dashed). The three radar masks and their common observation support drive severity assessment and dispatch (solid). A5 shows entrance stock outcomes in the expanded broad scenario.}
+\caption{Research architecture}
 \label{fig:handoff}
 \end{figure}
 
@@ -238,8 +239,6 @@ requires timely confirmation of access, receipt and onward delivery.
 \begin{samepage}
 \subsection{Notation}
 \begin{table}[H]\centering\small
-\caption{Notation used in mapping, assessment and dispatch.}
-\label{tab:notation}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
 Symbol & Meaning \\
@@ -253,6 +252,8 @@ $d_i^{(k)},x_{ji}^{(k)}$ & Demand at grid $i$ and rations sent there from site $
 $s_j,\ell_j^{(k)},E_k$ & Site stock, unavailable stock and set of feasible routes \\
 \bottomrule
 \end{tabularx}
+\caption{Model notation}
+\label{tab:notation}
 \end{table}
 \end{samepage}
 
@@ -302,20 +303,19 @@ shows where the two image streams and the auxiliary water evidence enter.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/p1_network_revised.pdf}
-\caption{P1 dual-stream network. Labels give feature channels and their spatial scale relative to the input. Dashed arrows show skip connections [2].}
+\caption{P1 dual-stream network}
 \label{fig:p1-architecture}
 \end{figure}
 
-The shared decoder learns a pixel-level inundation score. Keeping the
+The shared decoder learns a pixel-level inundation score. In Figure~\ref{fig:p1-architecture},
+labels give channel counts and relative spatial scales, and dashed arrows mark skip connections [2]. Keeping the
 reference and valid domain fixed allows the ablations to isolate the
-effect of the added water channels and the training objective.
+effect of the added water channels and the training objective. In
+Table~\ref{tab:a1-a2-holdout}, FP and FN are areas in km$^2$. The final
+two rows are the matched pretraining comparison.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Archived A1 and A2 results on the 164-tile attachment holdout.
-FP and FN are areas in km$^2$. The last two rows form the matched
-pretraining comparison.}
-\label{tab:a1-a2-holdout}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Checkpoint & MAE (km$^2$/tile) & IoU & FP & FN \\
@@ -325,13 +325,16 @@ A1 CNN, RGB and SAR & 0.0733 & 0.496 & 11.994 & 8.024 \\
 \inputtablerows p1_rows.tex
 \bottomrule
 \end{tabular}
+\caption{A1 and A2 holdout results}
+\label{tab:a1-a2-holdout}
 \end{table}
 
 \textbf{Public pretraining improved area estimates and increased
 false alarms over the historical-water proxy.} On the paired
 164-tile holdout, MAE fell from \textbf{0.0729 to 0.0623}~km$^2$ per tile
 (14.5\%), with lower errors on 90 tiles and higher errors on 74
-(Figure~\ref{fig:a2-paired-errors}). Signed aggregate error moved
+(Figure~\ref{fig:a2-paired-errors}). Points below the diagonal have
+lower error after pretraining. Signed aggregate error moved
 from $-1.711$ to $+0.095$~km$^2$. The historical-water false-alarm
 rate rose from 4.67\% to 6.73\% on the attachment holdout and
 from 15.61\% to 36.07\% on the public holdout. The Hengzhou replay
@@ -349,7 +352,7 @@ independently frozen attachment-trained P1.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a2_paired_area_errors.pdf}
-\caption{Paired area errors on the same 164 holdout tiles. Points below the diagonal favor public pretraining.}
+\caption{Paired holdout area errors}
 \label{fig:a2-paired-errors}
 \end{figure}
 
@@ -365,8 +368,6 @@ the archived gain repeats under the same recipe.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Full validation fold at approximately matched missed area.}
-\label{tab:a2-matched-fn}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Model & Runs & MAE (km$^2$/tile) & IoU & Bias & Grade agreement \\
@@ -378,6 +379,8 @@ Terrain/history HGB & 3 & 0.0692 & 0.490 & $-3.3\%$ & 75.0\% \\
 Spline GAM & 3 & 0.0696 & 0.435 & $+13.3\%$ & 72.5\% \\
 \bottomrule
 \end{tabular}
+\caption{Validation results at matched missed area}
+\label{tab:a2-matched-fn}
 \end{table}
 
 At the matched omission target, the terrain/history HGB gives
@@ -399,9 +402,6 @@ and missed area can cancel in the tile totals, so the matched-missed-area
 comparison uses both pixel overlap and per-tile area error.
 
 \begin{table}[!htbp]\centering\small
-\caption{RF threshold changes for fixed validation tile groups. FP and
-FN are group totals in km$^2$. The all-tile row includes the groups above.}
-\label{tab:a2-cutoff-groups}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
  & & \multicolumn{2}{c}{Cutoff 0.50} & \multicolumn{2}{c}{Cutoff 0.65} \\
@@ -414,6 +414,8 @@ High in both (1577) & 1 & 0.432 & 0.113 & 0.200 & 0.150 \\
 All validation tiles & 136 & 22.658 & 8.300 & 12.554 & 11.670 \\
 \bottomrule
 \end{tabular}
+\caption{RF cutoffs by validation group}
+\label{tab:a2-cutoff-groups}
 \end{table}
 
 \subsection{Land-cover routing and intensity}
@@ -430,8 +432,6 @@ Table~\ref{tab:a2-routing} compares the routing alternatives.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Historical map routing on the attachment validation fold, with matched missed area.}
-\label{tab:a2-routing}
 \begin{tabular}{lrrrr}
 \toprule
 Routing & FP (km$^2$) & MAE (km$^2$/tile) & IoU & Grade agreement \\
@@ -441,6 +441,8 @@ Five groups, water and wetland separate & 13.832 & 0.0740 & 0.455 & 70.3\% \\
 Fine grouping & 13.536 & 0.0718 & 0.458 & 70.6\% \\
 \bottomrule
 \end{tabular}
+\caption{Land-cover routing comparison}
+\label{tab:a2-routing}
 \end{table}
 
 For eligible attachment tiles, the fraction is $r=A_{\rm new}/A_{\rm tile}$,
@@ -469,13 +471,12 @@ validation fold.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.82\linewidth]{figures/a2_grade_confusion.pdf}
-\caption{Validation intensity confusion for archived W1 and seed-42
-terrain/history HGB. Rows are reference classes and columns are predicted
-classes. The zero row records tiles with no reference-positive area.}
+\caption{Validation intensity confusion}
 \label{fig:a2-grade-confusion}
 \end{figure}
 
-The validation matrix evaluates the represented classes.
+The validation matrix compares official-label grades by row with predicted
+grades by column. Grade zero has no reference-positive area.
 The geographic folds assess extreme cases separately.
 
 As a supplementary land-cover comparison, five class-specific RFs
@@ -530,8 +531,6 @@ and 0.80 from the shared dark-water anchor (Table~\ref{tab:a3-consensus}).
 
 \begin{table}[htbp]
 \centering\small
-\caption{Radar-consensus estimates over 52.4302 km$^2$ of common support.}
-\label{tab:a3-consensus}
 \begin{tabular}{lrrrrr}
 \toprule
 Scenario & Initial water & New inundation & Recession & Net change & New share \\
@@ -542,6 +541,8 @@ Central & 3.3362 & 5.0095 & 1.9560 & 3.0535 & 9.55\% \\
 Broad & 3.7609 & 14.8781 & 1.4318 & 13.4463 & 28.38\% \\
 \bottomrule
 \end{tabular}
+\caption{Core radar-consensus estimates}
+\label{tab:a3-consensus}
 \end{table}
 
 Figure~\ref{fig:a3-water-balance} places radar agreement and water
@@ -551,7 +552,7 @@ change as well as its area.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a3_water_balance.pdf}
-\caption{Radar agreement, new inundation and recession on the common Hengzhou footprint.}
+\caption{Hengzhou radar water transitions}
 \label{fig:a3-water-balance}
 \end{figure}
 
@@ -607,7 +608,8 @@ co-location for the central case. The broad case already flags every
 eligible cell under this rule.
 
 Table~\ref{tab:a3-dp15-support} puts co-location beside the extent of
-each candidate mask on the same 174-cell support. The visible overlay
+each candidate mask on the same 174-cell support. We use the nominal
+placement of the 7 July DP-15 overlay [5]. The visible overlay
 shares 49 of 50 positive cells with the central scenario, and those
 49 cells occupy 32.0\% of the central scenario's 153 positive cells.
 The broad scenario covers all 174 eligible cells at the positive-area
@@ -615,10 +617,6 @@ threshold. This explains its complete co-location with the visible
 overlay and helps set the order of field checks.
 
 \begin{table}[!htbp]\centering\small
-\caption{Comparison with the visible 7 July DP-15 overlay [5] at
-nominal placement. Each row uses the same 174 eligible cells, of which
-50 have a visible DP-15 flood signal.}
-\label{tab:a3-dp15-support}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Scenario & A3-positive cells & Positive in both & Share of visible DP-15 cells \\
@@ -628,12 +626,13 @@ Central & 153 & 49 & 98\% \\
 Broad & 174 & 50 & 100\% \\
 \bottomrule
 \end{tabular}
+\caption{Agreement with the 7 July DP-15 overlay}
+\label{tab:a3-dp15-support}
 \end{table}
 
 The comparison uses visible positive areas in the printed map. Source
 coverage and classification rasters are needed to estimate pixel-level
-accuracy or to resolve the P1 disagreement quantitatively. The
-The DP-15 and Dianjian-1 records [11] identify the acquisitions. Independent classification rasters were unavailable for this comparison.
+accuracy or to resolve the P1 disagreement quantitatively. The DP-15 and Dianjian-1 records [11] identify the acquisitions. Independent classification rasters were unavailable for this comparison.
 The next-day Sentinel-2B scene provides no optical check because its
 scene classification layer marks the expanded A3 domain as cloud [12].
 
@@ -647,28 +646,27 @@ $109.17^\circ$--$109.38^\circ$ E and $22.86^\circ$--$23.04^\circ$ N.
 It adds 110.58~km$^2$ of usable support, for 163.01~km$^2$
 of 429.32~km$^2$ in total.
 
-Figure~\ref{fig:a3-area} separates new inundation inside the core and in
-the added area. Strict, central and broad estimates cover 12.64, 24.38
+Figure~\ref{fig:a3-area} compares new inundation in the core and in the
+full expanded window. Diamonds mark net water gain in the expanded window. Strict, central and broad estimates cover 12.64, 24.38
 and 57.67~km$^2$, or 7.75\%, 14.96\% and 35.38\% of the same valid
 support. Net gains after accounting for recession are 10.62, 21.43
 and 55.38~km$^2$. A4 and A5 compare consequences on both footprints. The plan view in
 Figure~\ref{fig:a3-terrain} locates the central-scenario flood gains
 beyond the core boundary and shows where radar coverage remains unknown.
+The Copernicus terrain [13] is exaggerated eightfold, and the plan view
+shows the mapped river network [14]. Areas use the original radar grid.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a3_area_revised.pdf}
-\caption{Left: new inundation in the core and added area, with net water gain marked by diamonds. Right: common radar support and unknown area across the expanded window.}
+\caption{Inundation extent and radar coverage}
 \label{fig:a3-area}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a3_terrain_overlay.pdf}
-\caption{Central-scenario inundation across the original and expanded windows.
-The terrain panel uses Copernicus elevation [13] with eightfold vertical
-exaggeration. The plan view retains the full radar footprint and the mapped
-river network [14]. Flood area is calculated on the original radar grid.}
+\caption{Inundation and terrain in the central scenario}
 \label{fig:a3-terrain}
 \end{figure}
 
@@ -681,15 +679,14 @@ observations and 174 meet the 30\% support criterion. The
 eligible cells contain 18.196 of 24.358 km$^2$ of mapped new
 inundation and 3,348.82 of 3,451.56 estimated exposed residents,
 retaining 74.7\% and 97.0\%, respectively. Grid cells below the
-threshold are shown as unassessed.
+threshold are shown as unassessed. Figure~\ref{fig:q4-atlas} uses the same
+map extent and population scale throughout. Lavender indicates unknown
+flood status. Blue and dashed outlines mark entries and exits from the
+central top ten.
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{figures/a4_exposure_priority_roads.pdf}
-\caption{Population exposure, potential road exposure and top-ten DSI
-grids in the strict, central and broad scenarios. Maps and corridor
-insets use matched extents and a shared population scale. Lavender
-marks unknown flood status. Blue outlines mark grids entering the top
-ten relative to the central scenario. Dashed outlines mark exits.}
+\caption{Exposure and priority grids by scenario}
 \label{fig:q4-atlas}
 \end{figure}
 
@@ -705,12 +702,9 @@ The hazard proportion divides by pre-event land area. The aligned
 land-cover overlaps quantify built-up and cropland exposure. Population
 sums the aligned counts on the same inundated pixels. Roads use
 intersection lengths. Table~\ref{tab:q4-indicators} gives the indicators
-and calibrated weights.
+and calibrated weights. The C indicators are coded toward response capacity.
 
 \begin{table}[!htbp]\centering\small
-\caption{Thirteen indicators and calibrated within-layer weights.
-C indicators are coded toward response capacity.}
-\label{tab:q4-indicators}
 \begin{tabular}{@{}lllr@{}}
 \toprule
 Layer & Code & Indicator & Weight \\
@@ -732,6 +726,8 @@ Response & C1 & Hospital travel time (min) & 0.244 \\
  & C5 & Mean slope (degrees) & 0.204 \\
 \bottomrule
 \end{tabular}
+\caption{Disaster indicators and within-layer weights}
+\label{tab:q4-indicators}
 \end{table}
 
 \subsection{Normalisation, weighting and aggregation}
@@ -799,7 +795,7 @@ effect in the leave-one-indicator-out comparison ($\rho=0.9494$).
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/q4_grade_revised.pdf}
-\caption{Grade IV counts and shares among the 174 eligible grids, with central-scenario quartile breaks held fixed.}
+\caption{Grade IV counts and shares}
 \label{fig:q4-grade-count}
 \end{figure}
 
@@ -809,15 +805,13 @@ match the archived A5 IDs and valid areas. The fixed A5 replay uses
 its own 176 eligible grids, area-weighted population intersections
 and scenario-specific dispatch ranks. Q4 exposure
 sums the team population raster on inundated pixels. For physical grid
-\texttt{331\_2533}, the flood areas agree across both pipelines.
+\texttt{331\_2533}, the flood areas agree across both pipelines. Q4 population denotes
+exposure, while A5 uses one ration per supported exposed person.
 Table~\ref{tab:q4-a5-interface} gives the exposure and ranking
 crosswalk. The central DSI rank is 14 (DSI 0.606, grade IV).
 In Q4, central rank 6 belongs to \texttt{329\_2534}.
 
 \begin{table}[H]\centering\small
-\caption{Fixed-grid crosswalk for \texttt{331\_2533}. Q4 population
-is exposure. A5 demand uses one ration per supported exposed person.}
-\label{tab:q4-a5-interface}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Mask & Flood (km$^2$) & Q4 exposed & A5 demand & A5 rank \\
@@ -827,6 +821,8 @@ Central & 0.3747 & 80.51 & 101.43 & 6 \\
 Broad   & 0.4953 & 146.42 & 185.11 & 16 \\
 \bottomrule
 \end{tabular}
+\caption{Q4--A5 crosswalk for grid \texttt{331\_2533}}
+\label{tab:q4-a5-interface}
 \end{table}
 
 \section{Problem 5: Emergency Supply Allocation}
@@ -899,8 +895,6 @@ Table~\ref{tab:a5-core-policies} reports the three core policy comparisons.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Coverage by policy under flood-related road closures and a 500-ration budget.}
-\label{tab:a5-core-policies}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Policy & Strict & Central & Broad & Worst gap (rations) \\
@@ -910,6 +904,8 @@ Original entrance redistribution & 61.77\% & 61.71\% & 16.71\% & 2,491.99 \\
 Two temporary sites, fixed stock & 81.90\% & 71.99\% & 14.20\% & 2,566.99 \\
 \bottomrule
 \end{tabular}
+\caption{Stock policies under flood-related closures}
+\label{tab:a5-core-policies}
 \end{table}
 
 In the broad case, 2,442.79 ration equivalents of demand are unreachable
@@ -934,14 +930,12 @@ demand, with the ranking computed separately for each footprint.
 The main graph penalizes road samples of unknown flood status. A
 separate stress case closes eligible road segments at the archived
 unknown-share threshold. Missing population support is recorded outside
-the modelled ration-demand total.
+the modelled ration-demand total. In Table~\ref{tab:expanded-dispatch},
+people denotes WorldPop-supported exposure, and road length measures
+potential flood overlap.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Core and expanded results under the same 500-ration stock.
-Population is estimated exposure on WorldPop-supported cells. Road is
-potential flood overlap. Coverage uses supported ration demand.}
-\label{tab:expanded-dispatch}
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
 Scenario & Scope & People & Road (km) & Coverage & Top ten & Gap (rations) \\
@@ -949,6 +943,8 @@ Scenario & Scope & People & Road (km) & Coverage & Top ten & Gap (rations) \\
 \inputtablerows scope_dispatch_rows.tex
 \bottomrule
 \end{tabular}
+\caption{Dispatch in the core and expanded windows}
+\label{tab:expanded-dispatch}
 \end{table}
 
 \input{scope_dispatch_text}
@@ -961,12 +957,14 @@ Closing eligible roads with high unknown shares reduces strict-case
 coverage from 24.18\% to 10.45\%, while the broad shortfall remains
 12,945.99 ration equivalents.
 
-Figure~\ref{fig:a5-dispatch-flow} shows how the expanded-domain scenarios route the same entrance stocks.
+Figure~\ref{fig:a5-dispatch-flow} tracks the same entrance stocks
+across scenarios. Arrows show amounts sent or held at each entrance.
+The coverage percentage is the fraction of supported top-ten demand served.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/a5_stock_dispatch_flow.pdf}
-\caption{Expanded-domain dispatch by scenario using the original entrance stocks. Arrow labels give ration equivalents sent or held at each entrance.}
+\caption{Dispatch under the original stock plan}
 \label{fig:a5-dispatch-flow}
 \end{figure}
 
@@ -974,12 +972,7 @@ Figure~\ref{fig:a5-dispatch-flow} shows how the expanded-domain scenarios route 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=.95\linewidth]{figures/a5_preposition_matrix.pdf}
-\caption{Eastern prepositioning on the expanded footprint. Panel A
-measures worst shortfall relative to 12,661.99 rations with full
-southeast fallback. Panel B measures coverage of broad-scenario top-ten
-demand. At zero planned eastern stock all rows show the same
-fallback. Bars and cells represent the evaluated settings.
-Both road rules give these metrics at the displayed precision.}
+\caption{Sensitivity to eastern prepositioning}
 \label{fig:east-dose}
 \end{figure}
 
@@ -1007,13 +1000,11 @@ additional broad-case top-ten demand reachable beyond the original
 entrances. We select node \texttt{4806281926} and cap its stock at 150.
 The same integer allotment is held across scenarios and again during
 the unknown-road stress test, which closes eligible non-bridge segments
-with at least 35\% unknown samples.
+with at least 35\% unknown samples. Table~\ref{tab:a5-expanded-plans} reports overall
+and top-ten coverage in each scenario and the worst gap in rations.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Expanded stock plans at 500 rations. Each scenario cell shows
-overall / top-ten ration coverage. The worst gap is in ration equivalents.}
-\label{tab:a5-expanded-plans}
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
@@ -1022,6 +1013,8 @@ Plan & Road rule & Strict & Central & Broad & Worst gap \\
 \inputtablerows expanded_plan_rows.tex
 \bottomrule
 \end{tabular}
+\caption{Expanded-window stock plans}
+\label{tab:a5-expanded-plans}
 \end{table}
 
 \textbf{Rebalancing recovers 284 rations. Eastern prepositioning
@@ -1044,7 +1037,9 @@ full 500 to the southeast plan. After transfer, a trapped share of 25,
 50, 75 or 100\% is rounded up to whole rations and removed from releasable
 stock. The retained eastern stock uses the assumed onward routes.
 Figure~\ref{fig:east-dose} summarizes 222 dispatch cases across three
-flood and two road scenarios.
+flood and two road scenarios. Panel A uses the southeast fallback
+(12,661.99 rations of shortfall) as its baseline. Panel B shows broad
+top-ten coverage. Both road rules agree at the displayed precision.
 
 Across both road rules the broad scenario sets the worst gap. A
 successful transfer keeps this gap at 12,661.99 rations. Moving 50,
@@ -1138,9 +1133,7 @@ field checks on route and final access.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/sensitivity_comparison.pdf}
-\caption{Rank and dispatch sensitivity. A compares each perturbation
-with the central ranking. B keeps total stock at 500 and compares
-road sets under each initial allocation in the central A-cut scenario.}
+\caption{Rank and road-reopening sensitivity}
 \label{fig:road-coverage}
 \end{figure}
 
@@ -1259,13 +1252,11 @@ lists. We test target floors of 25, 50, 75 and full demand with
 500 rations. The seven-segment graph admits straight final
 connectors in the strict and central masks, but every point sampled
 on those 233 m and 251 m connectors intersects modelled new water.
-They are excluded from the screened dry approach. Table~\ref{tab:a5-handoffs} reports conditional deliveries.
+They are excluded from the screened dry approach. Table~\ref{tab:a5-handoffs}
+reports ration equivalents and assumes 67 are releasable at C when needed.
+Clearance, handling and receipt require field checks.
 
 \begin{table}[!htbp]\small\centering
-\caption{Selected conditional handoffs to \texttt{331\_2533}.
-Amounts are ration equivalents with 67 releasable at C when
-needed. Local clearance, handling and receipt require field checks.}
-\label{tab:a5-handoffs}
 \begin{tabular}{@{}p{.38\linewidth}p{.26\linewidth}r@{}}
 \toprule
 Route and condition & Flood / available hub & Delivered \\
@@ -1277,6 +1268,8 @@ Road to boat, nominal handling & Broad / A, B cut & 75.00 \\
 Road to boat, both banks prepared & Broad / C, A cut & 67.00 \\
 \bottomrule
 \end{tabular}
+\caption{Conditional deliveries to grid \texttt{331\_2533}}
+\label{tab:a5-handoffs}
 \end{table}
 
 Travel is 5.88 min on the strict dry B approach and 39.14 min on the nominal broad A route. The central C boat route takes 44.06 min with 7 min handling, or 47.06 min with 10 min. At 4 km/h and 15 min handling none of the boat routes meets the time limit. The conditional central dry plan redirects 25.95 and 75.48 rations from \texttt{330\_2533} and \texttt{332\_2533}, respectively. The target floors preserve the paired worst gaps.
@@ -1299,7 +1292,6 @@ the common valid area. In particular, a zero-positive tile is
 evaluated by false-positive area because relative error has no denominator.
 
 \begin{table}[!htbp]\centering\small
-\caption{Recorded A1 operating points. Cutoffs were fixed before the holdout evaluation.}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Model & Fit or filter settings & Decision cutoff \\
@@ -1309,6 +1301,7 @@ Lee SAR threshold & Local $7\times7$ mean and variance & Filtered DN $<50$ \\
 RF & 100 trees, max depth 20, seed 42 & $p>0.50$ \\
 \bottomrule
 \end{tabular}
+\caption{A1 operating points}
 \end{table}
 
 The CNN cutoff search used 0.10--0.90 in steps of 0.025 and selected
@@ -1353,7 +1346,6 @@ illustrates a later stage. Calibrated Sentinel-1D VV/VH thresholds
 and July 7 log-DN anchor quantiles are applied separately.
 
 \begin{table}[!htbp]\centering\small
-\caption{A3 scenario parameters and area checks on the expanded observation domain.}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Scenario & 4 July VV/VH (dB) & 7 July quantile & New (km$^2$) & Net (km$^2$) \\
@@ -1363,6 +1355,7 @@ Central & $-17/-24$ & 0.65 & 24.38 & 21.43 \\
 Broad   & $-15/-22$ & 0.80 & 57.67 & 55.38 \\
 \bottomrule
 \end{tabular}
+\caption{Expanded radar scenarios}
 \end{table}
 
 The 429.32~km$^2$ window has 163.01~km$^2$ of common support.
@@ -1400,8 +1393,6 @@ stress closes eligible non-bridge segments with at least 35\%
 unknown samples. These rules specify the tested networks.
 
 \begin{table}[!htbp]\centering\small
-\caption{Expanded original-entrance replay with 500 stocked rations.
-Values are ration equivalents.}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Scenario & Delivered & Delivered to top ten & All-grid shortfall \\
@@ -1411,6 +1402,7 @@ Central & 216.71 & 216.00 & 4,105.04 \\
 Broad   & 216.00 & 147.11 & 12,945.99 \\
 \bottomrule
 \end{tabular}
+\caption{Expanded dispatch with original entrance stocks}
 \end{table}
 
 The stock-release and site-failure comparisons in Appendices~\ref{app:a5-dispatch-stress}
@@ -1429,7 +1421,6 @@ inventory. The named controls specify which parts of the calculation
 stay fixed as the input changes.
 
 \begin{table}[!htbp]\centering\small
-\caption{Sensitivity controls, outcome measures and recorded effects.}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}p{.13\linewidth}p{.27\linewidth}p{.23\linewidth}p{.29\linewidth}@{}}
 \toprule
@@ -1448,6 +1439,7 @@ Trapped shares of 25\%, 50\%, 75\% and 100\% & 500 rations and recorded road rul
 At 150 rations and 25\% loss, 38 rations are trapped and broad top-ten coverage is 10.04\%. \\
 \bottomrule
 \end{tabular}
+\caption{Sensitivity test design and outcomes}
 \end{table}
 
 \subsection{Reading the road-reopening comparison}
@@ -1462,8 +1454,6 @@ scenarios and A/B availability states. The separate partial-release
 audit is in \path{runs/a5_expanded_partial_c_v1/}.
 
 \begin{table}[H]\centering\small
-\caption{Central A-cut comparison of five and seven restored links.
-Demand and delivery are measured in ration equivalents.}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Road set & Stock at C & Reachable demand & Delivered & Top-ten coverage \\
@@ -1474,6 +1464,7 @@ Five links & 67 & 2,323.70 & 284.00 & 14.47\% \\
 Seven links & 67 & 2,425.13 & 284.00 & 14.47\% \\
 \bottomrule
 \end{tabular}
+\caption{Five- and seven-link reopening}
 \end{table}
 
 \clearpage
@@ -1491,15 +1482,13 @@ the maximum shortfall and minimum top-ten coverage over those cases.
 The plan first matches or exceeds the 250/250 fallback on both
 criteria when 67 rations are releasable at C. This threshold describes
 the single-hub-failure tests, with advance receipt and onward routes
-as specified in the replay.
+as specified in the replay. The dashed lines mark the 250/250 fallback,
+and the vertical line marks the 67-ration threshold.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/sensitivity_diagnostics.pdf}
-\caption{Sensitivity diagnostics from the frozen results.
-A shows the loss in correlation after removing each indicator.
-B shows two worst-case measures for each release quantity at C.
-Dashed lines show the 250/250 fallback, and the vertical line marks 67.}
+\caption{Indicator and stock-release sensitivity}
 \label{fig:sensitivity-diagnostics}
 \end{figure}
 
@@ -1512,13 +1501,12 @@ The mean paired change in absolute tile error is
 $-0.01057$~km$^2$, with median $-0.00146$~km$^2$.
 The middle half lies between $-0.01573$ and $0.00553$~km$^2$.
 Figure~\ref{fig:sensitivity-paired-boxes} separates the marginal
-error distributions from the changes on the same tiles.
+error distributions from the changes on the same tiles. Boxes span the
+interquartile range, with $1.5\,\mathrm{IQR}$ whiskers and visible outliers.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/sensitivity_paired_boxes.pdf}
-\caption{Absolute area errors and paired changes on the 164 attachment
-holdout tiles. Boxes span the interquartile range. Whiskers use the
-$1.5\,\mathrm{IQR}$ rule. Points beyond them remain in the plot.}
+\caption{Paired area-error distributions}
 \label{fig:sensitivity-paired-boxes}
 \end{figure}
 
@@ -1528,13 +1516,12 @@ with seed 42, keeping the inputs and within-layer scores fixed.
 The rankings retain at least eight central top-ten grids in every draw.
 \textbf{43 of 50 draws retain at least nine}.
 This is a sensitivity check under the specified weight distribution
-(Figure~\ref{fig:sensitivity-monte-carlo}).
+(Figure~\ref{fig:sensitivity-monte-carlo}). The dashed line marks the
+median correlation.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/sensitivity_monte_carlo.pdf}
-\caption{Monte Carlo weight perturbation on the central flood map.
-Panel A gives the empirical cumulative distribution of rank correlation.
-The dashed line marks its median. Panel B counts top-ten overlap by draw.}
+\caption{Monte Carlo weight sensitivity}
 \label{fig:sensitivity-monte-carlo}
 \end{figure}
 
@@ -1544,12 +1531,11 @@ Figure~\ref{fig:sensitivity-rank-stability} follows every grid that
 appears in at least one scenario's top ten. The overlap totals
 summarize shortlist retention. The individual ranks identify
 which grids move and which enter or leave as flood extent changes.
+Rows follow the central ranking, with entrants listed below.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/sensitivity_rank_stability.pdf}
-\caption{Top-ten membership and rank under strict, central and broad
-flood scenarios. Rows follow the central ranking, then add grids that
-enter under the strict or broad mask.}
+\caption{Top-ten grid stability}
 \label{fig:sensitivity-rank-stability}
 \end{figure}
 
@@ -1566,9 +1552,7 @@ top-ten coverage from \textbf{5.70\% to 8.61\%} and adds
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/sensitivity_pareto.pdf}
-\caption{Conditional Pareto frontier across the evaluated prepositioning
-quantities with 50\% of the eastern batch trapped. The fallback has no
-eastern batch. Markers denote the evaluated choices.}
+\caption{Pareto frontier at 50\% stock loss}
 \label{fig:sensitivity-pareto}
 \end{figure}
 

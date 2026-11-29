@@ -250,14 +250,14 @@ def dispatch_row(ax, y, case, stock, used, result):
             if site == "west_ingress" and kind == "Sent" and stock[site]-used[site] > 1e-6:
                 level -= .026
             ax.annotate("",xy=(.54,target_y),xytext=(.329,level),
-                        arrowprops=dict(arrowstyle="->",color=color,lw=.85,shrinkA=0,shrinkB=0))
+                        arrowprops=dict(arrowstyle="-|>",color=color,lw=.95,shrinkA=0,shrinkB=0))
             # Keep the route line continuous and put each quantity beside it.
             offset = -.015 if site == "southeast_ingress" else .015
             ax.text(.424,(level+target_y)/2+offset,f"{portion:,.2f}",size=7.1,
                     color=color,va="top" if offset < 0 else "bottom",ha="center")
 
     ax.text(.745,y+.025,f"{result['top10_delivered']:,.2f}",size=8.3,color=SEND,weight="bold",va="center")
-    ax.text(.745,y-.038,f"{result['top10_coverage']:.1%} of need",size=7,color=MUTE,va="center")
+    ax.text(.745,y-.038,f"{result['top10_coverage']:.1%} served",size=7,color=MUTE,va="center")
     ax.text(.983,y,f"{result['gap']:,.2f}",size=8.3,color="#974823",weight="bold",va="center",ha="right")
 
 
@@ -273,8 +273,8 @@ def dispatch_flow():
     ax = fig.add_axes([.012,.035,.976,.937])
     ax.set(xlim=(0,1),ylim=(0,1))
     ax.axis("off")
-    for x, label in ((.021,"Scenario"),(.145,"Entrance stock"),(.548,"Stock outcome"),
-                     (.745,"To top ten"),(.865,"All-grid gap")):
+    for x, label in ((.021,"Scenario"),(.145,"Entrance stock"),(.548,"Dispatch status"),
+                     (.745,"Top ten"),(.865,"Shortfall")):
         ax.text(x,.955,label,size=7.6,color=MUTE,weight="bold",va="center")
     ax.hlines(.90,.015,.983,color="#cdd9df",lw=.7)
     for i, case in enumerate(("strict", "central", "broad")):
