@@ -55,6 +55,7 @@ def study_architecture():
     fig, ax = canvas(146.4/25.4, 3.65, (0, 12, 0, 7.62))
     xs, widths = (.05, 3.95, 8.62), (3.36, 4.10, 3.33)
     colors = (BLUE, PURPLE, TEAL)
+    header_fills = ("#e9f2f8", "#f0ebf4", "#e5f2ed")
     top, bottom = 3.75, .64
     for x, w, color, title in zip(xs, widths, colors, (
             "Tile-scale evidence", "Event reconstruction", "Rescue planning"), strict=True):
@@ -64,7 +65,7 @@ def study_architecture():
     def module(col, y, h, title):
         x, w, color = xs[col], widths[col], colors[col]
         box(ax, x, y, w, h, "#bfcdd2", "white", lw=.65)
-        ax.hlines(y+h-.05, x+.08, x+w-.08, color=color, lw=1.65)
+        box(ax, x+.065, y+h-.60, w-.13, .54, "none", header_fills[col], lw=0)
         ax.text(x+.15, y+h-.36, title, color=color, fontsize=9, weight="bold", va="center")
 
     def metric(col, y, label, detail):
@@ -85,7 +86,9 @@ def study_architecture():
 
     module(0, bottom, 2.91, "A2  Flood fusion")
     control, pretrained = paired_error_arrays()
-    paired = ax.inset_axes((.31, 1.62, 2.82, 1.27), transform=ax.transData)
+    paired = ax.inset_axes((.31, 1.82, 2.82, .90), transform=ax.transData)
+    ax.text(.31, 2.76, "Pretrained error", fontsize=7.3, color=MUTE)
+    ax.text(3.15, 1.57, "Attachment-only error", fontsize=7.3, color=MUTE, ha="right")
     limit = 1.04 * max(control.max(), pretrained.max())
     paired.plot([0, limit], [0, limit], ls="--", color=MUTE, lw=.7)
     for mask, color in ((pretrained < control, TEAL), (pretrained > control, ORANGE)):
@@ -130,7 +133,7 @@ def study_architecture():
     used = dict(zip(stocks, plan["scenarios"]["broad"]["used_stock_by_site"], strict=True))
     amounts = (stocks["west_ingress"]-used["west_ingress"], used["southeast_ingress"])
     for y, label, count, color in zip((2.58, 1.93), labels, amounts, ("#a1adb8", TEAL), strict=True):
-        ax.text(8.78,y+.23,label,size=8,color=INK)
+        ax.text(8.78,y+.17,label,size=8,color=INK)
         ax.barh(y,2.13*count/284,left=8.79,height=.23,color=color)
         ax.text(8.85+2.13*count/284,y,f"{count:.0f}",size=8,va="center",color=INK)
     metric(2, bottom, "284 held · 216 sent", "Broad case, 500 rations")
@@ -232,7 +235,32 @@ def area_comparison():
     save(fig, "a3_area_revised.pdf")
 
 
+def grade_distribution():
+    """Show Grade IV prevalence over the common set of eligible grids."""
+    audit = json.loads((ROOT/"runs/q4_team_13_v1/handoff_audit.json").read_bytes())
+    total = audit["q4_eligible"]
+    assert total == 174
+    fig, ax = canvas(146.4/25.4, 1.24, (0, 12, 0, 2.50))
+    positions = np.arange(total)
+    for i, case in enumerate(("strict", "central", "broad")):
+        x = .08 + 4*i
+        row = audit["scenario_replay"][case]
+        count = row["grade_counts"][3]
+        box(ax, x, .37, 3.78, 2.05, "#bfcdd2", "white", lw=.6)
+        ax.text(x+.16, 2.20, case.title(), fontsize=8, weight="bold", color=PURPLE, va="center")
+        ax.text(x+3.58, 2.18, f"{count}", fontsize=9, weight="bold", color=PURPLE, ha="right", va="center")
+        ax.text(x+3.58, 1.91, f"{count/total:.1%}", fontsize=7.2, color=MUTE, ha="right", va="center")
+        ax.scatter(x+.20+.198*(positions%18), 1.66-.126*(positions//18),
+                   c=np.where(positions<count, PURPLE, "#cad8df"), s=4.5, linewidths=0)
+    for x, color, label in ((.11, PURPLE, "Grade IV"), (2.60, "#cad8df", "Other eligible grids")):
+        ax.scatter(x, .12, c=color, s=12, linewidths=0)
+        ax.text(x+.14, .12, label, fontsize=7.2, color=MUTE, va="center")
+    ax.text(11.78, .12, "Each dot is one eligible grid", fontsize=7.2, color=MUTE, va="center", ha="right")
+    save(fig, "q4_grade_revised.pdf")
+
+
 if __name__ == "__main__":
     study_architecture()
     p1_network()
     area_comparison()
+    grade_distribution()

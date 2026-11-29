@@ -224,3 +224,5 @@ retains its source pixels. The reference-link and source checks are in
 [REFERENCE_AUDIT.md](REFERENCE_AUDIT.md).
 
 Run `python src/quality_checks/plot_sensitivity_comparison.py` to render the model-evaluation and appendix sensitivity panels from the frozen Q4 rankings, road reopening cases and partial stock release records. The script verifies the printed road comparison and the 67-ration threshold.
+
+The Grade IV dot grids, stock-disposition arrows, and direct road-comparison labels incorporate layout ideas from the team's revised figure proof. The panels are regenerated from the same archived results with the paper's plotting scripts.

@@ -13,8 +13,7 @@ import rasterio
 from matplotlib.collections import LineCollection
 from matplotlib.colors import ListedColormap
 from matplotlib.lines import Line2D
-from matplotlib.path import Path as DrawPath
-from matplotlib.patches import Patch, PathPatch, Rectangle
+from matplotlib.patches import Patch, Rectangle
 
 from rasterio.features import rasterize
 from shapely.geometry import box
@@ -34,7 +33,6 @@ ROAD = "#788b95"
 WET = "#ae582e"
 PRIORITY = "#755682"
 SEND = "#106d65"
-HELD = "#a1adb8"
 
 
 def csv_rows(path):
@@ -204,14 +202,6 @@ def exposure_map():
     plt.close(fig)
 
 
-def ribbon(ax, x0, x1, y0, y1, width, color):
-    dx = (x1 - x0) * .48
-    vertices = [(x0, y0), (x0+dx, y0), (x1-dx, y1), (x1, y1),
-                (x1, y1+width), (x1-dx, y1+width), (x0+dx, y0+width), (x0, y0+width), (x0, y0)]
-    codes = [DrawPath.MOVETO, *[DrawPath.CURVE4]*3, DrawPath.LINETO, *[DrawPath.CURVE4]*3, DrawPath.CLOSEPOLY]
-    ax.add_patch(PathPatch(DrawPath(vertices, codes), fc=color, ec="white", lw=.6))
-
-
 def audit_dispatch(rows, ranks, stock, result):
     by_id = {row["unit_id"]: (float(row["supported_demand"]), float(row["delivered"])) for row in rows}
     assert len(by_id) == len(rows)
@@ -233,48 +223,42 @@ def audit_dispatch(rows, ranks, stock, result):
     return used
 
 
-def scenario_panel(ax, case, stock, used, result):
-    ax.set(xlim=(0, 1), ylim=(0, 1))
-    ax.axis("off")
-    ax.add_patch(Rectangle((0, 0), 1, 1, ec="#d5dfe2", fc="#f9fbfc", lw=.8))
-    ax.text(.06, .935, case.title(), color=INK, fontsize=14, fontweight="bold", va="center")
-    ax.text(.18, .851, "STOCK", color=MUTE, fontsize=10.2, weight="bold", ha="center")
-    ax.text(.94, .851, "DISPATCH", color=MUTE, fontsize=10.2, weight="bold", ha="right")
+def dispatch_row(ax, y, case, stock, used, result):
+    """Connect each site's sent and held amounts to the scenario totals."""
+    if case != "central":
+        ax.add_patch(Rectangle((.006,y-.107),.989,.222,fc="#f2f7f8",ec="none"))
+    ax.text(.021,y,case.title(),size=8.5,weight="bold",color=INK,va="center")
+    used_total = sum(used.values())
+    held_total = sum(stock.values()) - used_total
+    dest = {"Held": (y+.048, MUTE, held_total, "#e5edf0"),
+            "Sent": (y-.048, SEND, used_total, "#e5f2ed")}
+    for label, (level, color, amount, fill) in dest.items():
+        ax.add_patch(Rectangle((.546,level-.036),.169,.072,fc=fill,ec="none"))
+        ax.text(.554,level,label,size=7.4,color=color,weight="bold",va="center")
+        ax.text(.706,level,f"{amount:,.2f}",size=7.4,color=color,weight="bold",va="center",ha="right")
 
-    x0, x1, scale = .14, .84, .00052
-    for site, label, text_y, bottom in (
-        ("west_ingress", "West", .783, .621),
-        ("southeast_ingress", "Southeast", .595, .468),
+    for site, label, source_y in (
+        ("west_ingress", "West", y+.048), ("southeast_ingress", "Southeast", y-.048)
     ):
-        total = stock[site]
-        sent = used[site]
-        held = max(0, total - sent)
-        ax.text(.06, text_y, f"{label}  ·  {total:d}", color=INK, fontsize=11, va="center", weight="bold")
-        ax.add_patch(Rectangle((x0-.02, bottom), .02, total*scale, fc=INK))
-        for portion, offset, shift, color in ((sent, 0, -.014, SEND), (held, sent, .010, HELD)):
-            if portion > 1e-6:
-                start = bottom + offset * scale
-                finish = start + shift
-                ribbon(ax, x0, x1, start, finish, portion*scale, color)
-                ax.add_patch(Rectangle((x1, finish), .022, portion*scale, fc=color))
+        ax.text(.145,source_y,f"{label} · {stock[site]}",size=7.7,color=INK,va="center",weight="bold")
+        for kind, portion in (("Held", stock[site]-used[site]),("Sent", used[site])):
+            if portion < .005:
+                continue
+            target_y, color, _, _ = dest[kind]
+            level = source_y
+            if site == "west_ingress" and kind == "Sent" and stock[site]-used[site] > 1e-6:
+                level -= .026
+            ax.annotate("",xy=(.54,target_y),xytext=(.329,level),
+                        arrowprops=dict(arrowstyle="->",color=color,lw=.85,shrinkA=0,shrinkB=0))
+            label_y = (level+target_y)/2
+            if site == "west_ingress" and kind == "Sent" and stock[site]-used[site] >= .005:
+                label_y += .014
+            ax.text(.424,label_y,f"{portion:,.2f}",size=7.1,color=color,va="center",ha="center",
+                    bbox=dict(fc="#f2f7f8" if case != "central" else "white",ec="none",pad=.75))
 
-    ax.hlines([.418, .238], .06, .94, color="#d9e3e6", lw=.75)
-    headers = (("Entrance", .06, "left"), ("Sent", .64, "right"), ("Held", .94, "right"))
-    for label, x, align in headers:
-        ax.text(x, .385, label, fontsize=10.8, color=MUTE, ha=align, va="center", weight="bold")
-    for site, label, y in (("west_ingress", "West", .329), ("southeast_ingress", "Southeast", .275)):
-        ax.text(.06, y, label, fontsize=11, color=INK, va="center")
-        ax.text(.64, y, f"{used[site]:,.2f}", fontsize=11, color=INK, ha="right", va="center")
-        ax.text(.94, y, f"{max(0, stock[site]-used[site]):,.2f}", fontsize=11, color=INK, ha="right", va="center")
-
-    ax.text(.06, .175, "To top ten", color=INK, fontsize=10.4, va="center")
-    ax.text(.94, .175, f"{result['top10_delivered']:,.2f}", color=SEND, fontsize=12, va="center",
-            ha="right", weight="bold")
-    ax.text(.94, .129, f"{result['top10_coverage']:.1%} of their demand",
-            color=MUTE, fontsize=10.2, ha="right", va="center")
-    ax.text(.06, .065, "All-grid gap", color=INK, fontsize=10.4, va="center")
-    ax.text(.94, .065, f"{result['gap']:,.2f}", color="#974823", fontsize=12, va="center",
-            ha="right", weight="bold")
+    ax.text(.745,y+.025,f"{result['top10_delivered']:,.2f}",size=8.3,color=SEND,weight="bold",va="center")
+    ax.text(.745,y-.038,f"{result['top10_coverage']:.1%} of need",size=7,color=MUTE,va="center")
+    ax.text(.983,y,f"{result['gap']:,.2f}",size=8.3,color="#974823",weight="bold",va="center",ha="right")
 
 
 def dispatch_flow():
@@ -285,7 +269,14 @@ def dispatch_flow():
     assert stock == {"west_ingress": 284, "southeast_ingress": 216, "north_ingress": 0}
     deliveries = csv_rows(run / "dispatch_by_grid.csv")
     priorities = csv_rows(REGION / "a4_grids_1000m.csv")
-    fig = plt.figure(figsize=(9.2, 4.15), facecolor="white")
+    fig = plt.figure(figsize=(146.4/25.4, 2.20), facecolor="white")
+    ax = fig.add_axes([.012,.035,.976,.937])
+    ax.set(xlim=(0,1),ylim=(0,1))
+    ax.axis("off")
+    for x, label in ((.021,"Scenario"),(.145,"Entrance stock"),(.548,"Stock outcome"),
+                     (.745,"To top ten"),(.865,"All-grid gap")):
+        ax.text(x,.955,label,size=7.6,color=MUTE,weight="bold",va="center")
+    ax.hlines(.90,.015,.983,color="#cdd9df",lw=.7)
     for i, case in enumerate(("strict", "central", "broad")):
         result = plan["scenarios"][case]
         rows = [row for row in deliveries
@@ -293,16 +284,12 @@ def dispatch_flow():
         ranks = {row["unit_id"]: int(row["priority_rank"]) for row in priorities
                  if row["scenario"] == case and row["priority_rank"]}
         used = audit_dispatch(rows, ranks, stock, result)
-        ax = fig.add_axes([.015 + .329*i, .115, .312, .84])
-        scenario_panel(ax, case, stock, used, result)
+        dispatch_row(ax, .754-.249*i, case, stock, used, result)
         print(f"A5 {case}: {result['delivered']:.4f} sent, {result['top10_delivered']:.4f} to top ten, "
               f"{result['gap']:.4f} gap")
 
-    fig.legend(handles=[Patch(fc=SEND, label="Sent"), Patch(fc=HELD, label="Held at entrance")],
-               loc="center left", bbox_to_anchor=(.014, .054), ncol=2, frameon=False,
-               fontsize=11, handlelength=1.6)
-    fig.text(.96, .054, "500 rations stocked  ·  North: 0 stocked",
-             ha="right", va="center", color=MUTE, fontsize=11)
+    ax.text(.02,.047,"Ration equivalents · 500 stocked · North entrance: 0",
+            size=7.3,color=MUTE,va="center")
     fig.savefig(FIGURES / "a5_stock_dispatch_flow.png", dpi=300, facecolor="white")
     fig.savefig(FIGURES / "a5_stock_dispatch_flow.pdf", facecolor="white",
                 metadata={"CreationDate": None, "ModDate": None})

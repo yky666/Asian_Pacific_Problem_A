@@ -77,7 +77,12 @@ def main_comparison(audit, stats):
         road.hlines(y,a,b,color="#abbec5",lw=1.2)
         road.scatter(a,y,s=22,fc="white",ec=PURPLE,lw=1.1,zorder=3)
         road.scatter(b,y,s=22,color=TEAL,zorder=3)
-    road.set(xlim=(-.65,16.0), xticks=[0,4,8,12,16], yticks=range(4),
+        if a > 0:
+            road.text(a-.22,y-.25,f"{a:.2f}",ha="right",va="center",fontsize=6.8,color=PURPLE)
+        else:
+            road.text(a,y-.25,"0.00",ha="center",va="center",fontsize=6.8,color=PURPLE)
+        road.text(b+.20,y-.25,f"{b:.2f}",ha="left",va="center",fontsize=6.8,color=TEAL)
+    road.set(xlim=(-.65,17.25), xticks=[0,4,8,12,16], yticks=range(4),
              yticklabels=["Closed","X474 only","Five links","Seven links"],
              ylim=(3.55,-.55), xlabel="Central top-ten coverage (%)")
     style(road,"x")
