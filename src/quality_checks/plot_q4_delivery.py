@@ -25,7 +25,8 @@ def maps(ranked,seen):
     main=fig.add_subplot(layout[0,0])
     inset=fig.add_subplot(layout[0,1])
     tiers={r["unit_id"]:int(r["G13"]) for r in ranked}
-    top={r["unit_id"]:i for i,r in enumerate(ranked[:10],1)}
+    ranks={r["unit_id"]:i for i,r in enumerate(ranked,1)}
+    target_x,target_y=cell(next(r for r in ranked if r["unit_id"]==TARGET))
     with rasterio.open(ROOT/"runs/a3_hengzhou_expanded_v1/expanded_masks.tif") as ds:
         mask=ds.read(ds.descriptions.index("central_new")+1,out_shape=(ds.height//3,ds.width//3))
         ext=np.array(plotting_extent(ds))/1000
@@ -40,7 +41,7 @@ def maps(ranked,seen):
                                    ec="white",lw=.38,zorder=1))
         ax.imshow(background,extent=ext,cmap=ListedColormap(["#2b75a4"]),alpha=.65,
                   interpolation="nearest",zorder=2)
-        ax.add_patch(Rectangle((331,2533),1,1,fc="none",ec="#432655",lw=1.65,zorder=4))
+        ax.add_patch(Rectangle((target_x,target_y),1,1,fc="none",ec="#432655",lw=1.65,zorder=4))
         ax.set_aspect("equal")
         ax.tick_params(length=3,color="#a1aaaa",labelcolor=MUTE,labelsize=8)
         ax.spines[:].set_color("#bcc5c4")
@@ -50,20 +51,21 @@ def maps(ranked,seen):
     main.add_patch(Rectangle((328.8,2531.6),5.15,4.6,fill=False,ec=INK,lw=.95,ls="--",zorder=5))
     main.set_title("A  Severity by 1 km grid",loc="left",fontweight="bold")
     inset.set(xlim=(328.8,334),ylim=(2531.6,2536.2),xticks=[329,331,333],yticks=[2532,2534,2536])
-    inset.set_title("B  Eastern priority cluster",loc="left",fontweight="bold")
+    inset.set_title("B  Eastern cluster: Q4 ranks",loc="left",fontweight="bold")
     for row in ranked:
         uid=row["unit_id"]
-        if uid in top or uid==TARGET:
+        if ranks[uid]<=10 or uid==TARGET:
             x,y=cell(row)
-            inset.text(x+.5,y+.51,str(top.get(uid,"14")),ha="center",va="center",zorder=6,fontsize=9,
+            inset.text(x+.5,y+.51,str(ranks[uid]),ha="center",va="center",zorder=6,fontsize=9,
                        color="white",fontweight="bold",
                        bbox=dict(boxstyle="round,pad=.19",fc="#432655" if uid==TARGET else INK,ec="white",lw=.55))
     legend=fig.add_subplot(layout[1,:])
     legend.axis("off")
     legend.legend(handles=[*(Patch(fc=c,label=f"Grade {n}") for n,c in zip(("I","II","III","IV"),GRADES)),
-                          Patch(fc="#ececeb",label="Below support threshold"),
+                          Patch(fc="#ececeb",label="Observed below 30%"),
+                          Patch(fc="white",ec="#9da6a8",label="No valid observation"),
                           Patch(fc="#2b75a4",label="New inundation"),
-                          Patch(fc="none",ec="#432655",label="Fixed A5 audit grid")],
+                          Patch(fc="none",ec="#432655",label=f"Rank {ranks[TARGET]} / A5 audit cell")],
                  loc="center",ncol=4,fontsize=8,frameon=False)
     fig.savefig(ROOT/"paper/figures/q4_severity_atlas.png",dpi=260,facecolor="white")
 

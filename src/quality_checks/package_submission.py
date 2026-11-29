@@ -166,6 +166,23 @@ def build(root, output, disclosure):
     paths.update(Path("runs/a5_uav_inputs_v1")/name for name in ("worldcover_10m.tif","worldcover_source.json"))
     paths.add(Path("docs/source_notes/a5_grid6_uav_2026-11-29.md"))
     paths.update(p.relative_to(root) for p in (root/"runs/q4_team_13_v1").iterdir() if p.is_file())
+    # Detailed figures retained with their result tables after print consolidation.
+    paths.update(Path(name) for name in (
+        'paper/figures/a3_scope_change.png',
+        'paper/figures/a4_priority_road_details.png',
+        'paper/figures/a5_adaptive_c.png',
+        'paper/figures/a5_backup_feeder_routes.png',
+        'paper/figures/a5_backup_hub_routes.png',
+        'paper/figures/a5_dry_handoff.png',
+        'paper/figures/a5_expanded_access_stress.png',
+        'paper/figures/a5_extra_segments.png',
+        'paper/figures/a5_grid6_boat.png',
+        'paper/figures/a5_grid6_floor.png',
+        'paper/figures/a5_partial_c.png',
+        'paper/figures/a5_road_restoration.png',
+        'paper/figures/a5_single_backup_stress.png',
+        'paper/figures/a5_x474_c_sweep.png',
+    ))
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"

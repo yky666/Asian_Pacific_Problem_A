@@ -1,6 +1,7 @@
 \documentclass{apmcmthesis}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{url}
 \setlength{\textfloatsep}{9pt plus 5pt minus 3pt}
 \setlength{\floatsep}{8pt plus 4pt minus 2pt}
@@ -23,28 +24,59 @@
 \pagestyle{frontmatterstyle}
 \begin{abstract}
 \begin{center}
-\textbf{Flood Mapping, Exposure Assessment, and Emergency Supply Planning in Hengzhou}
+{\large\bfseries Flood Mapping and Emergency Supply Planning in Hengzhou}
 \end{center}
-Flood extent determines which communities enter an emergency supply plan
-and which routes remain available. We link \textbf{area-calibrated evaluation of
-flood maps} to \textbf{scenario-based exposure assessment} and \textbf{ration allocation}.
-On \textbf{164 spatially separated held-out tiles}, our \textbf{five-channel CNN}
-achieves IoU \textbf{0.534} and per-tile area MAE \textbf{0.064~km\boldmath$^2$}.
-With optical band 4 zeroed, CNN MAE is 0.0733~km$^2$. The RGB+SAR
-random forest benchmark yields 0.123~km$^2$. In the matched
-\textbf{dual-stream P1 experiment}, public pretraining reduces MAE from
-0.0729 to 0.0623~km$^2$ and increases historical-water proxy false alarms.
-The radar consensus covers \textbf{52.43~km\boldmath$^2$} of the Liulan box
-and \textbf{163.01~km\boldmath$^2$} after expansion. Under the same
-\textbf{500-ration} entrance stock, the broad-case shortfall rises
-from \textbf{2,491.99 to 12,945.99 rations}. The top-ten priorities
-also change as the footprint widens. The thirteen-indicator assessment
-retains 174 adequately observed grids, and scenario uncertainty moves
-more top-ten positions than the tested changes to layer weights. The
-core prepositioning comparison
-shows how additional isolated grids can receive stock when access
-and local delivery are confirmed.
-\keywords{Flood mapping\quad Disaster assessment\quad Emergency supply distribution}
+We trace how uncertainty in flood mapping changes exposure estimates,
+priority grids, and the delivery of emergency supplies after the
+July 2026 Hengzhou flood. The five analyses use explicit spatial
+support and carry scenario differences into the planning decision.
+
+\smallskip
+\noindent\textbf{Problem 1 --- Mapping new inundation.}
+A five-channel convolutional network combines pre-event optical imagery
+and post-event SAR. Evaluation on 164 spatially separated attachment
+tiles gives IoU \textbf{0.534} and per-tile area MAE
+\textbf{0.064 km$^2$}, compared with \textbf{0.123 km$^2$} for the
+RGB+SAR random forest. A matched channel ablation measures the
+contribution of the fourth optical channel.
+
+\smallskip
+\noindent\textbf{Problem 2 --- Fusion and flood intensity.}
+A dual-stream model incorporates pre-event water evidence, and
+validation-based thresholds translate inundation fractions into four
+intensity tiers. In a matched 164-tile evaluation, public-data
+pretraining reduces area MAE from \textbf{0.0729 to 0.0623 km$^2$}.
+The historical-water proxy records more false alarms in the pretrained
+model, revealing a trade-off relevant to transfer.
+
+\smallskip
+\noindent\textbf{Problem 3 --- Hengzhou flood extent.}
+The frozen fusion model provides a transfer comparison. Two 7 July
+radar scenes and a 4 July water estimate provide the strict, central
+and broad planning masks. On \textbf{163.01 km$^2$} of expanded common
+support, they estimate new inundation of \textbf{12.64, 24.38 and
+57.67 km$^2$}, respectively. Areas without common support remain unknown.
+
+\smallskip
+\noindent\textbf{Problem 4 --- Spatial disaster severity.}
+Thirteen hazard, exposure and response indicators rank 174 eligible
+1 km grids. The central map assigns \textbf{44, 43, 43 and 44} cells
+to grades I--IV. The strict and broad masks retain eight and seven
+of the central top ten. A $\pm20\%$ change to one layer weight at a time
+preserves rank correlation of at least \textbf{0.9976}, so the flood
+footprint has the larger effect on the shortlist.
+
+\smallskip
+\noindent\textbf{Problem 5 --- Emergency supply allocation.}
+With \textbf{500 ration equivalents}, we allocate fixed stocks over
+scenario-specific routes and prioritize worst-case coverage. In the
+expanded broad scenario, relocating stock away from an isolated
+entrance cuts the worst gap by \textbf{284 rations}. Holding a
+150-ration batch at the eastern candidate raises broad top-ten
+coverage from \textbf{5.70\% to 11.51\%} when receipt and onward
+access are confirmed. An explicit fallback accounts for unreceived
+and trapped stock.
+\keywords{Flood mapping\quad Spatial validation\quad Disaster severity\quad Robust allocation}
 \end{abstract}
 
 \clearpage
@@ -472,15 +504,6 @@ original box. Gray indicates unknown flood status.}
 \label{fig:a3-wider}
 \end{figure}
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.96\linewidth]{figures/a3_scope_change.png}
-\caption{Water change before and after expanding the assessment area.
-Dark bars show the original box; added lengths show the surrounding
-common-support area. End labels report the full expanded estimates.}
-\label{fig:a3-scope-change}
-\end{figure}
-
 \section{Problem 4: Spatial Disaster Assessment}
 \subsection{Grid support and thirteen indicators}
 The assessment uses a 1 km UTM 49N grid across the expanded
@@ -546,7 +569,7 @@ report recorded more than 1,700 beds [22]. These observations
 describe different quantities and reporting times.
 
 \subsection{Graded results and robustness}
-Central DSI ranges from 0.043 to 0.829, with a median of 0.221.
+Central DSI ranges from 0.043 to 0.829, with median 0.221.
 Quartile breaks of 0.152, 0.221 and 0.328 assign
 44, 43, 43 and 44 grids to grades I--IV. The highest-ranked grid
 is \texttt{333\_2533}, with DSI 0.829 and 225 estimated exposed
@@ -594,7 +617,7 @@ Table~\ref{tab:q4-a5-interface} gives the exposure and ranking
 crosswalk. The central DSI rank is 14 (DSI 0.606, grade IV).
 The new central rank 6 belongs to \texttt{329\_2534}.
 
-\begin{table}[!htbp]\centering\small
+\begin{table}[H]\centering\small
 \caption{Fixed-grid crosswalk for \texttt{331\_2533}. Q4 population
 is exposure. A5 demand uses one ration per supported exposed person.}
 \label{tab:q4-a5-interface}
@@ -636,7 +659,7 @@ route condition is $h_i\le800$ m and
 $T^{(k)}_{ji}+60h_i/8000\le45$ min.
 Demand is $d_i^{(k)}=\sum_m p_m |P_m\cap G_i\cap N_k|/|P_m|$ over
 supported cells, with one ration per estimated exposed person.
-The priority objective uses the fixed dispatch ranks in
+The priority objective uses the archived three-indicator dispatch ranks in
 Table~\ref{tab:q4-a5-interface} and Appendix~\ref{app:dispatch-map}.
 
 With a fixed physical stock $s_j$ at site $j$, unavailable quantity
@@ -989,610 +1012,130 @@ Scene classification layer accessed via Element 84 Earth Search,
 \normalsize
 \clearpage
 \appendix
-\section{Software and Reproduction Materials}
-The A1 CNN uses PyTorch with CUDA and the RF uses scikit-learn.
-SNAP 14 and Rasterio handle radar and geospatial processing. The
-allocation uses SciPy. The reproduction package includes the split
-and prediction records, raster masks, result tables, code and numerical
-audit. OpenAI Codex [9] assisted with engineering, numerical checks,
-figures and drafting in Sections II--VI. The AI use statement describes
-these contributions.
-\clearpage
-\section{Assessment Support and Archived Dispatch Maps}
+\section{Reproduction and Archived Dispatch Maps}
 \label{app:dispatch-map}
-The team coverage figure shows why the area and population fractions
-retained differ. The following route overlays use the archived
-dispatch priority, which scales and caps flood fraction, exposed
-population and road overlap by 0.30, 100 persons and 500 m before
-applying weights $(0.40,0.45,0.15)$.
-\begin{figure}[!htbp]\centering
-\includegraphics[width=\linewidth]{../runs/q4_team_13_v1/domain.png}
-\caption{Team Q4 domain audit. The 30\% coverage rule defines the
-174 assessed grids. Unassessed areas remain visible.}
-\end{figure}
+The archive contains split manifests, raster masks, code, numerical
+outputs, and source hashes. PyTorch with CUDA and scikit-learn support
+A1, SNAP 14 and Rasterio process the geospatial inputs, and SciPy
+solves dispatch. OpenAI Codex [9] assisted with engineering, numerical
+checks, figures and drafting. The separate AI-use statement records
+these contributions.
 
-\begin{table}[htbp]
-\centering\small
-\caption{Scenario handoff from A3 new inundation to A4 exposure and
-A5 allocation. Five hundred ration equivalents are held at the original entrances.
-The school reported 156 evacuees received on 7 July [14], a reception
-count reported separately from modelled demand.}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-Scenario & New area & Demand & Road & Delivered & Shortfall & Top ten \\
- & km$^2$ & rations & km & rations & rations & coverage \\
-\midrule
-\inputtablerows scenario_chain_rows.tex
-\bottomrule
-\end{tabular}
-\end{table}
-\begin{figure}[!htbp]
-\centering
+The dispatch maps use the archived three-indicator priority. Flood
+fraction, exposed population and road overlap are scaled and capped
+at 0.30, 100 people and 500 m before weighting them by
+$(0.40,0.45,0.15)$. This scenario-specific rank feeds A5. The
+13-indicator DSI supplies the assessment in Section V.
+\begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{figures/a3_a4_rescue_overlay.png}
-\caption{New inundation, roads and rescue priorities on the same extent.
-Purple labels give the top-ten ranks. Orange marks potential road
-exposure. The travel model applies separate passability rules [8] [9].}
+\caption{New inundation, mapped roads and the archived dispatch
+priorities. Orange lines show modelled road overlap.
+Purple numbers are scenario-specific A5 ranks [8,9].}
 \label{fig:a3-a4-overlay}
 \end{figure}
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/a4_priority_road_details.png}
-\caption{Equal-scale details of windows D--F from Figure~\ref{fig:a3-a4-overlay}.
-Purple outlines mark selected grids. Orange shows modelled road overlap [8,9].
-X579 was under repair on 7 July [12]. The X474 police restriction dates to
-10 July [13].}
-\label{fig:a4-road-details}
-\end{figure}
-
-\clearpage
-\section{Fixed-Stock Backup Dispatch Comparisons}
+\section{Backup Dispatch and Verification}
 \label{app:a5-dispatch-stress}
-\paragraph{Southeast and eastern access stress.}
-We replay the expanded OD matrices for three flood scenarios, two road
-rules and four access states. A blocked entrance or failed eastern last
-mile removes its outgoing OD arcs while the committed stock stays at
-that site. We compare all 500 at the southeast entrance, 450 there
-with 25 each at the west and north entrances, and 350 there with 150
-already received at the eastern point. Two further runs hold all 50
-reserve rations at one original entrance. The 120 cases retain the
-same demand, travel limits and priority grids.
+Under joint southeast and eastern outages with unknown roads closed,
+the original reserve has zero broad top-ten coverage. Before the
+outage, allocating 250 rations to each of A and B gives 10.62\%
+broad top-ten coverage and reduces the worst gap from 13,161.98 to
+12,661.99 rations. The pair was selected from 715 dry-site pairs
+separated by at least 1 km.
+Baseline west feeders take 23.94 min to A and 23.33 min to B.
+Both hubs require advance receipt because the stressed network
+disconnects them from the west and north feeders within 45 minutes.
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.97\linewidth]{figures/a5_expanded_access_stress.png}
-\caption{Access stress with unknown-road closures. Cells show top-ten
-demand coverage (bold) and unmet ration equivalents (below). All plans
-hold 500 rations. SE denotes the southeast entrance.}
-\label{fig:expanded-access-stress}
-\end{figure}
+With either hub cut, a 250/250 split minimizes the tested worst gap
+among seven splits, at 12,911.99 rations. When A fails, B cannot
+reach a central top-ten grid even at the higher tested stock.
+Adding C in a 175/175/150 split restores 7.64\% central top-ten
+coverage in that failure and decreases the worst single-loss gap to
+12,853.59 (Figure~\ref{fig:third-hub-routes}). C's modeled west
+feeder takes 33.30 min before closures. Its candidate location is a
+road anchor. Dry storage, capacity and onward access require field
+verification.
 
-With the southeast entrance blocked and eastern routes intact,
-prepositioned stock delivers approximately 150 rations under both road
-rules. Under the unknown-road closures, top-ten coverage is 11.46\%,
-7.64\% and 5.81\% for the strict, central and broad scenarios, and the
-worst shortfall is 13,011.99 rations. If the east last mile also fails,
-all three plans have a broad shortfall of 13,161.98 and zero broad top-ten
-coverage under unknown-road closures. The split reserve delivers 26.36,
-1.08 and 0.89 ration equivalents with both sites blocked under the
-flooded-road rule, and 0.02, 0.71 and 0.00 when unknown routes are also
-closed. Neither single-entrance reserve improves broad coverage of the
-top ten under either road rule.
-
-If the southeast entrance fails before dispatch, verify independent
-onward access and stock receipt at the eastern point, then release
-accessible stock. If its last mile also fails, release the reserve
-onto verified routes, record residual demand by grid and request
-independent access or resupply for the unmet demand. Stock at a
-blocked site remains there in the 500-ration calculation.
-
-\paragraph{Independent backup hubs.}
-We remove the four road segments incident to the failed southeast and
-eastern sites from each directed graph, then retain the flooded-road
-and unknown-road closures. Candidate nodes lie at least 30~m from
-modeled water or missing coverage in all three scenarios and have at
-least one dry, observed local approach segment in each. They must
-also have a baseline feeder route from the west or north entrance
-within 45 minutes that avoids both failed nodes. Of 442 eligible
-nodes, 378 reach at least one top-ten grid in a stressed graph. We keep
-one representative per 1~km cell and compare 715 pairs separated by
-at least 1~km. The pair screen minimizes the worst attainable shortfall
-with 250 rations per hub, then maximizes minimum and mean attainable
-top-ten coverage. The allocation model replays the selected pair
-across all floods using the same 45-minute and 800~m limits.
-
-\begin{table}[!htbp]
-\centering
-\small
-\caption{Fixed 500-ration plans with both sites blocked and unknown-road
-closures. Cells show unmet ration equivalents and top-ten coverage.
-The broad scenario gives the maximum shortfall for each plan.}
-\label{tab:independent-hubs}
-\begin{tabular}{lrrr}
-\toprule
-Plan & Strict & Central & Broad\\
-\midrule
-SE 350 + east 150 & 2,068.03 / 0.00\% & 4,321.75 / 0.00\% & 13,161.98 / 0.00\%\\
-Hubs A/B, 250 each & 1,568.03 / 27.07\% & 3,821.75 / 12.74\% & 12,661.99 / 10.62\%\\
-East 150 + A/B, 175 each & 1,718.03 / 21.34\% & 3,971.75 / 8.92\% & 12,811.99 / 10.62\%\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/a5_backup_hub_routes.png}
-\caption{Dispatch routes for the two-hub split under both site outages
-and unknown-road closures. Numbered cells show served dispatch priority
-ranks. Dashed links are modeled final connectors.}
-\label{fig:independent-hub-routes}
-\end{figure}
-
-The selected hubs are 6.67~km apart. The split delivers about 500
-rations per scenario and serves four, one and two top-ten grids,
-respectively (Table~\ref{tab:independent-hubs}). In the broad flood,
-hub B serves rank~1 and hub A serves rank~6
-(Figure~\ref{fig:independent-hub-routes}). Both hubs have baseline
-feeder travel times below 24 minutes. Across the three stressed
-graphs neither can be resupplied from the west or north entrance
-within 45 minutes. Their 250-ration stock levels therefore assume
-advance receipt, verified storage and independent onward access.
-
-\paragraph{One backup hub fails.}
-Across seven splits from 150/350 through 350/150, 250/250
-minimizes the worst shortfall after either hub is cut: 12,911.99 ration
-equivalents. With A cut, top-ten coverage is 7.97\%, 0.00\% and
-4.92\% in the strict, central and broad floods. With B cut, coverage
-is 19.10\%, 12.74\% and 5.70\%. An unreceived batch stays at staging.
-A received batch stays at the isolated hub if outbound access fails.
-Before departure, verified feeder access and receiving capacity permit
-redirection. Capacity of 300 or 500 at the remaining hub reduces the
-worst shortfall to 12,861.99 or 12,661.99 respectively. In the central
-flood, B alone reaches none of the top ten even at 500 rations.
-Appendix~\ref{app:backup-stress} documents the routes and stock checks.
-
-\paragraph{A third hub for the central priority gap.}
-Appended route checks show that all ten priority targets disconnect
-from B when A fails under the stressed central graph. With 175/175/150
-rations at A/B/C, C restores 7.64\% coverage of central top-ten demand in
-that state. The largest single-hub shortfall falls from 12,911.99 to
-12,853.59 ration equivalents. See Appendix~\ref{app:third-hub}. An expanded dose sweep selects 134
-rations at C by worst gap conditional on receipt; the two-hub
-fallback protects against an unconfirmed or failed receipt
-(Appendix~\ref{app:c-dose}). Partial receipt gives a 67-ration release threshold for the 134-ration plan after one A/B failure.
-
-\clearpage
-\section{Single-Hub Failure and Feeder Audit}
-\label{app:backup-stress}
-In all 189 cases the southeast and eastern sites and the unknown-road
-edges remain closed. An unreceived batch is held at staging. An outbound
-cut removes three incident mapped segments at A or two at B. Capacity
-of 300 or 500 rations is an assumed limit in the early-redirection
-comparison. The 500-ration account always includes retained and trapped stock.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.98\linewidth]{figures/a5_single_backup_stress.png}
-\caption{Single-hub stress across seven stock splits. Panel A shows the
-largest shortfall in the post-receipt outage tests. Panel B shows the
-top-ten coverage for the 250/250 split and conditional early redirection.}
-\label{fig:single-hub-stress}
-\end{figure}
-
-The baseline drive from the west takes 23.94~min to A, at a G209
-junction by the G80 ramp, and 23.33~min to B, on X474. The north route
-to B takes 38.18~min via X579 and X474. Those paths avoid both failed
-original sites and the other hub. In each of the three stressed
-graphs neither hub has a directed feeder path from the west or north.
-The OSM junctions provide road anchors for the model. A matching
-receiving bay, dry storage and usable capacity remain unverified.
-The 8 July notice identifies the Ma\-ling industrial park and Zhongken
-Tea temporary warehouse as event receiving sites [20, 21].
-Their operating conditions are recorded separately from the two
-candidate road nodes.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.82\linewidth]{figures/a5_backup_feeder_routes.png}
-\caption{Baseline feeder routes available before the flood closures in
-the model. The lines stop at the road anchors. Facility ingress and
-unloading access require separate confirmation.}
-\label{fig:backup-feeders}
-\end{figure}
-\clearpage
-\section{Third-Hub Screening and the Central Access Gap}
-\label{app:third-hub}
-All ten default connectors are under 800~m, but their road nodes are
-unreachable from B after imposing the flood, unknown-road and site
-closures. Searching other road nodes within 800~m also gives zero
-feasible routes. The 60-minute/1,200~m sensitivity remains at zero. A
-minimum-reopening test identifies one wet X474 segment that would
-restore a 7.04-minute route from B to rank~5 if verified open. The
-modeled reopening is excluded from the dispatch comparison.
-
-Six nodes pass the third-site dry-area, separation, pre-event feeder
-and central priority reachability screens. Two 1~km cell
-representatives are tested with six stock splits and all single-site
-losses. C (109.339768$^\circ$ E, 22.923417$^\circ$ N) has a
-33.30-minute modeled west feeder before the flood closures. When A
-fails in the central scenario, C sends 150 rations to rank~7 in
-5.21 minutes. Advance stock receipt and usable storage are assumed.
-
-\begin{table}[!htbp]
-\small\centering
-\caption{Fixed-stock comparison with both original sites and unknown
-roads closed. Each plan cell gives worst gap over the three floods
-and strict/central/broad top-ten coverage in percent.}
-\label{tab:third-hub}
-\begin{tabular}{lrr}
-\toprule
-Additional cut & A/B: 250/250 & A/B/C: 175/175/150\\
-\midrule
-None & 12,661.99 / 27.07/12.74/10.62 & 12,678.59 / 32.80/16.56/10.62\\
-A & 12,911.99 / 7.97/0.00/4.92 & 12,853.59 / 19.43/7.64/4.92\\
-B & 12,911.99 / 19.10/12.74/5.70 & 12,853.59 / 24.83/16.56/5.70\\
-C & 12,661.99 / 27.07/12.74/10.62 & 12,811.99 / 21.34/8.92/10.62\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[!htbp]
-\centering
+\begin{figure}[!htbp]\centering
 \includegraphics[width=.96\linewidth]{figures/a5_third_backup_routes.png}
-\caption{Central-scenario routes under A failure. C's active road path
-reaches rank~7. B's conditional path reaches rank~5 if the marked X474
-segment reopens. Dotted links show modeled end connectors.}
+\caption{Central routes when A fails. C reaches dispatch rank 7.
+B can reach rank 5 if the highlighted segment of X474 is
+verified open. Dotted lines are modelled end connectors.}
 \label{fig:third-hub-routes}
 \end{figure}
-\clearpage
-\section{C Prepositioning and Conditional X474 Access}
-\label{app:c-dose}
-We sweep ten C quantities from 0 to 250, dividing the balance equally
-between A and B to within one ration. The southeast and eastern cuts
-and unknown-road closure rules remain in force. For each flood mask,
-we test either state of one 183~m X474 segment, A/B access states,
-and C receipt, no receipt, post-receipt road cuts and early redirection
-with or without a C road cut. All 900 cases retain 500 physical rations.
-The segment samples intersect modeled new water at 0.0\%, 42.1\% and
-78.9\% under strict, central and broad. The 10 July corridor restriction
-[13] and 13 July X474 clearance report [23] give later corridor evidence.
-Exact access at the decision time remains unknown.
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.98\linewidth]{figures/a5_x474_c_sweep.png}
-\caption{Fixed-stock C sweep. The left panel aggregates shortfalls over
-the three floods and A/B availability states. The right panel shows
-central top-ten coverage with A cut. The open state assumes that the
-selected X474 segment has been verified passable.}
-\label{fig:c-dose}
-\end{figure}
-
-With C received, 183/183/134 minimizes the tested worst gap at
-12,845.59 rations under either X474 state. The 125-ration option raises
-that gap by 4.40 rations; 150 at C raises it by 8.00. In the central A-cut
-case, the 134-ration plan gives 6.83\% top-ten coverage with X474 closed
-and 12.31\% with it open. Early 250/250 redirection gives 0.00\% and
-5.48\%, respectively. At 134, a later C receipt failure or outbound cut
-raises the worst gap to 12,978.99, with the batch held at staging or C.
-Early redirection has a worst gap of 12,911.99 when a later A or B loss
-is included.
-
-C is on a mapped residential road. Before the modeled closures, west
-and north feeder routes take 33.30 and 37.57 minutes. Neither feeder
-reaches C under any stressed network tested, including reopened X474.
-The 500~m mapped-site audit yields no storage feature. Confirm
-vehicle entry, authorized dry storage, capacity, batch receipt and
-onward access before committing stock. Use early A/B redirection if
-the checks are unresolved, conditional on both receiving sites.
-After commitment, record the unreceived or trapped stock at its actual
-location and allocate only from releasable stock.
-\clearpage
-\section{Partial Receipt and Trapping at C}
-\label{app:c-partial}
-We hold the initial stock at 500 and compare C plans of 100, 125,
-134 and 150 against early redirection to 250 at each of A and B.
-For every integer stock releasable from C, we replay both X474
-states, the three floods and three A/B access states. C's planned
-stock consists of releasable, trapped and unreceived rations.
-Unreceived stock stays at staging. Partial stock loss leaves the
-remaining onward routes in place; full outbound failure removes
-C's incident edges. This yields 9,324 evaluations with all other
-road rules held fixed.
-
-We require the three-flood maximum gap to be no higher and the
-top-ten coverage in each flood to be no lower than the matched A/B
-fallback. Once one of A or B fails, the respective release thresholds
-are 50, 63, 67 and 75 rations across both X474 states, taking the
-higher requirement across A and B loss. With A cut and 67 of 134
-rations releasable, the worst gap equals 12,911.99 and central top-ten
-coverage is 3.41\% with X474 closed or 8.89\% with it open. The
-fallback gives 0.00\% and 5.48\%, respectively. When both A and B
-remain usable, the 100 and 125 plans meet the rule with full release
-only. The 134 and 150 plans miss the gap criterion even at full
-release, by 0.60 and 16.60 rations respectively.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.98\linewidth]{figures/a5_partial_c.png}
-\caption{Releasable C stock under A failure. The left panel shows the
-broad-flood shortfall, which is the maximum across the three floods.
-The right panel shows central-flood top-ten coverage under both
-X474 assumptions.}
-\label{fig:c-partial}
-\end{figure}
-
-The route and storage checks still leave exact X474 access at the
-decision time and C's usable capacity unresolved. Before commitment,
-use the two-point fallback if C cannot substantiate the receiving
-bay and releasable quantity needed for the intended plan. After
-commitment, use actual releasable stock and the verified graph,
-and keep unavailable stock at its recorded location.
-\clearpage
-\section{Capacity-Based Stock Assignment Before Departure}
+\section{Stock Release and Conditional Road Restoration}
 \label{app:dynamic-c}
-We compare fixed 183/183/134 stock, early 250/250 A/B fallback,
-and an adaptive split that commits only the verified C receipt limit
-$q$ (capped at 134), divides the remaining $500-q$ between A and B,
-and gives any odd ration to B. Later trapping of 0, 1, 5 or 10 rations
-is tested separately from receipt. The 3,024 evaluations cross fourteen
-receipt limits, two X474 states, three A/B states, three stock policies
-and three floods. Other road rules remain fixed.
+\subsection{Receipt and loss at C}
+The fixed 183/183/134 split gives the lowest tested worst gap
+(12,845.59) at full C receipt. After one A/B hub fails, plans putting
+100, 125, 134 and 150 rations at C require at least 50, 63, 67
+and 75 releasable rations, respectively, to match both the fallback
+gap and its top-ten coverage across both X474 assumptions. Before
+commitment, allocating only a verified 67 to C gives 216/217/67
+and reduces the worst single-loss gap to 12,878.99. Five rations
+trapped afterward raise that gap to 12,883.99. If either C acceptance
+or its onward route remains unconfirmed, use the 250/250 fallback
+when both original backup sites can receive it.
 
-With a verified limit of 67 and no later loss, adaptive 216/217/67
-reduces the maximum gap across the single-hub failures from 12,911.99
-to 12,878.99 ration equivalents. With A cut, its central top-ten coverage
-is 3.41\% or 8.89\% for closed or open X474. At limits of 66 and 68,
-the adaptive maximum gaps are 12,878.99 and 12,877.99, respectively.
-At a limit of 67 with five later trapped at C, the adaptive single-loss
-maximum rises to 12,883.99, while the no-A/B-loss broad gap is 12,666.99.
-This latter gap exceeds early fallback by five. Across the tested
-positive limits, any modeled later loss fails the fallback gap test
-when both A and B remain usable. The 134 limit also misses that test
-by 0.60 ration at full receipt because of C's broad-scenario service cap.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.98\linewidth]{figures/a5_adaptive_c.png}
-\caption{Dynamic assignment under the closed X474 setting. The dotted
-vertical reference is the fixed split's 67-ration post-commitment
-threshold. The open X474 results are archived separately.}
-\end{figure}
-
-Before commitment, use the verified limit and check later stock-loss
-exposure. Use early A/B fallback when C receipt is unverified or
-the intended split fails the planning requirement. Both sites must
-be able to accept the fallback. After commitment, rerun allocation
-with the inventory physically releasable. Public records still leave
-C's dry capacity and exact X474 access at the decision time unresolved.
-\clearpage
-\section{Conditional Road Restoration with Fixed Stock}
+\subsection{Road reopening at fixed inventory}
 \label{app:road-restoration}
-We compare nine segment sets with 250 rations held at each of A and B.
-Southeast and eastern outages, the unknown-road rule and the original
-travel limits apply throughout. An additional hub outage strands its
-stock and keeps its incident edges closed. The baseline closes the
-specified X474 segment in all floods. The restored sets comprise that
-segment alone or combine it with the additional cuts on the
-minimum-reopening paths to central priority ranks 1, 6 and 3.
-We retain the impaired travel weights on reopened segments. This
-comparison assumes conditional passage and does not schedule repair crews.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.98\linewidth]{figures/a5_road_restoration.png}
-\caption{Conditional restoration locations and their effects on priority
-coverage. The road sets and their individual OSM endpoints are archived.}
-\label{fig:conditional-restoration}
-\end{figure}
-
-When A fails, X474 alone adds 158.86 and 281.92 reachable ration
-equivalents in the strict and central floods. The seven-segment set
-adds 969.65 and 1,398.54. Central top-ten coverage rises from 0.00\%
-to 5.48\% with X474 alone and to 12.74\% with either the five-segment
-rank-3 set or the seven-segment set. Under the broad flood, the tested
-sets add no reachable demand. No set increases delivered volume at the
-reported precision. The remaining hub already supplies about 250
-rations, and worst unmet demand remains 12,911.99 under either hub loss
-and 12,661.99 with both hubs available. The model therefore measures a
-change in which grids can be served at fixed stock.
-
-The July 10 corridor restriction and July 13 clearance account [13,23]
-provide later evidence for X474. Exact vehicle access on these
-segments at the dispatch time remains unverified.
-\clearpage
-\section{Road Restoration and Capacity-Based Stock}
 \label{app:road-stock}
-Four road sets are crossed with the two-hub split and five C batches
-(66, 67, 68, 125 and 134 rations). C is assumed to receive and release
-the selected batch. The remaining stock is divided between A and B,
-keeping total physical stock at 500. Both usable hubs and the two
-single-hub failures are tested across the three floods (216 cases).
-No stock is moved after a failure. The road sets remain conditional.
+After A fails, reopening the specified X474 segment raises central
+top-ten coverage from 0.00\% to 5.48\% at 250/250 stock. Five or
+seven segments raise it to 12.74\%. With 67 rations assigned to C,
+the closed, X474-only, and five- or seven-segment graphs give
+3.41\%, 8.89\% and 14.47\%, respectively. The seventh segment set
+adds 1,398.54 reachable ration equivalents relative to closure
+in the central A-cut case. It matches five segments on aggregate
+delivery and priority coverage. Reopening is conditional. The
+10 July X474 restriction and 13 July clearance report concern
+corridors at later dates [13,23].
 
-At 67 rations at C, delivery after A or B loss rises from about 250
-to 284 or 283 rations, respectively, under every road set. The
-maximum shortfall across the three floods and either loss falls
-from 12,911.99 to 12,878.99 rations. After A loss, central top-ten
-coverage at this stock level is 3.41\% with roads closed, 8.89\% with
-X474 alone and 14.47\% with five or seven segments restored. The
-seven-segment set adds 1,398.54 reachable ration equivalents but
-yields the same delivery and priority coverage as the five-segment
-set. After B loss, central coverage is 14.42\% under all four road
-sets. Increasing C to 134 lowers the maximum single-loss gap to
-12,845.59, while the broad gap with both A and B usable increases by
-0.60 ration relative to the two-hub split.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.98\linewidth]{figures/a5_restoration_stock.png}
-\caption{Road and stock comparison after one hub loss. The upper panels
-show delivery in the broad flood. The lower panels show priority
-coverage across the three floods.}
-\label{fig:road-stock}
-\end{figure}
-\clearpage
-\section{Marginal Access of the Seventh Segment Set}
-\label{app:marginal-roads}
-We evaluate 2,340 cases using four road sets, five A/B shifts
-($-100,-50,0,50,100$ rations from the even split), and C batches of
-0, 67 or 134. C stock is split among releasable, undelivered and
-trapped accounts. Partial loss leaves onward paths open for the
-releasable stock. All scenarios conserve 500 rations and retain
-the original outages, road closures and travel limits.
-
-In 585 paired cases, the seven-segment set adds access to grid
-\texttt{331\_2533} in the strict and central floods. Under the archived A5 priorities it ranks sixth in both scenarios and has supported demand of
-67.53 and 101.43 ration equivalents, respectively. The broad flood
-adds no grid. Total ration delivery, top-ten coverage and the worst
-gap are unchanged to the reported precision in every pair. However,
-the newly reachable grid can receive up to its full demand by
-redistribution. For example, with A cut, 216 at A, 217 at B and 33 C
-rations releasable, seven segments route 101.43 rations to the
-central grid while total delivery stays near 250. With 134 at C and
-67 releasable, shifting 100 from A to B improves the A-cut gap by
-100 rations but worsens the B-cut gap by the same amount. The balanced
-split has the lower worst gap across those two failures.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.97\linewidth]{figures/a5_extra_segments.png}
-\caption{The grid that becomes reachable with seven segments and its
-conditional allocation across central-flood stock cases. Individual
-grid gains are reallocations within fixed total delivery.}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.95\linewidth]{figures/a5_restoration_stock.png}
+\caption{Paired road and stock sensitivities after one A/B hub is cut.
+Upper panels show broad delivered stock. Lower panels show dispatch
+top-ten coverage across all flood scenarios.}
 \end{figure}
 
-Five segments suffice for the aggregate objectives tested. The
-extra two merit consideration if rank six has a verified unmet
-need and the alternate routes, receiving conditions and stock
-are confirmed. Later X474 and Yunbiao corridor works do not establish
-passage on the two unnamed links at 18:50 on 7 July. Candidate
-settlement points remain survey leads.
-\clearpage
-\section{Minimum Delivery to Grid \texttt{331\_2533}}
-\label{app:grid-six}
-We add $x_{gk}\ge L_{gk}$ to the grid delivery constraints for
-grid \texttt{331\_2533}. We test 25, 50, 75 and full supported
-demand in 2,808 scenario evaluations at a fixed 500 rations.
-Infeasible requests are flagged and replayed at the lower of demand
-and reachable stock. Five segments give no access to this grid.
-With seven segments, the strict flood supports 25, 50 or the full
-67.53 rations. A literal 75 exceeds strict demand. The central
-flood supports all four targets, with full demand of 101.43.
-The broad flood gives no access and the actual A4 rank is 16.
-No requested positive amount is guaranteed across all three floods.
+\section{Handoff Audit for Grid \texttt{331\_2533}}
+\label{app:target-handoff}
+This physical cell is rank 14 in central Q4 DSI and ranks
+6, 6 and 16 in the archived A5 strict, central and broad dispatch
+lists. We test target floors of 25, 50, 75 and full demand with
+500 rations. The seven-segment graph admits straight final
+connectors in the strict and central masks, but every point sampled
+on those 233 m and 251 m connectors intersects modelled new water.
+They are excluded from the screened dry approach.
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.97\linewidth]{figures/a5_grid6_floor.png}
-\caption{Grid-level protection in the conditional seven-segment graph.
-Panel B identifies reductions relative to the same seven-segment
-graph with no grid floor. The central full-demand example uses
-183 at each original backup and 134 planned at C, with 67 releasable.}
-\end{figure}
+\begin{table}[!htbp]\small\centering
+\caption{Selected conditional handoffs to \texttt{331\_2533}.
+Amounts are ration equivalents with 67 releasable at C when
+needed. Local clearance, handling and receipt require field checks.}
+\begin{tabular}{@{}p{.38\linewidth}p{.26\linewidth}r@{}}
+\toprule
+Route and condition & Flood / available hub & Delivered \\
+\midrule
+Dry road and screened receiving cell & Strict / B & 67.53 \\
+Conditional reopened road, dry cell & Central / B, A cut & 101.43 \\
+Road to boat, both banks prepared & Central / C, B cut & 67.00 \\
+Road to boat, nominal handling & Broad / A, B cut & 75.00 \\
+Road to boat, both banks prepared & Broad / C, A cut & 67.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The worst total gap is unchanged across the tested floors. For the
-central A-cut example in the figure, the full-demand rule moves
-101.43 rations into this grid, reducing allocation to grids
-\texttt{330\_2533} and \texttt{332\_2533} by 25.95 and 75.48 rations.
-Total delivery stays near 250 and top-ten coverage stays 12.74\%.
-These are the displaced allocations of the reported solution.
-Different tied allocations may distribute the reductions differently.
+The strict dry B approach takes 5.88 min. In central flood,
+the prepared C boat approach takes 44.06 min with seven minutes of
+handling, and 47.06 min with ten. The nominal broad A route takes
+39.14 min. The slower boat profile (4 km/h and 15 min handling)
+exceeds the time limit for all tested routes. The conditional
+central dry case shifts 25.95 and 75.48 rations from
+\texttt{330\_2533} and \texttt{332\_2533}. The tested target floors
+leave the paired worst gaps unchanged. Full paths, capacities
+and reductions are archived with the replay inputs.
 
-The final modeled connectors are 233 and 251 m in the strict and
-central scenarios. All 48 and 52 samples along them intersect
-modeled new inundation, respectively. The straight links therefore
-provide planning reachability conditional on a verified handoff,
-and no field-access guarantee. Use the extra links when a specific
-target-grid obligation warrants redistribution and both the road
-and a safe last-mile transfer are verified.
-\clearpage
-\section{Alternative handoff for grid \texttt{331\_2533}}
-\label{app:dry-handoff}
-The service endpoint is a receiving cell inside the same grid.
-We require a 20 m raster clearance from modeled water or missing
-observations at that cell and use a dry-cell connector from a mapped
-road node. The 45-minute budget includes the transfer. We also test
-an approach screen that excludes roads flagged wet or unknown and
-checks the local road geometry at intervals of at most 5 m.
-The same 500-ration stock, both restoration sets, three floods, two
-single-hub failures and 13 stock states yield 2,808 grid-level
-results across the four minimum requests and three dispatch modes.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.97\linewidth]{figures/a5_dry_handoff.png}
-\caption{Candidate receiving locations and grid delivery with C
-planned at 134, of which 67 are dispatchable, 57 are held at staging
-and 10 are trapped. V credits only field-verified access. H screens
-the dry connector and assumes conditional road reopening.
-S additionally screens the vehicle approach.
-The 5 and 7 labels give the numbers of restored links.
-Map traces show the five-link counterpart, with the same
-handoffs under seven links.}
-\end{figure}
-
-The screened approach retains B's strict-flood handoff at OSM node
-\texttt{4804714834}, with 5.88 modeled minutes including a 5.12 m
-transfer. It supports the full 67.53 ration demand while B remains
-available. The central and broad approach screens, and the strict
-screen with B unavailable, give zero target delivery. If the
-required road approaches are reopened and verified, the dry
-connector admits up to 101.43 rations in the central scenario.
-No route from C reaches this grid in the tested states.
-Adding the sixth and seventh links changes neither delivery
-nor top-ten coverage for any tested pairing.
-
-With A unavailable and 67 dispatchable at C, strict-flood delivery
-to the target shifts 67.53 rations from \texttt{332\_2533}.
-Total delivery stays at 250 and top-ten coverage at 19.10\%.
-In the central conditional case, the shift is 25.95 and 75.48
-from \texttt{330\_2533} and \texttt{332\_2533}, with
-12.74\% top-ten coverage. The worst total gaps stay unchanged.
-The 10 July police notice covers X474 and X579 at corridor
-scale. Credit the handoff after field checks confirm water depth,
-vehicle clearance, beneficiary access and a receiving team.
-\clearpage
-\section{Independent land--boat transfer for grid \texttt{331\_2533}}
-\label{app:boat-handoff}
-We replay the five-link road scenario with 500 ration equivalents
-and exclude B's depot and handoff from the alternative approach.
-A vehicle reaches a screened road node, a dry carry reaches the
-bank, and a four-neighbor water path connects distinct dry
-components. The receiving bank connects to a screened cell inside
-the target grid. A shared boat throughput of 0, 25, 50 or 75 enters
-the existing allocation as an arc-group capacity. The 45-minute
-one-way limit includes both transfers. We cross three flood maps,
-three hub states, 13 stocks and four delivery requests.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.97\linewidth]{figures/a5_grid6_boat.png}
-\caption{Conditional vehicle and boat paths with B unavailable.
-Bars use C stock of 134 planned and 67 dispatchable and request the
-full grid demand. Dry uses the screened land comparator. N uses
-6 km/h afloat and 10 minutes for both transfers. R assumes
-pre-positioned transfer teams and 7 minutes at the same speed.
-Numbers give assumed shared throughput in ration equivalents.}
-\end{figure}
-
-With B unavailable, the strict flood yields zero target delivery.
-In the central flood, C reaches the grid in 44.06 minutes under R,
-supporting up to 67 rations. Ten minutes of handling gives
-47.06 minutes. In the broad flood, A reaches the grid in 39.14
-minutes under N and can deliver 75. If A is unavailable, the
-prepared C route takes 43.16 minutes and supports up to 67.
-The slower sensitivity (4 km/h and 15 minutes) gives zero boat
-delivery across all floods.
-
-In the B-cut example, broad-flood top-ten coverage is 5.70\%
-with dry access, 4.19\% under N75 and 5.70\% under R75. This
-grid ranks 16 under that flood. The 75 rations are redistributed
-from other grids. No paired worst gap increases. At partial C
-stock of 67 in the B-cut case it remains 12,911.99 rations.
-Regional reports document boat operations and subsequent grounding
-as water receded. Local depth, current, road clearance and staffed
-banks are required before committing deliveries.
 \clearpage
 \section{Conditional air transfer under compound access loss}
 \label{app:air-transfer}
