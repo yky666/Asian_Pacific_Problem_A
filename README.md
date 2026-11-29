@@ -1,6 +1,7 @@
 # 2026 APMCM Problem A | Team apmcm26307344
 
-- [Compiled manuscript](paper/Aapmcm26307344.pdf)
+- [English manuscript](paper/Aapmcm26307344.pdf)
+- [Chinese manuscript](paper/Aapmcm26307344-zh.pdf)
 - [LaTeX source](paper/main.tex)
 - [Reproduction instructions](paper/REPRODUCE.md)
 

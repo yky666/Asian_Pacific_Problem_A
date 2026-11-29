@@ -56,35 +56,57 @@ def handoff():
     fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
     ax.set(xlim=(0, 1), ylim=(0, 1))
     ax.axis("off")
-    blue, teal, purple = "#225e78", "#196953", "#684778"
-
-    def card(x, y, title, detail, accent):
-        ax.add_patch(Rectangle((x, y), .293, .33, fc="#f6f9fa", ec=accent, lw=1))
-        ax.plot([x, x + .293], [y + .33, y + .33], color=accent, lw=2)
-        ax.text(x + .014, y + .23, title, fontsize=12, color=accent, fontweight="bold")
-        ax.text(x + .014, y + .048, detail, fontsize=10.2, color="#23353d",
-                va="bottom", linespacing=1.35)
+    blue = ("#245c7b", "#eff5f9")
+    teal = ("#196451", "#eff7f4")
+    plum = ("#684877", "#f6f1f8")
+    width, height = .300, .357
+    xs = (.004, .350, .696)
+    top, bottom = .632, .011
+    entries = [
+        ("A1 | Attachment test", "Five-channel CNN vs. RF\nSpatial holdout and area error", blue),
+        ("A2 | Fusion and grading", "Pre-flood water and SAR\nTrain and freeze the P1 model", blue),
+        ("A3 | Model transfer", "P1 on two event SAR images\nCompare common coverage", plum),
+        ("A3 | Radar consensus", "Compare earlier and event water\nThree new-inundation masks", teal),
+        ("A4 | Exposure & priority", "Grids, population and roads\nDemand and ranks by scenario", teal),
+        ("A5 | Supply allocation", "Passable routes and stock\nCoverage and unmet demand", teal),
+    ]
+    checked_text = []
+    for index, (title, detail, (accent, fill)) in enumerate(entries):
+        x = xs[index % 3]
+        y = top if index < 3 else bottom
+        ax.add_patch(Rectangle((x, y), width, height, fc=fill, ec=accent, lw=.85))
+        heading = ax.text(x+.012, y+.292, title, fontsize=11.9, va="top",
+                          fontweight="bold", color=accent)
+        body = ax.text(x+.012, y+.166, detail, fontsize=9.45, va="top",
+                       linespacing=1.27, color="#243744")
+        for artist in (heading, body):
+            checked_text.append((artist, x, y))
 
     def arrow(start, end, color, dashed=False):
-        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=11,
-                                     lw=1.25, ls="--" if dashed else "-", color=color,
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=9,
+                                     lw=1.1, ls="--" if dashed else "-", color=color,
                                      shrinkA=0, shrinkB=0))
 
-    x0, x1, x2 = .009, .3535, .698
-    top, bottom = .62, .07
-    card(x0, top, "A1  Attachment benchmark", "Five-channel CNN vs. RF\nSpatial holdout and area error", blue)
-    card(x1, top, "A2  Fusion and grading", "Optical water evidence and SAR\nFrozen P1 checkpoint", blue)
-    card(x2, top, "A3  Hengzhou transfer", "P1 on two event SAR scenes\nAgreement on common support", purple)
-    card(x0, bottom, "A3  Radar consensus", "Earlier and event water\nThree new-inundation masks", teal)
-    card(x1, bottom, "A4  Exposure and priority", "Grid, population and roads\nDemand and priority per scenario", teal)
-    card(x2, bottom, "A5  Supply allocation", "Accessible routes and inventory\nCoverage and unmet demand", teal)
-    for y, color in ((top + .165, blue), (bottom + .165, teal)):
-        for a, b in ((x0, x1), (x1, x2)):
-            arrow((a + .297, y), (b - .006, y), color)
-    ax.plot([x2 + .148, x2 + .148, x1 + .148], [top, .51, .51],
-            ls="--", color=purple, lw=1.25)
-    arrow((x1 + .148, .51), (x1 + .148, bottom + .337), purple, dashed=True)
-    ax.text(.57, .55, "Exposure cross-check", fontsize=9, color=purple)
+    for y, palette in ((top, blue), (bottom, teal)):
+        center = y + height/2
+        for start, end in zip(xs, xs[1:]):
+            arrow((start+width+.005, center), (end-.005, center), palette[0])
+
+    a4, a3 = xs[1]+width/2, xs[2]+width/2
+    ax.plot([a3, a3, a4], [top-.012, .505, .505], ls="--", color=plum[0], lw=1.1)
+    arrow((a4, .505), (a4, bottom+height+.012), plum[0], dashed=True)
+    ax.text((a4+a3)/2, .545, "Exposure cross-check", ha="center",
+            va="bottom", fontsize=9, color=plum[0])
+
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for artist, x, y in checked_text:
+        box = artist.get_window_extent(renderer)
+        lower = ax.transData.transform((x+.004, y+.018))
+        upper = ax.transData.transform((x+width-.009, y+height-.016))
+        if not (lower[0] <= box.x0 < box.x1 <= upper[0]
+                and lower[1] <= box.y0 < box.y1 <= upper[1]):
+            raise ValueError(f"Figure 1 text exceeds card padding: {artist.get_text()}")
     fig.savefig(OUT / "a1_to_a5_handoff.png", dpi=300, facecolor="white")
     plt.close(fig)
 

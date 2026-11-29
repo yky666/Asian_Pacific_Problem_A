@@ -27,55 +27,55 @@
 {\large\bfseries Flood Mapping and Emergency Supply Planning in Hengzhou}
 \end{center}
 We trace how uncertainty in flood mapping changes exposure estimates,
-priority grids, and the delivery of emergency supplies after the
-July 2026 Hengzhou flood. The five analyses use explicit spatial
-support and carry scenario differences into the planning decision.
+priority grids, and emergency supply delivery after the July 2026
+Hengzhou flood. Common observation coverage connects the inundation
+estimates to disaster grading and dispatch decisions.
 
 \smallskip
 \noindent\textbf{Problem 1 --- Mapping new inundation.}
-A five-channel convolutional network combines pre-event optical imagery
-and post-event SAR. Evaluation on 164 spatially separated attachment
-tiles gives IoU \textbf{0.534} and per-tile area MAE
-\textbf{0.064 km$^2$}, compared with \textbf{0.123 km$^2$} for the
-RGB+SAR random forest. A matched channel ablation measures the
-contribution of the fourth optical channel.
+A \textbf{five-channel convolutional neural network (CNN)} combines four
+pre-event optical channels with post-event SAR. On 164 spatially held-out
+tiles, using the fourth optical channel in both models gives IoU of
+0.5343 for the CNN and 0.3976 for the random forest, with per-tile area
+MAE of 0.0637 and 0.1243 km$^2$, respectively. A \textbf{paired channel
+ablation} finds that the fourth channel reduces CNN area MAE by 13.2\%.
+Its spectral identity awaits confirmation.
 
 \smallskip
 \noindent\textbf{Problem 2 --- Fusion and flood intensity.}
-A dual-stream model incorporates pre-event water evidence, and
-validation-based thresholds translate inundation fractions into four
-intensity tiers. In a matched 164-tile evaluation, public-data
-pretraining reduces area MAE from \textbf{0.0729 to 0.0623 km$^2$}.
-The historical-water proxy records more false alarms in the pretrained
-model, revealing a trade-off relevant to transfer.
+A \textbf{dual-stream convolutional model (P1)} incorporates earlier
+water evidence. \textbf{Training-set quantiles} define four intensity
+tiers for positive inundation fractions. On the matched 164 tiles,
+GEOID-Flood \textbf{transfer learning} reduces area MAE from 0.0729 to
+0.0623 km$^2$, while false alarms on the historical-water proxy increase
+from 4.67\% to 6.73\%.
 
 \smallskip
 \noindent\textbf{Problem 3 --- Hengzhou flood extent.}
-The frozen fusion model provides a transfer comparison. Two 7 July
-radar scenes and a 4 July water estimate provide the strict, central
-and broad planning masks. On \textbf{163.01 km$^2$} of expanded common
-support, they estimate new inundation of \textbf{12.64, 24.38 and
-57.67 km$^2$}, respectively. Areas without common support remain unknown.
+\textbf{Dual-radar agreement and baseline-water differencing} combine
+two 7 July radar scenes with a 4 July water estimate. Over 163.01 km$^2$
+of expanded common coverage, strict, central, and broad masks estimate
+12.64, 24.38, and 57.67 km$^2$ of new inundation. After subtracting
+receded water, net gains are 10.62, 21.43, and 55.38 km$^2$.
+The estimates describe the observation times.
 
 \smallskip
 \noindent\textbf{Problem 4 --- Spatial disaster severity.}
-Thirteen hazard, exposure and response indicators rank 174 eligible
-1 km grids. The central map assigns \textbf{44, 43, 43 and 44} cells
-to grades I--IV. The strict and broad masks retain eight and seven
-of the central top ten. A $\pm20\%$ change to one layer weight at a time
-preserves rank correlation of at least \textbf{0.9976}, so the flood
-footprint has the larger effect on the shortlist.
+\textbf{CRITIC and reciprocal-rank weighting}
+combine 13 indicators in a \textbf{disaster severity index}. The central
+scenario assigns 44, 43, 43, and 44 of 174 grids to grades
+I--IV. Strict and broad masks retain eight and seven of the central top ten.
+Changing one layer by $\pm20\%$ leaves rank correlation at
+or above 0.9976.
 
 \smallskip
 \noindent\textbf{Problem 5 --- Emergency supply allocation.}
-With \textbf{500 ration equivalents}, we allocate fixed stocks over
-scenario-specific routes and prioritize worst-case coverage. In the
-expanded broad scenario, relocating stock away from an isolated
-entrance cuts the worst gap by \textbf{284 rations}. Holding a
-150-ration batch at the eastern candidate raises broad top-ten
-coverage from \textbf{5.70\% to 11.51\%} when receipt and onward
-access are confirmed. An explicit fallback accounts for unreceived
-and trapped stock.
+A \textbf{multi-scenario robust linear program} allocates 500 ration
+equivalents over passable routes, prioritizing worst-case demand coverage.
+Moving stock from an isolated entrance cuts the expanded broad-scenario
+shortfall by 284 rations. Prepositioning 150 rations at the eastern site
+raises broad top-ten coverage from 5.70\% to 11.51\% when receipt and
+onward access are confirmed. The fallback tracks unreceived and trapped stock.
 \keywords{Flood mapping\quad Spatial validation\quad Disaster severity\quad Robust allocation}
 \end{abstract}
 
