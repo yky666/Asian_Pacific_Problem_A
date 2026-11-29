@@ -35,6 +35,10 @@ def build(root, output, disclosure):
         "runs/a3_hengzhou_expanded_v1/a3_earlier_layers.tif",
         "runs/a3_hengzhou_expanded_v1/coverage.json",
         "runs/a2_full_validation_v1_summary/model_summary.csv",
+        "runs/a2_grouped_comparison_v1/group_tradeoff.csv",
+        "runs/a2_grouped_comparison_v1/scope.json",
+        "runs/a2_rf_threshold_diagnostic_v1/per_tile.csv",
+        "runs/a2_validation_intake_v1/validation_cases.csv",
         "runs/a2_geoid_control_v1/test_comparison_per_tile.csv",
         "runs/a2_geoid_transfer_v1/test_comparison_per_tile.csv",
         "runs/a2_extreme_grade_spatial_v1/summary.csv",
@@ -48,6 +52,7 @@ def build(root, output, disclosure):
         "docs/ai_usage/2026-11-27.md",
         "docs/ai_usage/2026-11-28.md",
         "docs/source_notes/a3_a5_external_evidence_followup_2026-11-28.md",
+        "docs/source_notes/q4_team_revision_2026-11-29.md",
     ))
     paths.update(Path(f"runs/a4_s1d_{case}_consensus_exposure_v1/road_intersections.geojson")
                  for case in ("strict", "central", "broad"))
@@ -169,7 +174,9 @@ def build(root, output, disclosure):
     # Detailed figures retained with their result tables after print consolidation.
     paths.update(Path(name) for name in (
         'paper/figures/a3_scope_change.png',
+        'paper/figures/a3_expanded_coverage.png',
         'paper/figures/a4_priority_road_details.png',
+        'paper/figures/q4_severity_atlas.png',
         'paper/figures/a5_adaptive_c.png',
         'paper/figures/a5_backup_feeder_routes.png',
         'paper/figures/a5_backup_hub_routes.png',
@@ -180,10 +187,14 @@ def build(root, output, disclosure):
         'paper/figures/a5_grid6_floor.png',
         'paper/figures/a5_partial_c.png',
         'paper/figures/a5_road_restoration.png',
+        'paper/figures/a5_route_examples.png',
         'paper/figures/a5_single_backup_stress.png',
         'paper/figures/a5_x474_c_sweep.png',
     ))
     paths.add(Path("paper/figures/a5_expanded_preposition_sweep.png"))
+    paths.update(Path("runs/a3_terrain_display_v1")/name for name in (
+        "terrain_90m.tif", "rivers.json", "sources.json",
+    ))
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"

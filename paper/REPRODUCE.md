@@ -40,6 +40,11 @@ An existing matching audit, split or RF archive can be reused in its prescribed 
 
 ### Repeat the matched input comparisons
 
+The RF cutoff group comparison uses `runs/a2_grouped_comparison_v1/group_tradeoff.csv`.
+Recompute it from the packaged `validation_cases.csv` and `per_tile.csv`
+identified in that folder's `scope.json`: fix the two ten-tile groups at
+cutoff 0.50, separate the overlap, then sum FP and FN areas at 0.50 and 0.65.
+
 In the CNN sequence above, use `runs/a1_candidate_A_cnn_rgb_sar_v1` as the output and add `--drop-band4` to the `prepare` command. The later stages inherit the setting from the run configuration. For the RF band-4 comparison, run the RF replay with output `runs/a1_candidate_A_rf_band4_v1` and add `--include-band4`. Refit the full CNN to `runs/a1_candidate_A_cnn_band4_v1` in a fresh experiment workspace for comparison with the archived CNN.
 
     python src/a1/compare_band4_runs.py runs data/meta/attachment1_audit_v1/manifest.csv runs/a1_band4_comparison_replay
@@ -97,7 +102,31 @@ Run python src/quality_checks/plot_stock_tradeoff.py to redraw the broad-scenari
 
 Run python src/quality_checks/plot_a3_expanded_coverage.py to verify the wider A3 mask counts and regenerate the coverage map. The archived `coverage.json` records separate peripheral and combined areas plus the source fingerprints. To rebuild the wider masks, `src/data/extend_a3_radar_support.py earlier --help` documents the original calibrated Sentinel-1D, DEM and archived calibration inputs used to produce `a3_earlier_layers.tif`. Its `replay --help` documents the repeat with the supplied early layers, the original core grid and both original 7 July L2 scenes. Replay uses the frozen core thresholds.
 
+Run `python src/quality_checks/plot_a3_terrain.py` from the extracted ZIP root to regenerate `paper/figures/a3_terrain_overlay.png`. The bundled 90 m display elevation and HydroRIVERS subset are archived in `runs/a3_terrain_display_v1` alongside source hashes and processing metadata. To rebuild those display inputs from the local Copernicus DSM and HydroRIVERS archive, install `pyshp` and run the same command with `--prepare`. The terrain view uses eightfold vertical exaggeration. Flood areas are calculated from the original 10 m masks. The northern strip beyond the local elevation tile is shown in plan view with the original radar coverage state. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA, all rights reserved. River network source is HydroRIVERS v1.0 (Lehner and Grill, 2013, DOI `10.1002/hyp.9740`).
+
 ## Wider A4–A5 comparison
+
+For the printed X579 and X474 insets, run
+`python src/quality_checks/plot_flood_rescue_overlay.py`. The figure
+uses the core masks and core dispatch ranks. The named-road overlap
+values and dated field evidence are in
+`docs/source_notes/a3_a5_external_evidence_followup_2026-11-28.md`.
+The wider scenario maps use the expanded footprint and Q4 ranks.
+The letter's action diagram is set directly in
+`paper/recommendation_letter.tex` from the three recommendations.
+
+Run `python src/quality_checks/plot_a4_a5_summary.py` to reproduce the
+printed exposure map and dispatch flow figure. The map reads the three
+Q4 population tables, the scenario road intersections and radar support
+bands, and the archived mapped roads. It replays the team's frozen
+13-indicator sensitivity calculation in a temporary folder for the
+grid-level ranks and checks the central top ten and scenario overlaps
+against the archived Q4 results. The flow figure reads
+the expanded original-entrance plan with the same 500 rations under
+strict, central and broad wet-road closures. It checks entrance stock
+use, deliveries, gaps and the scenario-specific top ten
+against the archived dispatch tables. The earlier DSI grade map and
+example route map are also included in the archive.
 
 From the package root, with NumPy, SciPy, Rasterio, Shapely, PyProj and Matplotlib installed, run:
 
@@ -165,7 +194,13 @@ Run `python src/data/replay_a5_grid6_uav.py . <fresh-run-directory>`. Compare wi
 
 ### Final 13-indicator Q4 and the fixed A5 interface
 
-Run `python src/quality_checks/audit_q4_handoff.py` and compare its JSON with `runs/q4_team_13_v1/handoff_audit.json`. The audit checks input hashes, reruns the delivered DSI and sensitivity code with portable paths, and joins the frozen A5 inputs by physical unit ID. Run `python src/quality_checks/plot_q4_delivery.py` for the two main-text figures. The package preserves the team file manifest and source tables. Upstream Q4 population and facility preprocessing starts from team local inputs; the supplied intermediate tables reproduce the published grades and verified sensitivity tests. The final central scenario replay uses the delivered version-3 central table. The delivered earlier scenario JSON is retained in the archive.
+The manuscript integrates the team's newer Q4 write-up and four
+original figures. Their hashes and the population and rank crosswalk
+are recorded in `docs/source_notes/q4_team_revision_2026-11-29.md`.
+The final grid scores and sensitivity results can be checked using
+the workflow below. The letter is compiled as part of A5.
+
+Run `python src/quality_checks/audit_q4_handoff.py` and compare its JSON with `runs/q4_team_13_v1/handoff_audit.json`. The audit checks input hashes, reruns the delivered DSI and sensitivity code with portable paths, and joins the frozen A5 inputs by physical unit ID. Run `python src/quality_checks/plot_q4_delivery.py` for the grade atlas and main-text sensitivity figure. The package preserves the team file manifest and source tables. Upstream Q4 population and facility preprocessing starts from team local inputs; the supplied intermediate tables reproduce the published grades and verified sensitivity tests. The final central scenario replay uses the delivered version-3 central table. The delivered earlier scenario JSON is retained in the archive.
 
 Detailed figures removed from the print layout remain in this archive with their original run outputs. The final A5 scenarios and recomputation scripts are the same as in the prior revision.
 

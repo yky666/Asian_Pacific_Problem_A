@@ -21,6 +21,25 @@ def read(path):
         return list(csv.DictReader(f))
 
 
+def replay_scenarios(tmp):
+    for destination, source_name in (
+        ("q4_units_v2_central.csv", "q4_units_v3.csv"),
+        ("q4_units_v2_strict.csv", "q4_units_v2_strict.csv"),
+        ("q4_units_v2_broad.csv", "q4_units_v2_broad.csv"),
+        ("e6_scenarios.csv", "e6_scenarios.csv"),
+    ):
+        (tmp/destination).write_bytes((TEAM/source_name).read_bytes())
+    source = (TEAM/"sc13.py").read_text(encoding="utf8")
+    anchor = 'OUT=r"E:\\APMCM\\q4run"'
+    raster = r'r"E:\APMCM\team_a3a4\expanded_masks.tif"'
+    assert source.count(anchor) == source.count(raster) == 1
+    portable = source.replace(anchor, "OUT="+repr(str(tmp))).replace(
+        raster, repr(str(ROOT/"runs/a3_hengzhou_expanded_v1/expanded_masks.tif")))
+    portable += '\nwith open(os.path.join(OUT, "scenario_scores.json"), "w", encoding="utf-8") as f:\n    json.dump(R, f)\n'
+    (tmp/"sc13.py").write_text(portable, encoding="utf8")
+    return subprocess.check_output([sys.executable, str(tmp/"sc13.py")]).decode("utf8")
+
+
 def check():
     provenance=json.loads((TEAM/"source.json").read_text(encoding="utf8"))
     for name,meta in provenance["files"].items():
@@ -48,17 +67,7 @@ def check():
         archived=json.loads((TEAM/"model13_stats.json").read_text(encoding="utf8"))
         for metric in ("rho_vs12","top10_overlap","w20_min","dir_med","dir_min","E6_divisor"):
             np.testing.assert_allclose(calculated[metric],archived[metric],atol=1e-10)
-        for destination,source_name in (("q4_units_v2_central.csv","q4_units_v3.csv"),
-                                        ("q4_units_v2_strict.csv","q4_units_v2_strict.csv"),
-                                        ("q4_units_v2_broad.csv","q4_units_v2_broad.csv")):
-            (tmp/destination).write_bytes((TEAM/source_name).read_bytes())
-        scene_source=(TEAM/"sc13.py").read_text(encoding="utf8")
-        raster=r'r"E:\APMCM\team_a3a4\expanded_masks.tif"'
-        assert scene_source.count(anchor)==scene_source.count(raster)==1
-        scene_source=scene_source.replace(anchor,"OUT="+repr(str(tmp))).replace(
-            raster,repr(str(ROOT/"runs/a3_hengzhou_expanded_v1/expanded_masks.tif")))
-        (tmp/"sc13.py").write_text(scene_source,encoding="utf8")
-        scene_log=subprocess.check_output([sys.executable,str(tmp/"sc13.py")]).decode("utf8")
+        scene_log=replay_scenarios(tmp)
         replay=json.loads((tmp/"scenarios13.json").read_text(encoding="utf8"))
         delivered=json.loads((TEAM/"scenarios13.json").read_text(encoding="utf8"))
         for case in CASES:

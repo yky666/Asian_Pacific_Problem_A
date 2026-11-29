@@ -96,11 +96,13 @@ We report $\mathrm{MAE}=n^{-1}\sum_i|\hat A_i-A_i|$,
 $\mathrm{WAPE}=\sum_i|\hat A_i-A_i|/\sum_iA_i$ and signed area bias
 $\sum_i(\hat A_i-A_i)/\sum_i A_i$. IoU is calculated from pooled
 pixel counts. For the CNN we read back 300 validation and holdout GeoTIFFs and
-recompute the pooled pixel counts against the official labels [9].
+recompute the pooled pixel counts against the official labels [2].
+Table~\ref{tab:a1-holdout} reports the holdout scores.
 
 \begin{table}[htbp]
 \centering\small
 \caption{Attachment-only results on 164 spatially separated holdout tiles.}
+\label{tab:a1-holdout}
 \begin{tabular}{lrrrrrrrr}
 \toprule
 Model & IoU & Prec. & Recall & MAE & FP & FN & Bias & WAPE \\
@@ -134,11 +136,12 @@ because their relative area errors have a zero denominator.
 Sixteen validation regions from the attachment RGB supply four
 illustrative groups. Rates are conditional on reference negatives
 for FP and reference positives for FN. Sample sizes and coverage
-make these diagnostics local to the selected regions.
+limit these diagnostics to the regions in Table~\ref{tab:a1-regions}.
 
 \begin{table}[htbp]
 \centering\small
 \caption{CNN and RF errors by RGB-interpreted validation region.}
+\label{tab:a1-regions}
 \begin{tabular}{lrrr}
 \toprule
 Region type & Reference positives & CNN FP / FN rate & RF FP / FN rate \\
@@ -189,6 +192,7 @@ uses a common bar scale across both panels. MAE is per tile.}
 
 Adding predictors yields the larger gain. Increasing the sample
 beyond 2,000 pixels per tile slightly raises IoU and area MAE.
+Figure~\ref{fig:a1-errors} illustrates paired holdout errors.
 
 \begin{figure}[!htbp]
 \centering

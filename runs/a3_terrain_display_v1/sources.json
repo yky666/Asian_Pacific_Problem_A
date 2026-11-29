@@ -1,0 +1,18 @@
+{
+  "dem": "Copernicus_DSM_COG_10_N22_00_E109_00_DEM.tif",
+  "dem_sha256": "e00ffc79241e6c70ea95097fbe9296b084ae1147b44120d340644f5039dde0b8",
+  "network": "HydroRIVERS_v10_as_shp.zip",
+  "network_sha256": "29780b0a75f90024f22e7e2029e5e3045f7325cda0528db65c5cc4c864b98525",
+  "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+  "river_url": "https://www.hydrosheds.org/products/hydrorivers",
+  "reservoir_source": "https://www.amap.com/place/B0FFGXAIC5",
+  "reservoir_lonlat": [
+    109.270656,
+    22.943005
+  ],
+  "display_resolution_m": 90,
+  "vertical_exaggeration": 8,
+  "terrain_cells": 42353,
+  "terrain_missing": 12097,
+  "river_segments": 6
+}
