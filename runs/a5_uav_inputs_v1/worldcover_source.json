@@ -1,0 +1,13 @@
+{
+  "source": "ESA_WorldCover_10m_2021_v200_N21E108_Map.tif",
+  "sha256": "bed57ab256b7943852154d10c7b2153fc96f5b8e6a203b6956e81a81e3a2bcfb",
+  "provider": "ESA WorldCover 2021 v200",
+  "license": "CC BY 4.0",
+  "bounds_utm49n": [
+    328000,
+    2530000,
+    335000,
+    2537000
+  ],
+  "resampling": "nearest"
+}

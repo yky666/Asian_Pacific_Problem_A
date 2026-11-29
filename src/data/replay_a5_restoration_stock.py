@@ -19,7 +19,7 @@ def inventory_cases():
                    C_releasable=q,C_staging=0,C_trapped=0,policy="balanced")
 
 
-def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True, evaluate=None, adjust_costs=None):
+def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True, evaluate=None, adjust_costs=None, extra_block=None, plans=PLANS):
     inputs,cfg,data,_,graph,_=prepare_replay(root)
     run=root/"runs"
     pair=run/"a5_expanded_backup_hubs_v1/report.json"
@@ -42,10 +42,15 @@ def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True, evaluat
     with previous.open(newline="",encoding="utf8") as f:
         old={(r["plan"],r["AB_state"],r["scenario"]):r for r in csv.DictReader(f)}
     results,summaries,dispatch=[],[],[]
-    for plan,selected in restore.items():
+    for plan in plans:
+        selected=restore[plan]
+        if extra_block is not None and evaluate is None:
+            raise ValueError("Extra road closures require a scenario evaluator")
         for state in HUB_STATES:
             failed={"AB_ready":None,"A_cut":0,"B_cut":1}[state]
             forced=graph["failed_edges"].copy()
+            if extra_block is not None:
+                forced|=extra_block(graph)
             if failed is not None:
                 forced|=(edges==hubs[failed]).any(axis=1)
             costs={}

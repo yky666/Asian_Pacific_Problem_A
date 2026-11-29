@@ -112,7 +112,7 @@ def centres(transform,shape,indices):
     return np.column_stack(transform*(c+.5,r+.5))
 
 
-def run(root,out):
+def run(root,out,*,external_evaluate=None, external_routes=None, extra_block=None):
     raster,screens=screen(root,BOUNDS)
     water=prepare_water(raster,screens)
     base_run=root/"runs/a5_grid6_handoff_v2/handoffs.csv"
@@ -227,9 +227,14 @@ def run(root,out):
                                          geom_feature(np.vstack((water_xy[-1],dry_xy)),"receive",record)))
                 checks.append(record)
             routes[state,case,profile]=result
+        if external_routes is not None:
+            external_routes(state,case,graph,hubs,cfg,weights,blocked,screens[case])
 
     def evaluate(plan,state,stock_label,data,od,stock,cfg):
         if plan!=FIVE:
+            return
+        if external_evaluate is not None:
+            external_evaluate(state,stock_label,data,od,stock,cfg,base_routes,independent,routes)
             return
         index={k:next(i for i,r in enumerate(data[k]["units"]) if r["unit_id"]==GRID) for k in CASES}
         dry_costs={k:od[k].copy() for k in CASES}
@@ -290,7 +295,10 @@ def run(root,out):
             if row["policy"].split("_")[1]=="0":
                 yield row
 
-    inputs,*_=replay(root,out,inventory_factory=stocks,baseline_only=False,evaluate=evaluate,adjust_costs=adjust)
+    inputs,*_=replay(root,out,inventory_factory=stocks,baseline_only=False,evaluate=evaluate,
+                      adjust_costs=adjust,extra_block=extra_block,plans=(FIVE,))
+    if external_evaluate is not None:
+        return (*inputs,raster,base_run),features
     out.mkdir(parents=True,exist_ok=False)
     for name,items in (("outcomes",rows),("handoffs",checks),("reduced_grids",reductions)):
         if items:
