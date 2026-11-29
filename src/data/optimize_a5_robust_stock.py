@@ -23,7 +23,7 @@ def rank10(rows):
     return {r["unit_id"] for r in scored[:10]}
 
 
-def optimize(data, costs, fixed, floors, cfg, *, temporary_capacity=150, include_flows=False):
+def optimize(data, costs, fixed, floors, cfg, *, temporary_capacity=150, include_flows=False, grid_floors=None):
     """One common integer stock vector, with separate dispatches by scenario."""
     limit=cfg["minutes_one_way_limit"]
     budget=cfg["main_supply_equivalents"]
@@ -61,6 +61,8 @@ def optimize(data, costs, fixed, floors, cfg, *, temporary_capacity=150, include
         row+=ns
         mat[row+target,cols]=1
         upper[row:row+len(d)]=d
+        if grid_floors is not None:
+            lower[row:row+len(d)]=grid_floors[k]
         row+=len(d)
         mat[row,z]=1
         mat[row,cols]=-1/d.sum()

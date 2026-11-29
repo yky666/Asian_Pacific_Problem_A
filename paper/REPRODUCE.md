@@ -148,3 +148,5 @@ Run python src/data/replay_a5_road_restoration.py . <fresh-run-directory> to rep
 Run python src/data/replay_a5_restoration_stock.py . <fresh-run-directory> for 216 crossed road and stock cases. Run python src/quality_checks/plot_a5_restoration_stock.py to reproduce the figure from the archived runs. The facility candidate extractor takes the archived Guangxi PBF as an external input and produces the packaged candidate CSV and GeoJSON. Its fingerprint is in the facility summary.
 
 Run python src/data/replay_a5_extra_segments.py . <fresh-run-directory> for the 2,340 stock and restoration scenarios, including 585 five-versus-seven pairs and new grid allocations. Run python src/quality_checks/plot_a5_extra_segments.py for the figure.
+
+Run python src/data/replay_a5_grid6_floor.py . <fresh-run-directory> to reproduce the grid minimum and displaced allocations. Run python src/quality_checks/plot_a5_grid6_floor.py to reproduce the archived figure.

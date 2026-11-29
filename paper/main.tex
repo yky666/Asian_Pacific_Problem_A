@@ -1459,6 +1459,44 @@ are confirmed. Later X474 and Yunbiao corridor works do not establish
 passage on the two unnamed links at 18:50 on 7 July. Candidate
 settlement points remain survey leads.
 \clearpage
+\section{Minimum Delivery to Priority Grid Six}
+\label{app:grid-six}
+We add $x_{gk}\ge L_{gk}$ to the grid delivery constraints for
+grid \texttt{331\_2533}. We test 25, 50, 75 and full supported
+demand in 2,808 scenario evaluations at a fixed 500 rations.
+Infeasible requests are flagged and replayed at the lower of demand
+and reachable stock. Five segments give no access to this grid.
+With seven segments, the strict flood supports 25, 50 or the full
+67.53 rations. A literal 75 exceeds strict demand. The central
+flood supports all four targets, with full demand of 101.43.
+The broad flood gives no access and the actual A4 rank is 16.
+No requested positive amount is guaranteed across all three floods.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/a5_grid6_floor.png}
+\caption{Grid-level protection in the conditional seven-segment graph.
+Panel B identifies reductions relative to the same seven-segment
+graph with no grid floor. The central full-demand example uses
+183 at each original backup and 134 planned at C, with 67 releasable.}
+\end{figure}
+
+The worst total gap is unchanged across the tested floors. For the
+central A-cut example in the figure, the full-demand rule moves
+101.43 rations into grid six, reducing allocation to grids
+\texttt{330\_2533} and \texttt{332\_2533} by 25.95 and 75.48 rations.
+Total delivery stays near 250 and top-ten coverage stays 12.74\%.
+These are the displaced allocations of the reported solution.
+Different tied allocations may distribute the reductions differently.
+
+The final modeled connectors are 233 and 251 m in the strict and
+central scenarios. All 48 and 52 samples along them intersect
+modeled new inundation, respectively. The straight links therefore
+provide planning reachability conditional on a verified handoff,
+and no field-access guarantee. Use the extra links when a specific
+grid-six obligation warrants redistribution and both the road
+and a safe last-mile transfer are verified.
+\clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}
 \input{recommendation_letter}

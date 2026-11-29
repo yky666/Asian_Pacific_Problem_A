@@ -19,7 +19,7 @@ def inventory_cases():
                    C_releasable=q,C_staging=0,C_trapped=0,policy="balanced")
 
 
-def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True):
+def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True, evaluate=None):
     inputs,cfg,data,_,graph,_=prepare_replay(root)
     run=root/"runs"
     pair=run/"a5_expanded_backup_hubs_v1/report.json"
@@ -67,6 +67,9 @@ def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True):
                 if failed is not None:
                     stock[3],stock[failed]=stock[3]+stock[failed],0
                 assert sum(stock)==500
+                if evaluate is not None:
+                    evaluate(plan,state,inventory,data,costs,np.array(stock),cfg)
+                    continue
                 ans,grids=optimize(data,costs,np.array(stock),dict.fromkeys(CASES,0),cfg,temporary_capacity=500)
                 label=dict(plan=plan,AB_state=state,C_preposition=q,A_placed=a,B_placed=b,stranded=stock[3])
                 if not baseline_only:

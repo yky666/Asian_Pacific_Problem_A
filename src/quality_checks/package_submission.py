@@ -148,6 +148,10 @@ def build(root, output, disclosure):
         "runs/a1_a2_holdout_support_v1/summary.json",
         "runs/a3_a4_hengzhou_evidence_v1/independent_20260707.json",
     ))
+    paths.update(Path("runs/a5_grid6_floor_v1")/name for name in (
+        "summary.json","outcomes.csv","reduced_grids.csv","connector_audit.csv",
+    ))
+    paths.add(Path("docs/source_notes/a5_grid6_floor_2026-11-29.md"))
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"

@@ -1,0 +1,4 @@
+scenario,node,lon,lat,length_m,sampled_points,new_wet_samples,old_water_samples,unknown_samples,field_status,alternate_handoff_replay
+strict,13192211312,109.3599071,22.9028953,232.87694309452726,48,48,0,0,unverified,not_assumed
+central,13192211312,109.3599071,22.9028953,251.3279257758386,52,52,0,0,unverified,not_assumed
+broad,4804714832,109.3578264,22.9003227,260.20542967877634,54,34,0,0,unverified,not_assumed
