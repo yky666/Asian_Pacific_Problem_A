@@ -135,12 +135,16 @@ effect of the added water channels and the training objective.
 
 \begin{table}[htbp]
 \centering\small
-\caption{P1 attachment-holdout results. FP and FN are areas in km$^2$;
-the last two rows form the matched pretraining comparison.}
+\caption{Archived A1 and A2 results on the 164-tile attachment holdout.
+FP and FN are areas in km$^2$. The last two rows form the matched
+pretraining comparison.}
+\label{tab:a1-a2-holdout}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Checkpoint & MAE (km$^2$/tile) & IoU & FP & FN \\
 \midrule
+A1 CNN, four optical bands and SAR & 0.0637 & 0.534 & 10.216 & 7.464 \\
+A1 CNN, RGB and SAR & 0.0733 & 0.496 & 11.994 & 8.024 \\
 \inputtablerows p1_rows.tex
 \bottomrule
 \end{tabular}
@@ -150,7 +154,7 @@ Across the matched controls, pretraining reduces absolute area error on
 90 of 164 tiles and moves signed area error from $-1.711$ to $+0.095$ km$^2$.
 The proxy false-alarm fraction changes from 4.67\% to 6.73\% on the
 attachment holdout and from 15.61\% to 36.07\% on the public holdout.
-The first row represents the frozen checkpoint used in Hengzhou
+The first P1 row represents the frozen checkpoint used in Hengzhou
 with MAE 0.0733 km$^2$. The matched attachment-only control is a separate
 fit with MAE 0.0729 km$^2$ at the same operating cutoff. Figure~\ref{fig:a2-paired-errors} checks whether the
 gain is visible at the tile level.
@@ -167,6 +171,16 @@ shows the paired change in error, including the 74 tiles where error rose [9].}
 The matched mean MAE falls by 14.5\%, but 74 of the 164 tiles worsen.
 The accompanying rise in historical-water false alarms limits the
 case for replacing the attachment-trained checkpoint in the event replay.
+
+We regenerated both A1 and A2 holdout validity rules from Attachment~1.
+All 164 masks agree pixel by pixel, and their reference counts match the
+A1 archive on each tile. Table~\ref{tab:a1-a2-holdout} compares the
+frozen operating points from the original validation protocols.
+Against the five-channel A1 CNN, pretrained P1 has a lower mean area
+error by about 0.0014~km$^2$ per tile and a lower pooled IoU
+(0.483 versus 0.534). Its lower area error also comes with more missed
+area. The archived protocols use different threshold criteria. The
+pooled comparison leaves the paired improvement over A1 unquantified.
 
 \subsection{Hard tiles and matched-omission comparisons}
 The validation fold has four 34-tile groups determined by the A1 RF
@@ -337,6 +351,10 @@ The consensus domain covers 52.45\% of the 99.9591 km$^2$ study box.
 The mapped area and share therefore describe that common domain.
 Agreement between sensors screens out some scene-specific detections,
 while unknown coverage and shared errors limit the interpretation.
+The 7 July masks represent inundation at the satellite observation
+times. Field reporting that morning records falling water in Liulan
+Village and continuing inundation in Dongxu Village [19]. The timing
+and extent of peak inundation across the study area remain unverified.
 
 On the 45.6212 km$^2$ that also supports the optical inputs, the frozen P1
 estimates 1.5106 km$^2$ (3.31\%) of new inundation with GF3B and
@@ -344,8 +362,10 @@ estimates 1.5106 km$^2$ (3.31\%) of new inundation with GF3B and
 prediction is 0.4050 km$^2$, of which 0.2166 km$^2$ intersects the
 4 July central water estimate. After removing this overlap, the common
 P1 estimate is 0.1884 km$^2$ (0.41\% of optical-valid support). The central radar-consensus result on this
-smaller valid region is 4.5482 km$^2$. Their spatial disagreement motivates
-carrying separate scenario masks into the downstream comparison.
+smaller valid region is 4.5482 km$^2$. This comparison fixes the two event
+acquisitions and the valid footprint. P1 and the radar consensus apply
+different mapping and agreement rules to those observations. Their spatial
+disagreement motivates separate masks in the downstream comparison.
 The three radar-consensus masks enter the primary
 A4--A5 comparison because they share a fixed observation footprint and
 separate pre-existing water, new inundation and recession. The P1 masks
@@ -401,10 +421,26 @@ earlier flooding in the disagreement zone.
 On 7 July, a separate Dianjian-1 and DP-15 study maps residual
 inundation along the Zhenlong River [11]. The published figure supplies
 spatial context; its source masks and support are not released with the
-article. Field reporting
-documents active flooding in Dongxu Village that morning [19]. These
-sources corroborate flooding at event scale. A co-temporal pixel-level
-reference over our common footprint is still unavailable.
+article. These sources corroborate flooding at event scale.
+
+We also checked the visible DP-15 flood overlay in Shan et al.~[11,
+Figure 5] against the expanded A3 masks on 7 July. Placement using
+the map ticks and scale gives a median offset of 52~m and a maximum
+of 133~m at 12 check points along the mapped G80. On the 1~km grid,
+we required 0.30~km$^2$ of A3 observation support and 0.02~km$^2$
+of positive area in each map to count co-location. Of the 50 cells
+with a visible DP-15 signal, 40, 49 and 50 also contain positive area
+under the strict, central and broad scenarios. Translating the
+published layer by up to 200~m along each axis gives 96.1--98.1\%
+co-location for the central case. The broad case already flags every
+eligible cell under this rule.
+
+The comparison uses visible positive areas in the printed map. Source
+coverage and classification rasters are needed to estimate pixel-level
+accuracy or to resolve the P1 disagreement quantitatively. The
+7 July DP-15 and Dianjian-1 catalogues list offline application [24].
+The next-day Sentinel-2B scene provides no optical check because its
+scene classification layer marks the expanded A3 domain as cloud [25].
 
 \subsection{Wider Radar Coverage Beyond the Planning Box}
 The wider window spans $109.17^\circ$--$109.38^\circ$ E and
@@ -1097,6 +1133,14 @@ Junior Middle School, 7 July 2026.
 \noindent [23] Nanning Rural Revitalization Group, Hengzhou flood response and
 road clearance, 13 July 2026.
 \newline\url{https://nnxczxjt.com/portal/article/index.html?cid=1&id=284&mid=}.\par Accessed 2026-11-29.\par
+\noindent [24] National Earth Observation Data Center, DP-15 and Dianjian-1
+imagery for the Guangxi flood of 7 July 2026. Catalogue records
+\url{https://doi.org/10.11878/db.202607.000028} and
+\url{https://doi.org/10.11878/db.202607.000024}.\par
+\noindent [25] Copernicus Sentinel-2 L2A, 8 July 2026, tile 49QCF.
+Scene classification layer accessed via Element 84 Earth Search,
+\url{https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_49QCF_20260708_0_L2A}.\par
+
 \normalsize
 \appendix
 \section{Software and Reproduction Materials}

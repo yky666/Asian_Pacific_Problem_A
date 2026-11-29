@@ -60,6 +60,24 @@ python src/data/compare_hengzhou_evidence.py \
 
 The script checks the source hashes, compares regional flood evidence on valid overlap, reapplies the A4 exposure and scoring rules, and exports the paired grid ranks. The [reported summary](../runs/a3_a4_hengzhou_evidence_v1/summary.json) specifies the observed dates and the limits of the comparison.
 
+### Verify A1 and A2 holdout support
+
+Run with the original Attachment 1 tar, Rasterio and NumPy:
+
+    python src/quality_checks/audit_a1_a2_holdout_support.py "/path/to/Attachment 1 Model Training Dataset.tar" runs/a2_team_per_class_rf_reference_v1/split.csv runs/a1_candidate_A_cnn_band4_v1/test_per_tile_metrics.csv runs/a1_a2_holdout_support_v1/summary.json
+
+The check verifies the original tar hash and rebuilds the two raster masks for all 164 tile IDs. The A1 rows in the A1?A2 comparison use the test metrics in runs/a1_band4_comparison_v1/summary.json. The archived P1 aggregates are in paper/p1_rows.tex. A paired score comparison also requires the per-tile P1 predictions or metric files.
+
+### Check the same-day DP-15 published overlay
+
+Download [Shan et al. Figure 5](https://mdpi-res.com/remotesensing/remotesensing-18-04011/article_deploy/html/images/remotesensing-18-04011-g005.png) as `shan_figure5.png`. Use the SCL asset of [S2B_49QCF_20260708_0_L2A](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_49QCF_20260708_0_L2A). The archived check reads the 20 m asset window at column 610 and row 2544, width 1093 and height 1014, with zero-based offsets, and retains the window CRS and transform in `s2_20260708_aoi_scl.tif`. The A3 footprint is in WGS84/UTM 49N. Its SCL values are 8 and 9, medium- and high-probability cloud.
+
+From the repository root with Rasterio, NumPy and Pillow installed, run:
+
+    python src/quality_checks/audit_a3_independent_evidence.py /path/to/shan_figure5.png /path/to/s2_20260708_aoi_scl.tif runs/a3_hengzhou_expanded_v1/expanded_masks.tif runs/a4_hengzhou_expanded_inputs_v1/roads_source.geojson runs/a3_a4_hengzhou_evidence_v1/independent_20260707.json
+
+The JSON records the input hashes, highway placement check and all nine translations. The visible printed DP-15 evidence supports coarse positive co-location on 1 km grids.
+
 ## Verify the archived experiment chain
 
 Extract the ZIP while preserving directories. Use Python 3.12 with NumPy 1.26.4 and Rasterio 1.4.4. For figure regeneration also install Matplotlib. From the package root run:

@@ -1,0 +1,10 @@
+{
+  "attachment_sha256": "e120bae499d868e486bdec8033db8f21ab80407d7a00d1913fafb043b5ccbff0",
+  "candidate_split_sha256": "2f7b3383afd2db1568d29c8376b4c2b7d451883d2abfe6f0764248f2e68eb467",
+  "archived_a1_tile_metrics_sha256": "a72616845de8e8835710f639472246a9cd691553cd434a152e8f353862380fdc",
+  "holdout_tiles": 164,
+  "pixelwise_support_agreement_tiles": 164,
+  "total_valid_pixels": 10372804,
+  "reference_positive_pixels": 369718,
+  "scope": "Reconstructed holdout masks only. No archived A2 scores were read."
+}
