@@ -27,12 +27,12 @@ ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "runs"
 FIGURES = ROOT / "paper/figures"
 REGION = RUNS / "a4_a5_hengzhou_expanded_v1"
-INK = "#193447"
-MUTE = "#4b6471"
+INK = "#172d3b"
+MUTE = "#4e6371"
 ROAD = "#788b95"
-WET = "#c64016"
-PRIORITY = "#563475"
-SEND = "#147c7f"
+WET = "#ae582e"
+PRIORITY = "#755682"
+SEND = "#106d65"
 HELD = "#a1adb8"
 
 
@@ -98,10 +98,10 @@ def exposure_map():
     limits = (1, 25, 50, 100, 200)
     colors = ["#eef7f5", "#d3ebe5", "#abdbcf", "#72c0b0", "#389a91", "#09656d"]
     labels = ("<1", "1–<25", "25–<50", "50–<100", "100–<200", "≥200")
-    outside, unknown, low = "#ffffff", "#dddce8", "#faf7ef"
-    entered_color = "#174d93"
+    outside, unknown, low = "#ffffff", "#d9d8e2", "#faf7ef"
+    entered_color = "#275c8b"
     cmap = ListedColormap([outside, unknown, low, *colors])
-    fig = plt.figure(figsize=(9.2, 5.65), facecolor="white")
+    fig = plt.figure(figsize=(9.2, 6.10), facecolor="white")
     source_names = dict(strict="q4_units_v2_strict.csv", central="q4_units_v3.csv", broad="q4_units_v2_broad.csv")
     with rasterio.open(RUNS/"a3_hengzhou_expanded_v1/expanded_masks.tif") as ds:
         assert ds.crs.to_epsg() == 32649
@@ -140,49 +140,49 @@ def exposure_map():
                     edge = entered_color if uid in entered else PRIORITY
                     ax.add_patch(Rectangle((x, y), 1, 1, fill=False, ec=edge, lw=1.10, zorder=5))
                     if ax is detail:
-                        ax.text(x+.23, y+.76, str(rank), color="white", fontsize=7.5, weight="bold",
+                        ax.text(x+.23, y+.76, str(rank), color="white", fontsize=10, weight="bold",
                                 ha="center", va="center", zorder=6,
                                 bbox=dict(boxstyle="round,pad=.13", fc=edge, ec="white", lw=.45))
                 for uid in exited:
                     ax.add_patch(Rectangle(xy[uid], 1, 1, fill=False, ec=PRIORITY, lw=1.10, ls="--", zorder=5))
                 ax.set(xlim=view[:2], ylim=view[2:], aspect="equal")
-                ax.tick_params(labelsize=7.8, length=2, colors=MUTE, labelleft=i==0)
+                ax.tick_params(labelsize=10.4, length=2, colors=MUTE, labelleft=i==0)
                 ax.spines[:].set_color("#9baeb4")
             overview.set(xticks=[314, 320, 326, 332], yticks=[2530, 2535, 2540, 2545])
             overview.add_patch(Rectangle((x0, y0), x1-x0, y1-y0, fill=False, ec=MUTE, ls=":", lw=.9, zorder=5))
             overview.set_title(case.title(), loc="left", color=INK, weight="bold", fontsize=13, pad=6)
             detail.set(yticks=[2532, 2534, 2536])
             share = len(baseline & set(top))
-            status = "Reference top ten" if case == "central" else f"{share}/10 retained vs. central"
-            fig.text(left, .237, status, fontsize=9.2, weight="bold", color=INK)
+            status = "Central reference" if case == "central" else f"{share}/10 retained"
+            fig.text(left, .237, status, fontsize=11.6, weight="bold", color=INK)
             if case != "central":
                 for label, ids, y, color in (("IN", entered, .200, entered_color), ("OUT", exited, .165, PRIORITY)):
-                    fig.text(left, y, label, color=color, weight="bold", fontsize=7.8)
-                    fig.text(left+.04, y, "  ".join(uid.split("_", 2)[2] for uid in ids), color=INK, fontsize=7.8)
+                    fig.text(left, y, label, color=color, weight="bold", fontsize=10)
+                    fig.text(left+.04, y, ", ".join(uid.split("_", 2)[2] for uid in ids), color=INK, fontsize=10)
             print(f"A4 {case}: {sum(pop[u] for u in assessed):.2f} exposed, "
                   f"{summary['roads_potentially_exposed_m']/1000:.4f} km roads, {share}/10 retained; "
                   f"in={entered}; out={exited}")
 
-    fig.text(.025, .65, "UTM 49N northing (km)", rotation="vertical", va="center", color=MUTE, fontsize=9)
-    fig.text(.025, .36, "Priority corridor", rotation="vertical", va="center", color=MUTE, fontsize=8.5)
-    fig.text(.955, .972, "Coordinates in UTM 49N (km)", ha="right", color=MUTE, fontsize=8.2)
-    fig.text(.082, .126, "Estimated exposed residents per assessed grid", color=INK, fontsize=9, weight="bold")
+    fig.text(.025, .65, "Northing (km)", rotation="vertical", va="center", color=MUTE, fontsize=11)
+    fig.text(.025, .36, "Corridor inset", rotation="vertical", va="center", color=MUTE, fontsize=8.5)
+    fig.text(.955, .972, "Easting and northing in UTM 49N (km)", ha="right", color=MUTE, fontsize=10.8)
+    fig.text(.082, .126, "Estimated exposed residents per grid", color=INK, fontsize=9, weight="bold")
     people = [Patch(fc=color, ec="#859da3", lw=.35, label=label) for color, label in zip(colors, labels, strict=True)]
     fig.legend(handles=people, loc="center left", bbox_to_anchor=(.076, .10), ncol=6, frameon=False,
-               fontsize=8.4, columnspacing=1.0, handlelength=1.25)
+               fontsize=11, columnspacing=1.0, handlelength=1.25)
     fig.legend(handles=[
         Line2D([], [], color=WET, lw=1.7, label="Potential road exposure"),
         Line2D([], [], color=ROAD, lw=1, label="Mapped roads"),
         Patch(fc=unknown, ec="#9ba8ab", lw=.35, label="Unknown flood status"),
-        Patch(fc=low, ec="#9ba8ab", lw=.35, label="Below assessment support"),
-    ], loc="center left", bbox_to_anchor=(.075, .06), ncol=4, frameon=False, fontsize=8,
+        Patch(fc=low, ec="#9ba8ab", lw=.35, label="Low support"),
+    ], loc="center left", bbox_to_anchor=(.075, .060), ncol=4, frameon=False, fontsize=10.4,
         columnspacing=1.0, handlelength=1.4)
     fig.legend(handles=[
         Patch(fc="none", ec=PRIORITY, label="Top ten / reference"),
         Patch(fc="none", ec=entered_color, label="Entered top ten"),
         Patch(fc="none", ec=PRIORITY, ls="--", label="Exited top ten"),
     ], loc="center left", bbox_to_anchor=(.075, .025), ncol=3, frameon=False,
-        fontsize=8, columnspacing=1.1, handlelength=1.4)
+        fontsize=10.4, columnspacing=1.1, handlelength=1.4)
     fig.savefig(FIGURES/"a4_exposure_priority_roads.png", dpi=300, facecolor="white")
     plt.close(fig)
 
@@ -221,8 +221,8 @@ def scenario_panel(ax, case, stock, used, result):
     ax.axis("off")
     ax.add_patch(Rectangle((0, 0), 1, 1, ec="#d5dfe2", fc="#f9fbfc", lw=.8))
     ax.text(.06, .935, case.title(), color=INK, fontsize=14, fontweight="bold", va="center")
-    ax.text(.18, .851, "STOCK", color=MUTE, fontsize=8, weight="bold", ha="center")
-    ax.text(.94, .851, "AFTER DISPATCH", color=MUTE, fontsize=8, weight="bold", ha="right")
+    ax.text(.18, .851, "STOCK", color=MUTE, fontsize=10.2, weight="bold", ha="center")
+    ax.text(.94, .851, "DISPATCH", color=MUTE, fontsize=10.2, weight="bold", ha="right")
 
     x0, x1, scale = .14, .84, .00052
     for site, label, text_y, bottom in (
@@ -232,7 +232,7 @@ def scenario_panel(ax, case, stock, used, result):
         total = stock[site]
         sent = used[site]
         held = max(0, total - sent)
-        ax.text(.06, text_y, f"{label}  ·  {total:d}", color=INK, fontsize=9.5, va="center", weight="bold")
+        ax.text(.06, text_y, f"{label}  ·  {total:d}", color=INK, fontsize=11, va="center", weight="bold")
         ax.add_patch(Rectangle((x0-.02, bottom), .02, total*scale, fc=INK))
         for portion, offset, shift, color in ((sent, 0, -.014, SEND), (held, sent, .010, HELD)):
             if portion > 1e-6:
@@ -244,18 +244,18 @@ def scenario_panel(ax, case, stock, used, result):
     ax.hlines([.418, .238], .06, .94, color="#d9e3e6", lw=.75)
     headers = (("Entrance", .06, "left"), ("Sent", .64, "right"), ("Held", .94, "right"))
     for label, x, align in headers:
-        ax.text(x, .385, label, fontsize=8.5, color=MUTE, ha=align, va="center", weight="bold")
+        ax.text(x, .385, label, fontsize=10.8, color=MUTE, ha=align, va="center", weight="bold")
     for site, label, y in (("west_ingress", "West", .329), ("southeast_ingress", "Southeast", .275)):
-        ax.text(.06, y, label, fontsize=9, color=INK, va="center")
-        ax.text(.64, y, f"{used[site]:,.2f}", fontsize=9, color=INK, ha="right", va="center")
-        ax.text(.94, y, f"{max(0, stock[site]-used[site]):,.2f}", fontsize=9, color=INK, ha="right", va="center")
+        ax.text(.06, y, label, fontsize=11, color=INK, va="center")
+        ax.text(.64, y, f"{used[site]:,.2f}", fontsize=11, color=INK, ha="right", va="center")
+        ax.text(.94, y, f"{max(0, stock[site]-used[site]):,.2f}", fontsize=11, color=INK, ha="right", va="center")
 
-    ax.text(.06, .175, "Top ten delivered", color=INK, fontsize=8.8, va="center")
+    ax.text(.06, .175, "To top ten", color=INK, fontsize=10.4, va="center")
     ax.text(.94, .175, f"{result['top10_delivered']:,.2f}", color=SEND, fontsize=12, va="center",
             ha="right", weight="bold")
-    ax.text(.94, .129, f"{result['top10_coverage']:.1%} of top-ten demand",
-            color=MUTE, fontsize=8.2, ha="right", va="center")
-    ax.text(.06, .065, "All-grid gap", color=INK, fontsize=8.8, va="center")
+    ax.text(.94, .129, f"{result['top10_coverage']:.1%} of their demand",
+            color=MUTE, fontsize=10.2, ha="right", va="center")
+    ax.text(.06, .065, "All-grid gap", color=INK, fontsize=10.4, va="center")
     ax.text(.94, .065, f"{result['gap']:,.2f}", color="#974823", fontsize=12, va="center",
             ha="right", weight="bold")
 
@@ -283,9 +283,9 @@ def dispatch_flow():
 
     fig.legend(handles=[Patch(fc=SEND, label="Sent"), Patch(fc=HELD, label="Held at entrance")],
                loc="center left", bbox_to_anchor=(.014, .054), ncol=2, frameon=False,
-               fontsize=9, handlelength=1.6)
-    fig.text(.96, .054, "500 stocked  ·  North entrance: 0 sent / 0 held in all scenarios",
-             ha="right", va="center", color=MUTE, fontsize=9)
+               fontsize=11, handlelength=1.6)
+    fig.text(.96, .054, "500 rations stocked  ·  North: 0 stocked",
+             ha="right", va="center", color=MUTE, fontsize=11)
     fig.savefig(FIGURES / "a5_stock_dispatch_flow.png", dpi=300, facecolor="white")
     plt.close(fig)
 

@@ -11,6 +11,8 @@ from matplotlib.path import Path as DrawPath
 import numpy as np
 from PIL import Image
 
+from plot_submission_decisions import paired_error_arrays
+
 
 ROOT = Path(__file__).resolve().parents[2]
 FIGURES = ROOT / "paper/figures"
@@ -60,72 +62,77 @@ def thumbnail(ax, source, crop, placement):
 
 
 def study_architecture():
-    fig, ax = canvas(10.8, 5.50, (0, 12, 0, 6.12))
+    # Match the 146.4 mm A4 text block. Font sizes are final print sizes.
+    fig, ax = canvas(146.4/25.4, 3.65, (0, 12, 0, 7.62))
+    xs, widths = (.05, 3.95, 8.62), (3.36, 4.10, 3.33)
     colors = (BLUE, PURPLE, TEAL)
-    xs = (.10, 3.88, 8.53)
-    widths = (3.36, 4.14, 3.36)
-    top, bottom = 3.04, .37
+    top, bottom = 3.75, .64
     for x, w, color, title in zip(xs, widths, colors, (
-            "Attachment evidence", "Event reconstruction", "Response decisions"), strict=True):
-        ax.text(x+.01, 5.95, title, size=13.2, color=color, weight="bold", va="center")
-        ax.hlines(5.70, x, x+w, color=color, alpha=.35, lw=.85)
+            "Tile-scale evidence", "Event reconstruction", "Rescue planning"), strict=True):
+        ax.text(x+.02, 7.40, title, size=9.5, color=color, weight="bold", va="center")
+        ax.hlines(7.17, x, x+w, color=color, alpha=.55, lw=.8)
 
-    def module(col, y, h, tag, title):
+    def module(col, y, h, title):
         x, w, color = xs[col], widths[col], colors[col]
-        box(ax, x, y, w, h, "#bfcdd2", "white", lw=.75)
-        ax.plot([x+.12, x+w-.12], [y+h-.055]*2, color=color, lw=2.05, solid_capstyle="round")
-        ax.text(x+.17, y+h-.29, tag, color=color, fontsize=11.6, fontweight="bold", va="center")
-        ax.text(x+.65, y+h-.29, title, color=INK, fontsize=11.5, fontweight="bold", va="center")
+        box(ax, x, y, w, h, "#bfcdd2", "white", lw=.65)
+        ax.hlines(y+h-.05, x+.08, x+w-.08, color=color, lw=1.65)
+        ax.text(x+.15, y+h-.36, title, color=color, fontsize=9, weight="bold", va="center")
 
-    def metric(col, y, title, subtitle):
+    def metric(col, y, label, detail):
         x, w, color = xs[col], widths[col], colors[col]
-        ax.hlines(y+.60, x+.15, x+w-.15, color="#e0e7e9", lw=.7)
-        ax.text(x+.17, y+.43, title, size=10.3, color=color, weight="bold", va="center")
-        ax.text(x+.17, y+.19, subtitle, size=8.8, color=MUTE, va="center")
+        ax.hlines(y+.86, x+.15, x+w-.15, color="#dce5e8", lw=.65)
+        ax.text(x+.15, y+.58, label, size=8.1, color=color, weight="bold", va="center")
+        ax.text(x+.15, y+.23, detail, size=8, color=INK, va="center")
 
-    module(0, top, 2.48, "A1", "Segmentation")
+    module(0, top, 3.14, "A1  Segmentation")
     examples = "a1_cnn_rf_test_examples.png"
-    for i, (left, right, label) in enumerate(((.010, .149, "RGB"),
-                                               (.179, .314, "Reference"),
-                                               (.854, .987, "CNN errors"))):
-        x = .26 + i*1.03
-        thumbnail(ax, examples, (left, .075, right, .430), (x, 3.87, .94, 1.08))
-        ax.text(x+.47, 3.78, label, color=MUTE, size=8.65, ha="center")
-    metric(0, top, "0.534 IoU on 164 held-out tiles", "Tile 1854: RGB, reference and CNN errors")
+    for i, (left, right, label) in enumerate(((.010, .149, "RGB"), (.179, .314, "Label"),
+                                               (.854, .987, "Error"))):
+        x = .13 + i*1.08
+        thumbnail(ax, examples, (left, .075, right, .430), (x, 4.99, 1.03, 1.26))
+        ax.text(x+.515, 4.82, label, color=INK, size=8, ha="center")
+    metric(0, top, "CNN IoU 0.534", "164 spatial holdout tiles")
 
-    module(0, bottom, 2.48, "A2", "Fusion and intensity")
-    thumbnail(ax, "a2_paired_area_errors.png", (.005, .006, .995, .985), (.22, .99, 3.10, 1.31))
-    metric(0, bottom, "MAE 0.0729 → 0.0623 km² per tile", "Paired pretraining comparison")
+    module(0, bottom, 2.91, "A2  Flood fusion")
+    control, pretrained = paired_error_arrays()
+    paired = ax.inset_axes((.31, 1.62, 2.82, 1.27), transform=ax.transData)
+    limit = 1.04 * max(control.max(), pretrained.max())
+    paired.plot([0, limit], [0, limit], ls="--", color=MUTE, lw=.7)
+    for mask, color in ((pretrained < control, TEAL), (pretrained > control, ORANGE)):
+        paired.scatter(control[mask], pretrained[mask], s=5, alpha=.72, color=color, linewidths=0)
+    paired.set(xlim=(0, limit), ylim=(0, limit), xticks=[], yticks=[])
+    paired.spines[["top", "right"]].set_visible(False)
+    for name in ("left", "bottom"):
+        paired.spines[name].set_color("#acbac2")
+    metric(0, bottom, "0.0729 → 0.0623 km²", "Area MAE per tile")
 
-    module(1, bottom, 5.15, "A3", "Hengzhou inundation")
+    module(1, bottom, 6.25, "A3  Hengzhou inundation")
     terrain = "a3_terrain_overlay.png"
-    thumbnail(ax, terrain, (.145, .160, .535, .828), (4.13, 3.31, 3.65, 1.71))
-    ax.text(4.05, 3.22, "Relief and reservoir setting", size=8.8, color=MUTE)
-    thumbnail(ax, terrain, (.662, .136, .974, .795), (4.22, 1.05, 2.3, 2.00))
-    tx = 6.53
-    ax.text(tx, 2.78, "Common support", color=TEAL, size=9.5, weight="bold")
-    ax.text(tx, 2.52, "163.01 km²", color=INK, size=10)
-    ax.text(tx, 2.13, "Radar scenarios", color=TEAL, size=9.5, weight="bold")
-    ax.text(tx, 1.84, "Strict\nCentral\nBroad", color=MUTE, va="top", size=9, linespacing=1.35)
-    metric(1, bottom, "24.38 km² central new inundation", "Terrain and full-window plan view")
+    thumbnail(ax, terrain, (.145, .160, .535, .828), (4.10, 4.26, 3.8, 1.98))
+    thumbnail(ax, terrain, (.662, .136, .974, .795), (4.09, 1.58, 2.25, 2.49))
+    ax.text(6.43, 3.63, "Shared radar\ncoverage", size=8, color=INK, va="top",
+            linespacing=1.13)
+    ax.text(6.43, 2.69, "163.01 km²", size=8.3, color=PURPLE, weight="bold")
+    metric(1, bottom, "24.38 km² newly flooded", "Central radar scenario")
 
-    module(2, top, 2.48, "A4", "Disaster severity")
-    thumbnail(ax, "a4_exposure_priority_roads.png", (.385, .547, .654, .733), (8.77, 3.75, 2.88, 1.25))
-    metric(2, top, "174 assessed grids · 13 indicators", "Central priority corridor")
+    module(2, top, 3.14, "A4  Disaster severity")
+    thumbnail(ax, "a4_exposure_priority_roads.png", (.385, .540, .654, .735), (8.72, 4.68, 3.13, 1.59))
+    metric(2, top, "174 assessed grids", "13 severity indicators")
 
-    module(2, bottom, 2.48, "A5", "Relief dispatch")
-    thumbnail(ax, "a5_stock_dispatch_flow.png", (.687, .199, .974, .511), (8.72, 1.11, 2.95, 1.18))
-    metric(2, bottom, "500 rations · scenario dispatch", "Broad case: sent versus held at entrances")
+    module(2, bottom, 2.91, "A5  Relief dispatch")
+    thumbnail(ax, "a5_stock_dispatch_flow.png", (.683, .202, .982, .507), (8.72, 1.51, 3.11, 1.43))
+    metric(2, bottom, "284 held · 216 sent", "Broad case, 500 rations")
 
-    arrow(ax, [(3.48, 1.59), (3.85, 1.59)], PURPLE, dashed=True)
-    ax.plot([8.03, 8.26, 8.26, 8.26], [2.94, 2.94, 4.25, 1.59], color=TEAL, lw=1.02)
-    arrow(ax, [(8.26, 4.25), (8.50, 4.25)], TEAL)
-    arrow(ax, [(8.26, 1.59), (8.50, 1.59)], TEAL)
+    arrow(ax, [(3.43, 2.40), (3.92, 2.40)], PURPLE, dashed=True)
+    # Both downstream analyses share the radar masks and their observation support.
+    ax.plot([8.06, 8.32, 8.32, 8.32], [3.45, 3.45, 5.18, 2.20], color=TEAL, lw=1.15)
+    arrow(ax, [(8.32, 5.18), (8.59, 5.18)], TEAL)
+    arrow(ax, [(8.32, 2.20), (8.59, 2.20)], TEAL)
 
-    arrow(ax, [(.16, .12), (.53, .12)], PURPLE, dashed=True)
-    ax.text(.67, .12, "Frozen P1 transfer check", size=8.8, color=MUTE, va="center")
-    arrow(ax, [(6.36, .12), (6.73, .12)], TEAL)
-    ax.text(6.88, .12, "Radar masks and support for planning", size=8.8, color=MUTE, va="center")
+    arrow(ax, [(.10, .20), (.49, .20)], PURPLE, dashed=True)
+    ax.text(.64, .20, "Frozen P1 transfer check", size=8.25, color=INK, va="center")
+    arrow(ax, [(6.11, .20), (6.52, .20)], TEAL)
+    ax.text(6.69, .20, "Radar scenarios for A4 and A5", size=8.25, color=INK, va="center")
     save(fig, "workflow_revised.pdf")
 
 
@@ -188,7 +195,7 @@ def area_comparison():
     area.barh(y, outside, left=inside, height=.51, color="#409387", label="Added area")
     area.scatter(net, y, marker="D", s=31, fc="white", ec=INK, lw=1.1, zorder=3, label="Net water gain")
     for i, value in enumerate(total):
-        area.text(value+1.0, i, f"{value:.2f}", va="center", size=10, color=INK, weight="bold")
+        area.text(value+1.0, i, f"{value:.2f}", va="center", size=12.7, color=INK, weight="bold")
     area.set(yticks=y, yticklabels=cases, ylim=(2.55,-.55), xlim=(0, 67), xticks=[0, 15, 30, 45, 60],
              xlabel="Area (km²)")
     area.set_title("New inundation by footprint", loc="left", fontweight="bold", color=INK, size=12)
@@ -196,8 +203,8 @@ def area_comparison():
     area.set_axisbelow(True)
     area.spines[["left","top","right"]].set_visible(False)
     area.spines["bottom"].set_color("#a8b7be")
-    area.tick_params(length=0, labelsize=9, colors=MUTE)
-    area.xaxis.label.set_color(MUTE)
+    area.tick_params(length=0, labelsize=12, colors=MUTE)
+    area.xaxis.label.set(color=MUTE, fontsize=12)
 
     support.axis("off")
     support.set(xlim=(0,1), ylim=(0,1))
@@ -206,10 +213,10 @@ def area_comparison():
     support.add_patch(Rectangle((0,.60), obs, .13, fc=TEAL, ec="none"))
     support.add_patch(Rectangle((obs,.60), 1-obs, .13, fc="#d9d8e2", ec="none"))
     support.text(0,.84,f"{obs:.0%} observed", size=14, color=TEAL, weight="bold")
-    support.text(0,.42,f"{coverage:.2f} km² common support", size=9.7, color=INK)
-    support.text(0,.27,f"{unknown:.2f} km² unknown", size=9.7, color=MUTE)
+    support.text(0,.42,f"{coverage:.2f} km² valid", size=12.8, color=INK)
+    support.text(0,.27,f"{unknown:.2f} km² unknown", size=12.8, color=MUTE)
     fig.legend(*area.get_legend_handles_labels(), loc="lower left", bbox_to_anchor=(.085,.035),
-               frameon=False, ncol=3, fontsize=9, handlelength=1.4, columnspacing=1.2)
+               frameon=False, ncol=3, fontsize=11.6, handlelength=1.4, columnspacing=1.2)
     save(fig, "a3_area_revised.pdf")
 
 

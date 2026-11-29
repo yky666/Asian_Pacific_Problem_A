@@ -87,10 +87,14 @@ The JSON records the input hashes, highway placement check and all nine translat
 
 Run the following command from the project root to reproduce the
 study architecture, the P1 network and the A3 core/added area comparison.
-The study architecture crops five archived figures: the A1 matched holdout
-examples, the A2 paired area errors, the A3 terrain and plan view, the A4
-central priority corridor and the A5 broad-scenario stock flows.
-The A3 area panel reads the frozen expanded coverage summary.
+The study architecture uses the A1 matched holdout examples, the paired
+A2 holdout errors, the A3 terrain and plan view, the A4 central priority
+corridor and the A5 broad-scenario stock flows. Its text is sized for
+the template's 146.4 mm A4 text block. The A2 inset reads the same
+paired tables as the full-size comparison. The A3 area panel reads
+the frozen expanded coverage summary. Regenerate the paired-error,
+terrain and A4/A5 summary figures before rebuilding the architecture
+when their inputs change.
 
     python src/quality_checks/plot_paper_review_figures.py
 

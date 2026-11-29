@@ -28,7 +28,7 @@ RIVERS = RAW/"HydroRIVERS_v10_as_shp.zip"
 RESERVOIR = (109.270656,22.943005)
 STEP = 90
 VE = 8
-PALETTE = ("#ffffff","#b8aabd","#e8e4cd","#19496e","#40abc8","#e07735")
+PALETTE = ("#ffffff","#d9d8e2","#e8e4cd","#19496e","#40abc8","#e07735")
 INK = "#24343e"
 RIVER = "#22765f"
 CORE = "#703c7a"
@@ -169,8 +169,8 @@ def plot():
     for axis in (ax.xaxis,ax.yaxis,ax.zaxis):
         axis.pane.set_facecolor("#f0f2f3")
         axis.pane.set_edgecolor("#dce2e4")
-    ax.tick_params(labelsize=7,pad=0)
-    ax.xaxis.label.set_size(8); ax.yaxis.label.set_size(8); ax.zaxis.label.set_size(8)
+    ax.tick_params(labelsize=10.5,pad=0)
+    ax.xaxis.label.set_size(11); ax.yaxis.label.set_size(11); ax.zaxis.label.set_size(11)
 
     flat=fig.add_axes([.655,.235,.325,.635])
     extent=np.array([bounds.left,bounds.right,bounds.bottom,bounds.top])/1000
@@ -182,28 +182,28 @@ def plot():
     edge=np.array(project.transform(np.linspace(report["extent_wgs84"][0],report["extent_wgs84"][2],100),
                                    np.full(100,23.0001388889)))/1000
     flat.plot(*edge,c="#4c4e54",ls=":",lw=.9)
-    flat.text(.034,.976,"No local elevation tile north of dotted line",transform=flat.transAxes,va="top",
-              fontsize=6.3,color=INK,bbox=dict(fc="white",ec="none",alpha=.9,pad=1.5))
+    flat.text(.034,.976,"Elevation unavailable north of line",transform=flat.transAxes,va="top",
+              fontsize=9.3,color=INK,bbox=dict(fc="white",ec="none",alpha=.9,pad=1.5))
     flat.scatter(*(reservoir/1000),s=22,fc="white",ec="#183d53",lw=.9,zorder=5)
     flat.annotate("Liulan Reservoir",reservoir/1000,xytext=(-38,24),textcoords="offset points",ha="center",
-                  fontsize=7.9,fontweight="bold",color=INK,arrowprops=dict(arrowstyle="-",lw=.75,color=INK),
+                  fontsize=11,fontweight="bold",color=INK,arrowprops=dict(arrowstyle="-",lw=.75,color=INK),
                   bbox=dict(fc="white",ec="none",alpha=.88,pad=1.3))
     flat.set(xlim=extent[:2],ylim=extent[2:],xticks=[315,320,325,330],yticks=[2530,2535,2540,2545],
              xlabel="UTM 49N easting (km)")
-    flat.xaxis.label.set_size(8)
-    flat.tick_params(labelsize=7)
+    flat.xaxis.label.set_size(11)
+    flat.tick_params(labelsize=10.5)
     flat.spines[:].set_color("#a1a9ad")
     fig.text(.042,.938,"A   Terrain and inundation",color=INK,fontsize=11,fontweight="bold")
     fig.text(.043,.905,"Copernicus surface elevation  |  8x vertical exaggeration",color=INK,fontsize=8)
     fig.text(.650,.938,"B   Complete plan view",color=INK,fontsize=11,fontweight="bold")
     fig.text(.650,.905,f"{areas[0]:.2f} + {areas[1]:.2f} = {sum(areas[:2]):.2f} km² new inundation",
              color=INK,fontsize=8)
-    handles=[Patch(fc=PALETTE[i],label=label) for i,label in ((4,"New flood inside original box"),
-              (5,"New flood in added area"),(3,"Pre-event water"),(1,"Unknown flood status"),(2,"Observed, no new flood"))]
+    handles=[Patch(fc=PALETTE[i],label=label) for i,label in ((4,"New flood in core"),
+              (5,"New flood outside core"),(3,"Pre-event water"),(1,"Unknown flood status"),(2,"Observed, no new flood"))]
     handles.extend([Line2D([],[],color=RIVER,label="Mapped rivers"),Line2D([],[],color=CORE,ls="--",label="Original box"),
                     Line2D([],[],color=INK,label="Expanded boundary")])
     fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.01),ncol=4,frameon=False,
-               fontsize=7.7,handlelength=1.55,columnspacing=1.0)
+               fontsize=10.5,handlelength=1.55,columnspacing=.85)
     fig.savefig(ROOT/"paper/figures/a3_terrain_overlay.png",dpi=300,facecolor="white")
     print(f"Inside: {areas[0]:.4f}, added: {areas[1]:.4f}, radar unknown: {areas[2]:.4f} km^2")
 

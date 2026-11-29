@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIGURES = ROOT / "paper/figures"
 
 
-def paired_errors():
+def paired_error_arrays():
     def read(run):
         with (ROOT / f"runs/{run}/test_comparison_per_tile.csv").open(newline="", encoding="utf-8") as stream:
             return {row["sample_id"]: row for row in csv.DictReader(stream)}
@@ -27,19 +27,24 @@ def paired_errors():
     assert all(abs(float(control[k]["valid_m2"])-float(transfer[k]["valid_m2"])) < 1e-5 for k in control)
     x = np.array([float(control[k]["absolute_error_m2"])/1e6 for k in control])
     y = np.array([float(transfer[k]["absolute_error_m2"])/1e6 for k in control])
+    return x, y
+
+
+def paired_errors():
+    x, y = paired_error_arrays()
     improves = y < x - 1e-12
     worsens = y > x + 1e-12
     assert (improves.sum(), worsens.sum()) == (90, 74)
-    fig, (ax, hist) = plt.subplots(1, 2, figsize=(9.2, 3.9), layout="constrained")
+    fig, (ax, hist) = plt.subplots(1, 2, figsize=(8.1, 3.5), layout="constrained")
     limit = 1.06 * max(x.max(), y.max())
     ax.plot([0,limit], [0,limit], linestyle="--", color="#78878f", linewidth=1)
-    palette = ("#237b90", "#be792e")
+    palette = ("#106d65", "#ae582e")
     for mask, color, label in zip((improves, worsens), palette, ("Lower error", "Higher error"), strict=True):
         ax.scatter(x[mask], y[mask], s=21, alpha=.75, color=color, edgecolors="none",
                    label=f"{label} · {mask.sum()}")
-    ax.set(title="Paired attachment holdout", xlabel="Attachment-trained absolute error (km²)",
+    ax.set(title="Paired attachment holdout", xlabel="Attachment-only error (km²)",
            ylabel="Pretrained absolute error (km²)", xlim=(0, limit), ylim=(0, limit))
-    ax.legend(frameon=False, loc="upper left", fontsize=8)
+    ax.legend(frameon=False, loc="upper left", fontsize=11)
     delta = y - x
     bins = np.linspace(-1.01*abs(delta).max(), 1.01*abs(delta).max(), 25)
     heights, edges, bars = hist.hist(delta, bins=bins, color="#9ebac6", edgecolor="white")
@@ -48,12 +53,17 @@ def paired_errors():
     hist.axvline(0, color="#667983", linewidth=1, linestyle="--")
     hist.axvline(delta.mean(), color="#263941", linewidth=1.15,
                  label=f"Mean change {delta.mean():+.3f} km²")
-    hist.set(title="Distribution of paired error changes",
-             xlabel="Pretrained error minus control error (km²)", ylabel="Tiles")
-    hist.legend(frameon=False, fontsize=8)
+    hist.set(title="Paired error changes",
+             xlabel="Paired change in error (km²)", ylabel="Tiles")
+    hist.set_ylim(top=1.17*max(heights))
+    hist.legend(frameon=False, loc="upper right", fontsize=11)
     for panel in (ax, hist):
+        panel.tick_params(labelsize=11, colors="#4e6371")
+        panel.xaxis.label.set_size(11)
+        panel.yaxis.label.set_size(11)
+        panel.title.set(size=12, weight="bold", color="#172d3b")
         panel.spines[["top", "right"]].set_visible(False)
-    fig.savefig(FIGURES / "a2_paired_area_errors.png", dpi=210)
+    fig.savefig(FIGURES / "a2_paired_area_errors.png", dpi=300)
     plt.close(fig)
 
 
