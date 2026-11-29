@@ -13,8 +13,8 @@ spatial autocorrelation of 0.958 and mean digital numbers of 40.6
 over open water and 119.6 over land. The continuous spatial structure
 and darker response over water are consistent with a near-infrared
 band. We therefore use NIR as the working name for the stored channel.
-The original spectral band mapping is unverified. The ablation below
-tests the channel's predictive contribution.
+The spectral band map requires original product metadata for confirmation. The ablation below
+tests the stored channel's predictive contribution.
 Label 1 is the official reference for evaluation. In four optical regions interpreted as apparent pre-event
 open water, 64 of 1,090 valid pixels carry label 1. This local check
 supports reporting area against the supplied reference with the label
@@ -123,12 +123,12 @@ Lee threshold & 0.214 & 0.276 & 0.489 & 0.236 & 35.537 & 14.185 & $+76.89$ & 139
 \end{table}
 
 All four runs have the same valid pixels on all 300 validation and
-holdout tiles. Adding NIR to the CNN increases holdout IoU by
+holdout tiles. Adding the fourth channel to the CNN increases holdout IoU by
 3.80 percentage points and reduces area MAE by 13.2\%. The RF gains
 1.20 IoU points and its MAE rises by 1.37\%. With NIR in both
 models the CNN gives higher IoU and lower area MAE. The RF retains
 its engineered SAR statistics and fixed cutoff. The comparison
-measures the effect of the stored NIR input under the recorded setups.
+measures the effect of the stored input under the recorded setups.
 The primary CNN gives
 F1 of 0.6965 and estimates 30.522 km$^2$ against 27.770 km$^2$ of reference.
 

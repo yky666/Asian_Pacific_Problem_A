@@ -34,21 +34,19 @@ estimates to disaster grading and dispatch decisions.
 \smallskip
 \noindent\textbf{Problem 1 --- Mapping new inundation.}
 A \textbf{five-channel convolutional neural network (CNN)} combines four
-pre-event optical channels with post-event SAR. On 164 spatially held-out
-tiles, using the fourth optical channel (inferred near-infrared, NIR)
-in both models gives IoU of
-0.5343 for the CNN and 0.3976 for the random forest, with per-tile area
-MAE of 0.0637 and 0.1243 km$^2$, respectively. A \textbf{paired channel
-ablation} finds that NIR reduces CNN area MAE by 13.2\%.
+pre-event optical channels with post-event SAR. With both models using
+the stored fourth channel, CNN and random forest IoU are 0.5343 and 0.3976
+on 164 spatially held-out tiles, and area MAE is 0.0637 and 0.1243 km$^2$.
+A \textbf{paired ablation} attributes a 13.2\% reduction in CNN area MAE
+to the added channel. Its near-infrared (NIR) identity is inferred.
 
 \smallskip
 \noindent\textbf{Problem 2 --- Fusion and flood intensity.}
-A \textbf{dual-stream convolutional model (P1)} incorporates earlier
-water evidence. \textbf{Training-set quantiles} define four intensity
-tiers for positive inundation fractions. On the matched 164 tiles,
-GEOID-Flood \textbf{transfer learning} reduces area MAE from 0.0729 to
-0.0623 km$^2$, while false alarms on the historical-water proxy increase
-from 4.67\% to 6.73\%.
+A \textbf{dual-stream convolutional model (P1)} uses pre-event water
+evidence. \textbf{Training-set quantiles} define four positive inundation tiers.
+In the paired GEOID-Flood pretraining comparison, area MAE falls from
+0.0729 to 0.0623 km$^2$ and historical-water proxy false alarms rise from
+4.67\% to 6.73\%. Hengzhou uses a separate frozen, attachment-trained P1.
 
 \smallskip
 \noindent\textbf{Problem 3 --- Hengzhou flood extent.}
@@ -57,7 +55,7 @@ two 7 July radar scenes with a 4 July water estimate. Over 163.01 km$^2$
 of expanded common coverage, strict, central, and broad masks estimate
 12.64, 24.38, and 57.67 km$^2$ of new inundation. After subtracting
 receded water, net gains are 10.62, 21.43, and 55.38 km$^2$.
-The estimates describe the observation times.
+These threshold scenarios describe the observation times. Peak extent remains unverified.
 
 \smallskip
 \noindent\textbf{Problem 4 --- Spatial disaster severity.}
@@ -237,9 +235,9 @@ Across the matched controls, pretraining reduces absolute area error on
 90 of 164 tiles and moves signed area error from $-1.711$ to $+0.095$ km$^2$.
 The proxy false-alarm fraction changes from 4.67\% to 6.73\% on the
 attachment holdout and from 15.61\% to 36.07\% on the public holdout.
-The first P1 row represents the frozen checkpoint used in Hengzhou
-with MAE 0.0733 km$^2$. The matched attachment-only control is a separate
-fit with MAE 0.0729 km$^2$ at the same operating cutoff.
+The Hengzhou transfer uses the frozen attachment-trained P1 (0.0733 km$^2$ MAE).
+The two paired controls are separate fits, with 0.0729 km$^2$ for attachment-only
+training and 0.0623 km$^2$ with public pretraining.
 
 The matched mean MAE falls by 14.5\%, but 74 of the 164 tiles worsen (Figure~\ref{fig:a2-paired-errors}).
 The accompanying rise in historical-water false alarms limits the
@@ -461,14 +459,12 @@ change as well as its area.
 \label{fig:a3-water-balance}
 \end{figure}
 
-The consensus domain covers 52.45\% of the 99.9591 km$^2$ study box.
-The mapped area and share therefore describe that common domain.
-Agreement between sensors screens out some scene-specific detections,
-while unknown coverage and shared errors limit the interpretation.
-The 7 July masks represent inundation at the satellite observation
-times. Field reporting that morning records falling water in Liulan
-Village and continuing inundation in Dongxu Village [10]. The timing
-and extent of peak inundation across the study area remain unverified.
+The common domain covers 52.45\% of the 99.9591 km$^2$ study box.
+All three masks measure sensitivity to the specified thresholds on that
+domain. Shared sensor errors can persist, and same-day independent
+pixel labels are unavailable. The masks describe the 7 July acquisition
+times. Field reports of falling water in Liulan and continued inundation
+in Dongxu [10] leave peak timing and extent unresolved.
 
 On the 45.6212 km$^2$ that also supports the optical inputs, the frozen P1
 estimates 1.5106 km$^2$ (3.31\%) of new inundation with GF3B and
@@ -482,10 +478,8 @@ separate pre-existing water, new inundation and recession. The P1 masks
 provide a transfer check and a separate exposure sensitivity. A2's
 tile-scale grade cutoffs apply to the attachment evaluation.
 
-With quantile mapping and an optical white point of 0.30, the two
-P1 runs agree on few locations. The screened P1 estimate
-(0.1884 km$^2$) and the central radar estimate (4.5482 km$^2$)
-differ by a factor of about 24 on the same optical-valid area.
+With quantile mapping and optical white point 0.30, the radar-consensus
+estimate is about 24 times the screened P1 estimate on the optical-valid area.
 
 Holding the checkpoint, cutoff and support fixed, the four input settings give 0.2807--0.4351 km$^2$ of agreement before
 water screening. This range isolates the effect of these processing
@@ -637,7 +631,7 @@ for indicators that increase their layer score and $1-\min(1,x_{ij}/d_j)$ for co
 The within-layer score is $S_{ig}=\sum_{j\in g}w_j z_{ij}$.
 For H1 and H2 the capped divisor is 0.484413 in km$^2$ and fraction, respectively. H3 uses its tier divided by four. For exposure counts and overlaps (E1, E3, E4, E6), normalization
 clips the ratio to the eligible-sample 95th percentile at one.
-For E6 this reference is 0.2365 km$^2$. C1, C2 and C5 use
+For E6 the reference is 0.2365 km$^2$. E2 caps the exposed share at one and is zero for grids without positive population. E5 caps the intersecting mapped-facility count at one. C1, C2 and C5 use
 one minus the clipped ratio to 60 min, 30 min and $15^\circ$,
 respectively. Hospital access adds a walking leg at 5 km/h to a shortest
 network time from one of three candidate nodes. C2 compares pre- and
@@ -647,10 +641,11 @@ post-event times. The shelter measure adapts 2SFCA [19].
  U_i=\sum_j R_j f(t_{ij}),\qquad
  f(t)=e^{-(t/15)^2}\quad (t\le45\ \mathrm{min}).
 \]
-Here $K_j$ is assumed shelter capacity (1,500 designated, 500 park or
-square, 800 secondary school), $P_i$ is grid population, and $t$ is
-distance-based travel time at 30 km/h. Beyond 45 min the kernel is
-zero. C4 caps $U_i$ against the 95th percentile of positive scores.
+For $K_j$ we assume 1,500 places at designated sites, 500 at parks or
+squares and 800 at secondary schools. These are planning proxies for
+capacity. With grid population $P_i$, travel time $t$ uses straight-line
+distance at 30 km/h and the kernel is zero beyond 45 min. C4 caps
+$U_i$ against the 95th percentile of positive scores.
 Within each layer the CRITIC [20] information
 score is $I_j=s_j\sum_{\ell\in g}(1-r_{j\ell})$, where $s_j$ is
 the sample standard deviation and $r_{j\ell}$ is the Pearson
@@ -662,16 +657,17 @@ Ordering hazard, exposure and response capacity gives rank-reciprocal layer weig
 \begin{equation}
  \mathrm{DSI}_i=S_{iH}^{0.545} S_{iE}^{0.273}(1-S_{iC})^{0.182}.
 \end{equation}
-The mapped-facility overlap term is zero across the assessed
-cells. Separately, Xiaoyi No.~1 Junior Middle School reported 156
-evacuees received in a 7 July field visit [22]. A 7 July evening
-report recorded more than 1,700 beds [23]. These observations
-describe different quantities and reporting times.
+E5 is zero on all assessed grids, giving zero CRITIC information.
+The floor of 0.05 before renormalization yields weight 0.048 in
+Table~\ref{tab:q4-indicators}. Its score contribution remains zero.
+Facility coverage limits interpretation of this overlap. The field
+headcount of 156 [22] and later report of over 1,700 beds [23] at Xiaoyi
+No.~1 Junior Middle School describe different measures at different times.
 
 \subsection{Results and grading}
 Central DSI ranges from 0.043 to 0.829, with median 0.221.
 Quartile breaks of 0.152, 0.221 and 0.328 assign
-44, 43, 43 and 44 grids to grades I--IV. The highest-ranked grid
+44, 43, 43 and 44 grids to grades I--IV. These are relative classes within the assessed grid set. The highest-ranked grid
 is \texttt{333\_2533}, with DSI 0.829 and 225 estimated exposed
 residents. The leading grids cluster in the eastern flood corridor.
 The top ten span 0.32--0.67 km$^2$ of inundation and 32--253 estimated exposed residents per grid. Figure~\ref{fig:q4-atlas} compares changes in the top ten with population and road exposure.
@@ -750,9 +746,9 @@ amounts $x_{ji}^{(k)}$ are nonnegative continuous ration equivalents and obey
 \sum_j x_{ji}^{(k)}\le d_i^{(k)},\quad
 x_{ji}^{(k)}=0\ \text{if }(j,i)\notin E_k.
 \end{equation}
-For top-ten grid $i$ in scenario $k$, a binary flag $b_i^{(k)}$ can
-count full service when $\sum_j x_{ji}^{(k)}\ge d_i^{(k)}b_i^{(k)}$.
-Write $D_k=\sum_i d_i^{(k)}$ and $X_k=\sum_{ji}x_{ji}^{(k)}$.
+For top-ten grid $i$ in scenario $k$, the binary flag $b_i^{(k)}$ can
+be one only if $\sum_j x_{ji}^{(k)}\ge d_i^{(k)}b_i^{(k)}$.
+Use $D_k=\sum_i d_i^{(k)}$ for demand and $X_k=\sum_{ji}x_{ji}^{(k)}$ for deliveries.
 The primary objective maximizes worst-case coverage,
 $\min_k(X_k/D_k)$, by maximizing $z$ subject to $X_k\ge zD_k$.
 The maximum shortfall, $\max_k(D_k-X_k)$, is a reported count of
@@ -962,31 +958,22 @@ that central case. Appendix~\ref{app:target-handoff} gives the detailed route co
 \section{Model Evaluation and Sensitivity}
 
 \paragraph{Merits of spatial evaluation.}
-The attachment CNN improves spatial agreement and per-tile area error
-relative to the random forest with the same optical and SAR inputs. Both methods overestimate the total
-positive area. The local land-cover diagnostics show a trade-off in apparent
-open water, where the CNN has fewer false positives and more false negatives. The NIR controls quantify the held-out gain with fixed model
-settings. A spatial-block resampling of the paired error tables
-would quantify sampling
-uncertainty, and independent labels drawn with a known probability
-sampling design would support a reference-based area estimate [26].
+With matched inputs the CNN improves overlap and per-tile area error over RF.
+Both overestimate total positive area. Local open-water examples show fewer
+CNN false positives and more omissions. Spatial-block resampling could quantify
+paired uncertainty, and probability-sampled labels could support an area estimate [26].
 
 \paragraph{Limitations of event coverage.}
-In the core box, the increase from 2.09 to 14.88 km$^2$ is about a factor of 7.13
-across the specified radar thresholds on fixed common support. The
-corresponding supported demand increases by a factor of about 20.2
-as the two inundation masks cover different population distributions. These ratios are conditional on the stated scenarios. The
-absence of independent July 7 reference labels also limits assessment of
-the large difference between P1 and radar consensus. Time-matched
-independent interpretation should prioritize one-sensor detections,
-shorelines and mapped road intersections.
+Across the radar thresholds, core inundation rises from 2.09 to 14.88 km$^2$
+($7.13\times$) and supported demand rises about $20.2\times$ as the masks
+reach different populations. Time-matched independent labels should target
+one-sensor detections, shorelines and road intersections.
 
-\paragraph{Improvements and planning sensitivity.}
-Population resolution and score weights affect exposure estimates and
-priority ranks. The dispatch scenarios show how stock loss and road
-closures affect coverage. The thirteen-indicator assessment is most sensitive to the scenario footprint. The dynamic
-stock replay tests verified receipt and later trapping separately
-(Appendix~\ref{app:dynamic-c}). We compare road reopening and stock placement jointly in Section~\ref{sec:road-stock}.
+\paragraph{Planning sensitivity.}
+Population resolution affects exposure estimates. Flood extent shifts the
+priority shortlist. Test road access and stock loss when comparing dispatch
+plans. The replay separates verified receipt from later trapping
+(Appendix~\ref{app:dynamic-c}).
 
 \subsection{Road reopening at fixed inventory}
 \label{sec:road-stock}
