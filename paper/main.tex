@@ -1497,6 +1497,52 @@ and no field-access guarantee. Use the extra links when a specific
 grid-six obligation warrants redistribution and both the road
 and a safe last-mile transfer are verified.
 \clearpage
+\section{Alternative handoff for grid \texttt{331\_2533}}
+\label{app:dry-handoff}
+The service endpoint is a receiving cell inside the same grid.
+We require a 20 m raster clearance from modeled water or missing
+observations at that cell and use a dry-cell connector from a mapped
+road node. The 45-minute budget includes the transfer. We also test
+an approach screen that excludes roads flagged wet or unknown and
+checks the local road geometry at intervals of at most 5 m.
+The same 500-ration stock, both restoration sets, three floods, two
+single-hub failures and 13 stock states yield 2,808 grid-level
+results across the four minimum requests and three dispatch modes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/a5_dry_handoff.png}
+\caption{Candidate receiving locations and grid delivery with C
+planned at 134, of which 67 are dispatchable, 57 are held at staging
+and 10 are trapped. V credits only field-verified access. H screens
+the dry connector and assumes conditional road reopening.
+S additionally screens the vehicle approach.
+The 5 and 7 labels give the numbers of restored links.
+Map traces show the five-link counterpart, with the same
+handoffs under seven links.}
+\end{figure}
+
+The screened approach retains B's strict-flood handoff at OSM node
+\texttt{4804714834}, with 5.88 modeled minutes including a 5.12 m
+transfer. It supports the full 67.53 ration demand while B remains
+available. The central and broad approach screens, and the strict
+screen with B unavailable, give zero target delivery. If the
+required road approaches are reopened and verified, the dry
+connector admits up to 101.43 rations in the central scenario.
+No route from C reaches this grid in the tested states.
+Adding the sixth and seventh links changes neither delivery
+nor top-ten coverage for any tested pairing.
+
+With A unavailable and 67 dispatchable at C, strict-flood delivery
+to the target shifts 67.53 rations from \texttt{332\_2533}.
+Total delivery stays at 250 and top-ten coverage at 19.10\%.
+In the central conditional case, the shift is 25.95 and 75.48
+from \texttt{330\_2533} and \texttt{332\_2533}, with
+12.74\% top-ten coverage. The worst total gaps stay unchanged.
+The 10 July police notice covers X474 and X579 at corridor
+scale. Credit the handoff after field checks confirm water depth,
+vehicle clearance, beneficiary access and a receiving team.
+\clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}
 \input{recommendation_letter}

@@ -150,3 +150,7 @@ Run python src/data/replay_a5_restoration_stock.py . <fresh-run-directory> for 2
 Run python src/data/replay_a5_extra_segments.py . <fresh-run-directory> for the 2,340 stock and restoration scenarios, including 585 five-versus-seven pairs and new grid allocations. Run python src/quality_checks/plot_a5_extra_segments.py for the figure.
 
 Run python src/data/replay_a5_grid6_floor.py . <fresh-run-directory> to reproduce the grid minimum and displaced allocations. Run python src/quality_checks/plot_a5_grid6_floor.py to reproduce the archived figure.
+
+### Grid 331_2533 dry handoff
+
+Run `python src/data/replay_a5_dry_handoff.py . <fresh-run-directory>` and compare each result with `runs/a5_grid6_handoff_v2/`. The GeoJSON contains modeled road traces and screened connectors. To render the archived map and coverage comparison, run `python src/quality_checks/plot_a5_dry_handoff.py`. The assumptions and date-specific public evidence are recorded in `docs/source_notes/a5_grid6_handoff_2026-11-29.md`.

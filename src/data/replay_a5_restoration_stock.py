@@ -19,7 +19,7 @@ def inventory_cases():
                    C_releasable=q,C_staging=0,C_trapped=0,policy="balanced")
 
 
-def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True, evaluate=None):
+def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True, evaluate=None, adjust_costs=None):
     inputs,cfg,data,_,graph,_=prepare_replay(root)
     run=root/"runs"
     pair=run/"a5_expanded_backup_hubs_v1/report.json"
@@ -58,6 +58,8 @@ def run(root,out,*,inventory_factory=inventory_cases,baseline_only=True, evaluat
                 g=adjacency(len(ids),graph["starts"],graph["ends"],graph["keep"],weights,blocked)
                 od=route_minutes(g,hubs,data[case],cfg["minutes_one_way_limit"],
                                  cfg["last_mile_snap_limit_m"],.06/cfg["assumed_connector_speed_kmh"])
+                if adjust_costs is not None:
+                    adjust_costs(plan,state,case,g,od,graph,hubs,data[case],cfg,weights,blocked)
                 if failed is not None:
                     od[failed]=np.inf
                 costs[case]=np.vstack((od,np.full(od.shape[1],np.inf)))
