@@ -4,7 +4,7 @@ Team apmcm26307344. This package contains code, configurations, archived numeric
 
 ## Problem 1 | Primary CNN and comparison methods
 
-The [CNN run](../runs/a1_candidate_A_cnn_band4_v1/summary.json) uses the four original optical bands and one post-event SAR channel. The optical TIFF declares band 4 as alpha. The CNN uses its original digital numbers under the NIR assumption, with wavelength provenance awaiting confirmation. The RF comparison uses RGB and SAR features, with alpha used for optical validity.
+The [CNN run](../runs/a1_candidate_A_cnn_band4_v1/summary.json) uses the four original optical bands and one post-event SAR channel. NIR is the working interpretation of the fourth channel; the TIFF declares it as alpha. The 97.1% intermediate-value fraction comes from the archived full-attachment audit. The autocorrelation and water/land means are team sample diagnostics reported in Q1_en.tex within the team archive Q1_LaTeX.zip. The channel ablation uses the stored digital numbers. The RF comparison uses RGB and SAR features, with the TIFF alpha-derived mask used for optical validity.
 
 The published run directory contains the split and model fingerprints, threshold sweep, training history and per-tile area and pixel metrics. The CNN, RF and Lee results share the same candidate-A spatial split. The two model runs also share the evaluation mask on all 300 validation and held-out images.
 

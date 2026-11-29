@@ -6,10 +6,15 @@ areas, and evaluation on independent samples. Training, calibration and
 independent evaluation use Attachment 1, as specified for Problem 1 [1].
 The attachment supplies
 1,000 triplets of pre-event optical imagery, post-event single-polarization
-SAR and a binary reference. The optical TIFF declares the fourth band as
-alpha, although 97.1\% of its pixels take values strictly between 0 and 255.
-The CNN uses the stored fourth-band digital numbers. Its spectral identity
-requires confirmation from the original product metadata.
+SAR and a binary reference. The TIFF tags the fourth optical channel
+as alpha. Across all 1,000 tiles, 97.1\% of its pixels have values
+strictly between 0 and 255. The team's sample diagnostics found
+spatial autocorrelation of 0.958 and mean digital numbers of 40.6
+over open water and 119.6 over land. The continuous spatial structure
+and darker response over water are consistent with a near-infrared
+band. We therefore use NIR as the working name for the stored channel.
+The original spectral band mapping is unverified. The ablation below
+tests the channel's predictive contribution.
 Label 1 is the official reference for evaluation. In four optical regions interpreted as apparent pre-event
 open water, 64 of 1,090 valid pixels carry label 1. This local check
 supports reporting area against the supplied reference with the label
@@ -17,7 +22,7 @@ creation protocol unresolved.
 
 We align the optical and SAR imagery to the reference grid and score the
 common valid pixels. For the CNN, optical pixels with all four channels
-equal to zero are excluded. The RF uses alpha for optical validity.
+equal to zero are excluded. The RF uses the TIFF alpha-derived validity mask.
 The resulting evaluation masks agree on all validation and holdout
 tiles. Cell area is calculated on the WGS84 ellipsoid. Sample 1038
 and other tiles with suspect geometry were excluded. The recorded
@@ -57,7 +62,7 @@ Epoch 19 of 20 minimizes validation loss. The validation fold also
 sets the decision threshold by minimizing per-tile area MAE over
 cutoffs from 0.10 to 0.90 in steps of 0.025. The model and the selected
 threshold of 0.525 are frozen before scoring the holdout.
-For the RGB+SAR control, we set optical band 4 to zero throughout
+For the RGB+SAR control, we set the NIR input to zero throughout
 training and inference. The architecture, seed, split and valid support
 are fixed, and we apply the same validation checkpoint and cutoff rules.
 
@@ -80,7 +85,7 @@ w=\max\{0,\min(1,1-(C^2+\epsilon)^{-1})\},\quad
 \end{equation}
 Here $p_b(x)$ is the class-1 score at the tree leaf. The Lee threshold
 is picked from DN levels 50 through 64 in increments of 2 by minimizing
-the absolute aggregate validation area bias. In the RF band-4
+the absolute aggregate validation area bias. In the RF NIR
 comparison, we add its raw aligned digital numbers while keeping the
 six existing predictors, training pixel sample and 0.5 cutoff.
 All fitting inputs are from Attachment 1.
@@ -108,9 +113,9 @@ Table~\ref{tab:a1-holdout} reports the holdout scores.
 Model & IoU & Prec. & Recall & MAE & FP & FN & Bias & WAPE \\
  & & & & \multicolumn{3}{c}{km$^2$} & \% & \% \\
 \midrule
-\textbf{CNN with band 4} & \textbf{0.534} & 0.665 & 0.731 & \textbf{0.064} & 10.216 & 7.464 & $+9.91$ & 37.61 \\
+\textbf{CNN with NIR} & \textbf{0.534} & 0.665 & 0.731 & \textbf{0.064} & 10.216 & 7.464 & $+9.91$ & 37.61 \\
 CNN, RGB+SAR & 0.496 & 0.622 & 0.711 & 0.073 & 11.994 & 8.024 & $+14.30$ & 43.32 \\
-RF with band 4 & 0.398 & 0.476 & 0.706 & 0.124 & 21.516 & 8.148 & $+48.14$ & 73.43 \\
+RF with NIR & 0.398 & 0.476 & 0.706 & 0.124 & 21.516 & 8.148 & $+48.14$ & 73.43 \\
 RF, RGB+SAR & 0.386 & 0.466 & 0.690 & 0.123 & 21.883 & 8.601 & $+47.83$ & 72.44 \\
 Lee threshold & 0.214 & 0.276 & 0.489 & 0.236 & 35.537 & 14.185 & $+76.89$ & 139.64 \\
 \bottomrule
@@ -118,13 +123,13 @@ Lee threshold & 0.214 & 0.276 & 0.489 & 0.236 & 35.537 & 14.185 & $+76.89$ & 139
 \end{table}
 
 All four runs have the same valid pixels on all 300 validation and
-holdout tiles. Adding band 4 to the CNN increases holdout IoU by
+holdout tiles. Adding NIR to the CNN increases holdout IoU by
 3.80 percentage points and reduces area MAE by 13.2\%. The RF gains
-1.20 IoU points and its MAE rises by 1.37\%. With band 4 in both
+1.20 IoU points and its MAE rises by 1.37\%. With NIR in both
 models the CNN gives higher IoU and lower area MAE. The RF retains
 its engineered SAR statistics and fixed cutoff. The comparison
-measures the effect of this stored band under the recorded setups.
-Its spectral provenance remains unresolved. The primary CNN gives
+measures the effect of the stored NIR input under the recorded setups.
+The primary CNN gives
 F1 of 0.6965 and estimates 30.522 km$^2$ against 27.770 km$^2$ of reference.
 
 On four tiles with zero positive reference pixels, the CNN maps

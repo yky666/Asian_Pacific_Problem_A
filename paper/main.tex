@@ -35,11 +35,11 @@ estimates to disaster grading and dispatch decisions.
 \noindent\textbf{Problem 1 --- Mapping new inundation.}
 A \textbf{five-channel convolutional neural network (CNN)} combines four
 pre-event optical channels with post-event SAR. On 164 spatially held-out
-tiles, using the fourth optical channel in both models gives IoU of
+tiles, using the fourth optical channel (inferred near-infrared, NIR)
+in both models gives IoU of
 0.5343 for the CNN and 0.3976 for the random forest, with per-tile area
 MAE of 0.0637 and 0.1243 km$^2$, respectively. A \textbf{paired channel
-ablation} finds that the fourth channel reduces CNN area MAE by 13.2\%.
-Its spectral identity awaits confirmation.
+ablation} finds that NIR reduces CNN area MAE by 13.2\%.
 
 \smallskip
 \noindent\textbf{Problem 2 --- Fusion and flood intensity.}
@@ -70,7 +70,7 @@ or above 0.9976.
 
 \smallskip
 \noindent\textbf{Problem 5 --- Emergency supply allocation.}
-A \textbf{multi-scenario robust linear program} allocates 500 ration
+A \textbf{multi-scenario robust mixed-integer linear program (MILP)} allocates 500 ration
 equivalents over passable routes, prioritizing worst-case demand coverage.
 Moving stock from an isolated entrance cuts the expanded broad-scenario
 shortfall by 284 rations. Prepositioning 150 rations at the eastern site
@@ -711,8 +711,8 @@ route meets the 45 min one-way limit and the 800 m last-mile connection
 limit. With stock fixed before the flooding scenario resolves, dispatch
 flows are allowed to vary by scenario. Outbound flow at each depot is
 bounded by releasable stock and inbound flow to each grid by supported
-demand. The archived replay [2] first maximizes minimum overall coverage,
-then favors the top-ten priorities and reduces transport cost.
+demand. We formulate a multi-scenario robust mixed-integer linear
+program (MILP) with shared inventory and scenario-dependent dispatch [2].
 For scenario $k$, the network uses both new inundation $N_k$ and
 valid support $V_k$. The X579 repair and later X474 restriction
 inform dispatch checks [24,25]. The school count records evacuees
@@ -730,26 +730,26 @@ supported cells, with one ration per estimated exposed person.
 The priority objective uses the archived three-indicator dispatch ranks in
 Table~\ref{tab:q4-a5-interface} and Appendix~\ref{app:dispatch-map}.
 
-With a fixed physical stock $s_j$ at site $j$, unavailable quantity
+With integer physical stock $s_j$ at site $j$, unavailable quantity
 $\ell_j^{(k)}$ in scenario $k$ and feasible routes $E_k$, the dispatch
-amounts $x_{ji}^{(k)}$ obey
+amounts $x_{ji}^{(k)}$ are nonnegative continuous ration equivalents and obey
 \begin{equation}
 \sum_j s_j=500,\quad
 \sum_i x_{ji}^{(k)}\le s_j-\ell_j^{(k)},\quad
 \sum_j x_{ji}^{(k)}\le d_i^{(k)},\quad
 x_{ji}^{(k)}=0\ \text{if }(j,i)\notin E_k.
 \end{equation}
-The worst coverage objective maximizes
-$\min_k\left\{\sum_{j,i}x_{ji}^{(k)} / \sum_i d_i^{(k)}\right\}$.
-The worst shortfall is reported in rations as
-$\max_k\left\{\sum_i d_i^{(k)}-\sum_{j,i}x_{ji}^{(k)}\right\}$.
-An auxiliary variable $z$ linearizes the worst coverage objective
-through $\sum_{ji}x_{ji}^{(k)}\ge z\sum_i d_i^{(k)}$ for each $k$.
-After optimizing $z$, the replay locks the previous objective bounds
-and favors worst and average top-ten coverage, the numbers of fully
-served top-ten grids, overall mean coverage, and shorter travel.
-Fixed stock levels make each allocation conditional on the stock
-strategy, while the allocation varies by scenario.
+For top-ten grid $i$ in scenario $k$, a binary flag $b_i^{(k)}$ can
+count full service when $\sum_j x_{ji}^{(k)}\ge d_i^{(k)}b_i^{(k)}$.
+Write $D_k=\sum_i d_i^{(k)}$ and $X_k=\sum_{ji}x_{ji}^{(k)}$.
+The primary objective maximizes worst-case coverage,
+$\min_k(X_k/D_k)$, by maximizing $z$ subject to $X_k\ge zD_k$.
+The maximum shortfall, $\max_k(D_k-X_k)$, is a reported count of
+ration equivalents. Its ranking of plans can differ from coverage
+because demand varies by scenario. Later solves lock prior objective
+bounds and favor worst and mean top-ten coverage, full-service grid
+counts, mean overall coverage and shorter travel. Policy comparisons
+fix the common stock vector and reallocate shipments by scenario.
 
 \subsection{Scenario Comparison and Fallback}
 Holding 284 rations at the western entrance and 216 at the southeast
@@ -954,7 +954,7 @@ that central case. Appendix~\ref{app:target-handoff} gives the detailed route co
 The attachment CNN improves spatial agreement and per-tile area error
 relative to the random forest with the same optical and SAR inputs. Both methods overestimate the total
 positive area. The local land-cover diagnostics show a trade-off in apparent
-open water, where the CNN has fewer false positives and more false negatives. The band-4 controls quantify the held-out gain with fixed model
+open water, where the CNN has fewer false positives and more false negatives. The NIR controls quantify the held-out gain with fixed model
 settings. A spatial-block resampling of the paired error tables
 would quantify sampling
 uncertainty, and independent labels drawn with a known probability
