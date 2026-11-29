@@ -118,37 +118,119 @@ to test how priorities and feasible deliveries change.
 
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 \subsection{Problem Restatement}
-\noindent\textbf{A1. Identify new inundation.}
-Align Attachment~1 imagery and labels. On independent tiles, assess area error, spatial overlap and land-cover patterns of false detections and omissions.
+The five tasks connect image-based measurements of newly inundated
+land to emergency supply decisions for the July 2026 event [1].
 
-\noindent\textbf{A2. Improve mapping and grade intensity.}
-Fuse complementary inputs for difficult tiles. Define four intensity levels using inundated area or share, and test their sensitivity to area error.
+\smallskip
+\noindent\textbf{A1. Detect and measure new inundation.}
+Preprocess and align the official pre-flood optical imagery,
+post-flood SAR and labels. Fit a detector using Attachment~1 and
+evaluate it on independent samples. Report absolute and relative area
+error alongside pixel accuracy and spatial overlap. Examine how land
+cover affects false detections and omissions and identify the input
+factors that matter most.
 
+\smallskip
+\noindent\textbf{A2. Improve area estimates and define intensity.}
+Use complementary imagery or ancillary information to improve the
+difficult or uncertain cases exposed by A1. Define thresholds in
+newly inundated area or share for general, relatively strong, strong
+and extremely strong inundation. Evaluate when mapping error changes
+the assigned class.
+
+\smallskip
 \noindent\textbf{A3. Map the Hengzhou event.}
-Select an extent and pre-event and event imagery. Apply the A2 model and map new inundation. Report its area, share and net water-area change.
+Define a study window in Hengzhou, Guangxi, and select representative
+pre-event and event imagery for the flooding around 6 July 2026.
+Apply the A2 model to examine transfer. Map the newly inundated land
+separately from pre-existing water and report its area and share,
+together with the net increase in water area.
 
-\noindent\textbf{A4. Assess spatial severity.}
-Select assessment units and evaluate where inundation, population and infrastructure exposure, and response conditions combine to produce severe impacts.
+\smallskip
+\noindent\textbf{A4. Assess the spatial distribution of severity.}
+Choose assessment units and combine inundated area, share and
+intensity with exposure of people and critical facilities. Use relevant
+public data on land cover, infrastructure and response conditions to
+identify which units warrant priority.
 
-\noindent\textbf{A5. Plan emergency deliveries.}
-Set a decision time and estimate need, stock and feasible routes. Optimize supply allocation and explain monitoring and dispatch conditions in a letter to local authorities.
+\smallskip
+\noindent\textbf{A5. Allocate emergency supplies.}
+Choose emergency supply allocation as the rescue task and specify
+the decision time, objective, demand, stock, routes and constraints.
+Carry flood estimates and assessment information into the allocation.
+Explain monitoring, information updates and dispatch recommendations,
+along with their implementation conditions, in a letter to the local
+emergency management authority.
 
 \subsection{Problem Analysis}
-\noindent\textbf{Attachment validation.}
-False detections and omissions can cancel in total area. Spatially separated tiles let us check area error and overlap together, and assess whether fusion changes false alarms over historical water.
+\noindent\textbf{A1. Area and location require separate checks.}
+False-positive and false-negative areas can cancel in the tile total.
+A spatial holdout therefore tests both per-tile area error and mask
+overlap. Land-cover diagnostics locate recurring errors, while input
+ablations test whether additional channels improve the estimates.
 
-\noindent\textbf{Event transfer.}
-The two event radars differ in acquisition time and viewing geometry. Compare P1 and radar agreement on shared valid coverage. Separate new inundation from net change using the pre-event mask, and tie the estimates to observation times.
+\smallskip
+\noindent\textbf{A2. Fusion must address both overmapping and omission.}
+SAR-dark surfaces can resemble water. Pre-event water evidence adds
+context, and comparing models at similar missed area helps distinguish
+a reduction in false alarms from a change in cutoff. A near-threshold
+tile can change intensity class even when the area error is small,
+so we test which class boundaries the estimated area can cross.
 
-\noindent\textbf{Severity and dispatch.}
-Overlay the three flood scenarios with population and infrastructure. Severity also reflects response capacity. Dispatch depends on need, passable routes and releasable stock, so its priority order is computed separately for each scenario.
+\smallskip
+\noindent\textbf{A3. Sensor transfer and water change answer distinct questions.}
+The July radar scenes differ in acquisition time and viewing geometry.
+Frozen P1 tests transfer on common optical--radar support. The radar
+scenarios supply the primary planning masks and retain the coverage
+boundary. Subtracting pre-event water identifies newly flooded land.
+Accounting for recession separately yields net water-area change.
+
+\smallskip
+\noindent\textbf{A4. The same flood area can produce different impacts.}
+Population, assets and response access vary across the footprint.
+A common grid makes the overlays comparable and lets us assess
+whether the flood scenario or weighting choices change priorities.
+
+\smallskip
+\noindent\textbf{A5. Exposure drives need and road access limits service.}
+Use each scenario's flood mask to estimate supported demand and constrain
+routes. Reconcile assessment and dispatch by physical grid ID, keeping
+their population and ranking definitions explicit. Compare shipments under
+shared stock with scenario-dependent access and priorities.
 
 \subsection{Model Assumptions}
-The official labels define the attachment reference. Event-area
-comparisons use shared valid support, with unobserved pixels recorded
-as unknown. Population is estimated from raster counts. Facility
-capacities, travel speeds and the 500-ration budget are planning inputs
-for the allocation replay.
+\noindent\textbf{Spatial dependence.}
+Nearby tiles can share terrain, hydrology and acquisition conditions.
+We use spatial blocks and a buffer to reduce dependence across folds.
+The official labels define the evaluation reference, and the holdout
+measures generalization within the attachment domain.
+
+\smallskip
+\noindent\textbf{Transfer of the radar score.}
+For the Hengzhou replay, assume that quantile mapping makes scene
+log-DN values comparable enough to apply the frozen A2 checkpoint and
+cutoff. Hengzhou scenes are held out from fitting and calibration.
+The replay tests this assumption. Area comparisons use common valid
+support, with unobserved pixels carried as unknown.
+
+\smallskip
+\noindent\textbf{Currency of land cover.}
+Use WorldCover 2021 as a historical proxy for the relative distribution
+of cropland and built-up land across grids. The overlap measures exposure
+against that mapped surface. Seasonal crop status and July 2026
+land-use changes require contemporaneous evidence.
+
+\smallskip
+\noindent\textbf{Population at the decision time.}
+Use WorldPop residential counts as a spatial proxy for the population
+exposed by the mapped flood. Exposure and the derived ration demand
+are unadjusted for evacuation or daytime movement.
+
+\smallskip
+\noindent\textbf{Dispatch conditions.}
+Travel speeds, facility capacities and the 500-ration stock are planning
+inputs. Route availability follows the scenario rules. Actual release
+requires timely confirmation of access, receipt and onward delivery.
 
 \begin{samepage}
 \subsection{Notation}
