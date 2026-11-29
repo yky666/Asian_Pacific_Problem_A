@@ -101,11 +101,11 @@ def preposition():
     ax.set_box_aspect((1.5,1,.8))
     clean_3d(ax)
     heat=fig.add_axes([.555,.20,.403,.64])
-    heat.imshow(coverage,aspect="auto",cmap="GnBu",norm=colors.Normalize(5.2,12))
+    heat.imshow(coverage,aspect="auto",cmap="GnBu",norm=colors.Normalize(5.2,12),interpolation="none")
     for r,c in np.ndindex(coverage.shape):
         value=coverage[r,c]
         heat.text(c,r,f"{value:.2f}",ha="center",va="center",
-                  color="white" if value>=9.6 else INK,fontsize=7.9,fontweight="bold" if c==6 else "normal")
+                  color="white" if value>=9.6 else INK,fontsize=11,fontweight="bold" if c==6 else "normal")
     heat.set(xticks=np.arange(7),xticklabels=batches,yticks=np.arange(5),yticklabels=shares,
              xlabel="Eastern stock (rations)",ylabel="Trapped share (%)")
     heat.tick_params(labelsize=8,length=0)
@@ -117,6 +117,8 @@ def preposition():
     fig.text(.06,.926,"A   Added worst shortfall (rations)",fontsize=11,fontweight="bold",color=INK)
     fig.text(.555,.926,"B   Broad top-ten coverage (%)",fontsize=11,fontweight="bold",color=INK)
     fig.savefig(ROOT/"paper/figures/a5_preposition_matrix.png",dpi=300,facecolor="white")
+    fig.savefig(ROOT/"paper/figures/a5_preposition_matrix.pdf",facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

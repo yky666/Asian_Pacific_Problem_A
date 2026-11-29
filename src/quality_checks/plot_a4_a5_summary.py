@@ -129,7 +129,7 @@ def exposure_map():
             data[~valid] = 1
             data[~domain] = 0
             for ax, view in ((overview, ext), (detail, inset)):
-                ax.imshow(data, extent=ext, cmap=cmap, vmin=-.5, vmax=8.5, interpolation="nearest")
+                ax.imshow(data, extent=ext, cmap=cmap, vmin=-.5, vmax=8.5, interpolation="none")
                 if ax is detail:
                     ax.set_xticks([])
                 ax.add_collection(LineCollection(roads, color=ROAD, lw=.40, alpha=.72, zorder=2))
@@ -184,6 +184,8 @@ def exposure_map():
     ], loc="center left", bbox_to_anchor=(.075, .025), ncol=3, frameon=False,
         fontsize=10.4, columnspacing=1.1, handlelength=1.4)
     fig.savefig(FIGURES/"a4_exposure_priority_roads.png", dpi=300, facecolor="white")
+    fig.savefig(FIGURES/"a4_exposure_priority_roads.pdf", facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
@@ -287,6 +289,8 @@ def dispatch_flow():
     fig.text(.96, .054, "500 rations stocked  ·  North: 0 stocked",
              ha="right", va="center", color=MUTE, fontsize=11)
     fig.savefig(FIGURES / "a5_stock_dispatch_flow.png", dpi=300, facecolor="white")
+    fig.savefig(FIGURES / "a5_stock_dispatch_flow.pdf", facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

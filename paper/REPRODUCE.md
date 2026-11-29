@@ -118,7 +118,7 @@ Run python src/quality_checks/plot_stock_tradeoff.py to redraw the broad-scenari
 
 Run python src/quality_checks/plot_a3_expanded_coverage.py to verify the wider A3 mask counts and regenerate the coverage map. The archived `coverage.json` records separate peripheral and combined areas plus the source fingerprints. To rebuild the wider masks, `src/data/extend_a3_radar_support.py earlier --help` documents the original calibrated Sentinel-1D, DEM and archived calibration inputs used to produce `a3_earlier_layers.tif`. Its `replay --help` documents the repeat with the supplied early layers, the original core grid and both original 7 July L2 scenes. Replay uses the frozen core thresholds.
 
-Run `python src/quality_checks/plot_a3_terrain.py` from the extracted ZIP root to regenerate `paper/figures/a3_terrain_overlay.png`. The bundled 90 m display elevation and HydroRIVERS subset are archived in `runs/a3_terrain_display_v1` alongside source hashes and processing metadata. To rebuild those display inputs from the local Copernicus DSM and HydroRIVERS archive, install `pyshp` and run the same command with `--prepare`. The terrain view uses eightfold vertical exaggeration. Flood areas are calculated from the original 10 m masks. The northern strip beyond the local elevation tile is shown in plan view with the original radar coverage state. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA, all rights reserved. River network source is HydroRIVERS v1.0 (Lehner and Grill, 2013, DOI `10.1002/hyp.9740`).
+Run `python src/quality_checks/plot_a3_terrain.py` from the extracted ZIP root to regenerate the A3 terrain overlay in PNG and PDF. The bundled 90 m display elevation and HydroRIVERS subset are archived in `runs/a3_terrain_display_v1` alongside source hashes and processing metadata. To rebuild those display inputs from the local Copernicus DSM and HydroRIVERS archive, install `pyshp` and run the same command with `--prepare`. The terrain view uses eightfold vertical exaggeration. Flood areas are calculated from the original 10 m masks. The northern strip beyond the local elevation tile is shown in plan view with the original radar coverage state. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA, all rights reserved. River network source is HydroRIVERS v1.0 (Lehner and Grill, 2013, DOI `10.1002/hyp.9740`).
 
 ## Wider A4–A5 comparison
 
@@ -132,7 +132,7 @@ The letter's action diagram is set directly in
 `paper/recommendation_letter.tex` from the three recommendations.
 
 Run `python src/quality_checks/plot_a4_a5_summary.py` to reproduce the
-printed exposure map and dispatch flow figure. The map reads the three
+printed PDF exposure map and dispatch flow figure, along with their PNG previews. The map reads the three
 Q4 population tables, the scenario road intersections and radar support
 bands, and the archived mapped roads. It replays the team's frozen
 13-indicator sensitivity calculation in a temporary folder for the
@@ -221,3 +221,5 @@ Run `python src/quality_checks/audit_q4_handoff.py` and compare its JSON with `r
 Detailed figures removed from the print layout remain in this archive with their original run outputs. The final A5 scenarios and recomputation scripts are the same as in the prior revision.
 
 Run `python src/quality_checks/plot_spatial_tradeoffs.py` to generate the Q4 DSI prism view and A5 prepositioning matrix from archived Q4 scores and A5 dispatch results. No model or inputs are changed.
+
+The manuscript embeds vector PDF exports for the paired A2 errors, the A2 grade confusion matrix, and the A5 flow and prepositioning figures. The A3 and A4 maps keep their archived raster masks and draw the legends, map labels and road overlays as vector elements. The shaded A3 mesh is exported as a separate high-resolution layer.

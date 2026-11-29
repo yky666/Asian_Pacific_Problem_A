@@ -64,6 +64,8 @@ def paired_errors():
         panel.title.set(size=12, weight="bold", color="#172d3b")
         panel.spines[["top", "right"]].set_visible(False)
     fig.savefig(FIGURES / "a2_paired_area_errors.png", dpi=300)
+    fig.savefig(FIGURES / "a2_paired_area_errors.pdf",
+                metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

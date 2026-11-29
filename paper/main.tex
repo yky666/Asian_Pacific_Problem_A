@@ -345,7 +345,7 @@ independently frozen attachment-trained P1.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/a2_paired_area_errors.png}
+\includegraphics[width=\linewidth]{figures/a2_paired_area_errors.pdf}
 \caption{Paired area errors on the same 164 holdout tiles. Points below the diagonal favor public pretraining.}
 \label{fig:a2-paired-errors}
 \end{figure}
@@ -465,7 +465,7 @@ validation fold.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.65\linewidth]{../runs/a2_full_validation_v1_summary/grade_confusion.png}
+\includegraphics[width=.82\linewidth]{figures/a2_grade_confusion.pdf}
 \caption{Validation intensity confusion for archived W1 and seed-42
 terrain/history HGB. Rows are reference classes and columns are predicted
 classes. The zero row records tiles with no reference-positive area.}
@@ -547,7 +547,7 @@ change as well as its area.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.83\linewidth]{../runs/a3_hengzhou_water_balance_v1/a3_water_balance.png}
+\includegraphics[width=\linewidth]{figures/a3_water_balance.pdf}
 \caption{Radar agreement, new inundation and recession on the common Hengzhou footprint.}
 \label{fig:a3-water-balance}
 \end{figure}
@@ -661,7 +661,7 @@ beyond the core boundary and shows where radar coverage remains unknown.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/a3_terrain_overlay.png}
+\includegraphics[width=\linewidth]{figures/a3_terrain_overlay.pdf}
 \caption{Central-scenario inundation across the original and expanded windows.
 The terrain panel uses Copernicus elevation [14] with eightfold vertical
 exaggeration. The plan view retains the full radar footprint and the mapped
@@ -681,7 +681,7 @@ retaining 74.7\% and 97.0\%, respectively. Grid cells below the
 threshold are shown as unassessed.
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=\linewidth]{figures/a4_exposure_priority_roads.png}
+\includegraphics[width=\linewidth]{figures/a4_exposure_priority_roads.pdf}
 \caption{Population exposure, potential road exposure and top-ten DSI
 grids in the strict, central and broad scenarios. Maps and corridor
 insets use matched extents and a shared population scale. Lavender
@@ -962,7 +962,7 @@ Figure~\ref{fig:a5-dispatch-flow} shows how the expanded-domain scenarios route 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/a5_stock_dispatch_flow.png}
+\includegraphics[width=\linewidth]{figures/a5_stock_dispatch_flow.pdf}
 \caption{Dispatch flows across the expanded-domain scenarios with the same entrance stocks. Ribbon widths represent delivered or retained ration equivalents.}
 \label{fig:a5-dispatch-flow}
 \end{figure}
@@ -970,7 +970,7 @@ Figure~\ref{fig:a5-dispatch-flow} shows how the expanded-domain scenarios route 
 \subsection{Western Access and Eastern Prepositioning}
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.84\linewidth]{figures/a5_preposition_matrix.png}
+\includegraphics[width=.95\linewidth]{figures/a5_preposition_matrix.pdf}
 \caption{Eastern prepositioning on the expanded footprint. Panel A
 measures worst shortfall relative to 12,661.99 rations with full
 southeast fallback. Panel B measures coverage of broad-scenario top-ten
@@ -1072,7 +1072,6 @@ central A-cut case, conditional road reopening allows B to cover
 101.43. If B is cut, a prepared C road--boat handoff serves 67 in
 that central case. Appendix~\ref{app:target-handoff} gives the detailed route conditions.
 
-\clearpage
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 \subsection{Letter to the Local Emergency Management Authority}
 \label{sec:letter}
@@ -1140,6 +1139,7 @@ demand from 5.70\% to 11.51\%. The letter translates these results
 into checks on road status, receiving capacity and releasable stock
 before committing a batch.
 
+\clearpage
 \section{References}
 \footnotesize
 \setlength{\baselineskip}{10.8pt}

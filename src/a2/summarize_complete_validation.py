@@ -125,6 +125,10 @@ def plots(summary, confusion, output):
     fig.savefig(output / "comparison_overview.png", dpi=160)
     plt.close(fig)
 
+    plot_grade_confusion(confusion, output)
+
+
+def plot_grade_confusion(confusion, output):
     fig, axes = plt.subplots(1, 2, figsize=(9.1, 4.9), layout="constrained")
     for ax, (key, title) in zip(axes, ((("a2_ai_research_v1", "w1"), "CNN W1, seed 42"),
                                       (("a2_environment_followup_v1", "terrain_history"), "Terrain + history, seed 42")),
@@ -133,17 +137,19 @@ def plots(summary, confusion, output):
         for r in confusion:
             if (r["study"], r["arm"]) == key and r["seed"] == "42":
                 matrix[int(r["grade_reference"]), int(r["grade_pred"])] = int(r["tiles"])
-        ax.imshow(matrix, cmap="Blues", vmin=0)
+        ax.imshow(matrix, cmap="Blues", vmin=0, interpolation="none")
         for i in range(5):
             for j in range(5):
-                ax.text(j, i, f"{int(matrix[i,j])}", ha="center", va="center",
+                ax.text(j, i, f"{int(matrix[i,j])}", ha="center", va="center", fontsize=13,
                         color="white" if matrix[i,j] > matrix.max()*.58 else "#142139")
         ax.set_xticks(range(5), ("0", "I", "II", "III", "IV"))
         ax.set_yticks(range(5), ("0", "I", "II", "III", "IV"))
         ax.set_xlabel("Predicted intensity grade")
         ax.set_ylabel("Official-label-based grade")
-        ax.set_title(title)
+        ax.set_title(title, fontsize=13)
+        ax.tick_params(labelsize=12)
     fig.savefig(output / "grade_confusion.png", dpi=170)
+    fig.savefig(output / "grade_confusion.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

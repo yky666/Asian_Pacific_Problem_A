@@ -205,6 +205,11 @@ def plot():
     fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.01),ncol=4,frameon=False,
                fontsize=10.5,handlelength=1.55,columnspacing=.85)
     fig.savefig(ROOT/"paper/figures/a3_terrain_overlay.png",dpi=300,facecolor="white")
+    # Rasterize the shaded terrain mesh alone. Keep the map annotations and legend as vectors.
+    ax.collections[0].set_rasterized(True)
+    flat.images[0].set_interpolation("none")
+    fig.savefig(ROOT/"paper/figures/a3_terrain_overlay.pdf",dpi=600,facecolor="white",
+                metadata={"CreationDate": None, "ModDate": None})
     print(f"Inside: {areas[0]:.4f}, added: {areas[1]:.4f}, radar unknown: {areas[2]:.4f} km^2")
 
 

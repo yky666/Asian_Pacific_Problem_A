@@ -65,21 +65,26 @@ def run(balance, gf, air, out):
         dst.descriptions = tuple(overlays)
     (out/"p1_crosscheck.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     water_colors = ["#d6dadf","#fafafa","#146782","#39a773","#c18031"]
-    water_labels = ["Unknown / excluded","Neither water mask","Persistent water","New water candidate","Receded water candidate"]
+    water_labels = ["Unknown / excluded","Neither mask","Persistent water","New water","Receded water"]
     plot_data = [
-        (p1_state,"7 July · Frozen P1 on shared support",["#d6dadf","#fafafa","#c18031","#7971b7","#39a773"],
+        (p1_state,"7 July · Frozen P1",["#d6dadf","#fafafa","#c18031","#7971b7","#39a773"],
          ["Unknown / excluded","Neither model positive","GF3B only","AIRSAT only","Both positive"]),
-        (mask_state(scope,before,after),"4–7 July · Central SAR water-balance scenario",water_colors,water_labels),
-        (mask_state(late_scope,late_before,late_after),"4–16 July · Same-orbit S1D scenario",water_colors,water_labels),
+        (mask_state(scope,before,after),"4–7 July · Central SAR",water_colors,water_labels),
+        (mask_state(late_scope,late_before,late_after),"4–16 July · Same-orbit S1D",water_colors,water_labels),
     ]
     fig, axes = plt.subplots(1,3,figsize=(14,6.8),constrained_layout=True)
     for ax,(data,title,colors,labels) in zip(axes,plot_data,strict=True):
-        ax.imshow(data,extent=(bounds[0],bounds[2],bounds[1],bounds[3]),vmin=0,vmax=4,cmap=ListedColormap(colors))
-        ax.set(title=title,xlabel="UTM easting (km)",ylabel="UTM northing (km)")
+        ax.imshow(data,extent=(bounds[0],bounds[2],bounds[1],bounds[3]),vmin=0,vmax=4,cmap=ListedColormap(colors),interpolation="none")
+        ax.set_title(title,fontsize=14)
+        ax.set_xlabel("UTM easting (km)",fontsize=13)
+        ax.set_ylabel("UTM northing (km)",fontsize=13)
+        ax.tick_params(labelsize=12)
         handles=[Line2D([],[],marker="s",linestyle="",color=color,label=label)
                  for color,label in zip(colors,labels,strict=True)]
-        ax.legend(handles=handles,loc="lower left",fontsize=7)
+        ax.legend(handles=handles,loc="lower left",fontsize=12)
     fig.savefig(out/"a3_water_balance.png",dpi=160)
+    fig.savefig(out/"a3_water_balance.pdf",metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
     print(json.dumps(report[names[0]],indent=2))
 
 
