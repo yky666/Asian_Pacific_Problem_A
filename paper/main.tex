@@ -2,6 +2,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{needspace}
 \usepackage{xurl}
 \usepackage[hidelinks,linktoc=all,hypertexnames=false]{hyperref}
 \setlength{\textfloatsep}{9pt plus 5pt minus 3pt}
@@ -27,63 +28,61 @@
 \begin{center}
 {\large\bfseries Flood Mapping and Emergency Supply Planning in Hengzhou}
 \end{center}
-For the July 2026 Hengzhou flood, we trace how incomplete satellite
-coverage and alternative flood extents change rescue priorities and
-feasible relief deliveries. The resulting maps carry both inundation
-and observation coverage into the assessment and dispatch models.
+For the July 2026 Hengzhou flood, we carry inundation maps and observation
+coverage from satellite imagery into relief allocation. We examine how the
+mapped extent changes rescue priorities, road access and feasible deliveries
+under a fixed stock of supplies.
 
 \smallskip
 \noindent\textbf{Problem 1 --- Mapping new inundation.}
-We fit a \textbf{five-channel CNN} with an encoder--decoder that fuses
-four pre-event optical bands with post-event SAR. The loss combines
-class-weighted cross-entropy with soft Dice, and the validation fold
-sets the cutoff by minimizing per-tile area error. On \textbf{164 spatial
-holdout tiles}, the CNN cuts area MAE from \textbf{0.1243 to
-0.0637~km\textsuperscript{2} per tile} relative to a random forest
-and achieves pooled IoU \textbf{0.5343}.
+We align optical and SAR imagery to the label grid and compare models on
+common valid pixels using a buffered spatial holdout. A \textbf{five-channel
+CNN} fuses four pre-event optical bands with post-event SAR. Training
+combines class-weighted cross-entropy with soft Dice, and validation
+area MAE sets the cutoff. On 164 held-out tiles, the CNN lowers area MAE
+from \textbf{0.1243 to 0.0637~km\textsuperscript{2} per tile} relative to
+a random forest and achieves pooled IoU \textbf{0.5343}.
 
 \smallskip
 \noindent\textbf{Problem 2 --- Fusion and flood intensity.}
-The \textbf{dual-stream CNN} P1 encodes optical and SAR inputs separately.
-A shared decoder combines both streams with pre-event cues for surface
-water, water interiors and shorelines. Training-set quartiles of the
-inundated fraction define four positive grades, and cutoff perturbations
-identify tiles whose grades can change. On the paired attachment holdout,
-GEOID-Flood pretraining cuts area MAE by \textbf{14.5\%} and raises the
-historical-water proxy false-alarm rate by \textbf{2.06 percentage points}.
+A \textbf{dual-stream CNN} encodes optical and SAR inputs separately and
+fuses them in a shared multiscale decoder with pre-event water, interior and
+shoreline cues. GEOID-Flood pretraining and attachment fine-tuning cut
+paired area MAE by \textbf{14.5\%} and raise the historical-water proxy
+false-alarm rate by 2.06 percentage points. Training-set quartiles define
+four positive grades. Cutoffs at comparable missed areas and bounds on
+unobserved pixels test grading stability.
 
 \smallskip
 \noindent\textbf{Problem 3 --- Hengzhou flood extent.}
-A frozen attachment-trained P1 checks transfer on common optical--radar
-coverage. The \textbf{dual-radar consensus} requires agreement between two
-7 July scenes, then excludes water mapped on 4 July. Threshold changes
-give strict, central and broad planning scenarios. The scenarios share
-\textbf{163.01~km\textsuperscript{2}} of valid radar coverage in the wider
-window. The central scenario maps \textbf{24.38~km\textsuperscript{2}} of new
-inundation, including \textbf{19.37~km\textsuperscript{2}} outside the original
-box. Unobserved areas remain unknown.
+SAR quantile mapping aligns the event inputs for a transfer check with
+frozen attachment-trained P1. For planning, \textbf{dual-radar consensus}
+intersects two 7 July water masks and excludes water mapped on 4 July.
+Three threshold scenarios share \textbf{163.01~km\textsuperscript{2}} of
+valid radar coverage. The central scenario maps
+\textbf{24.38~km\textsuperscript{2}} of new inundation, including
+\textbf{19.37~km\textsuperscript{2}} outside the original box. Areas beyond
+common radar coverage remain unknown.
 
 \smallskip
 \noindent\textbf{Problem 4 --- Spatial disaster severity.}
-A \textbf{disaster severity index} combines 13 indicators of hazard,
-exposure and response capacity for \textbf{174 grids} with at least
-30\% radar coverage. We use \textbf{CRITIC weighting} within layers,
-reciprocal-rank weights across layers and quartiles for four relative
+We combine 13 indicators of hazard, exposure and response capacity in a
+\textbf{disaster severity index} for 174 grids with at least 30\% radar
+coverage. \textbf{CRITIC weighting} within layers and reciprocal-rank geometric
+aggregation yield scores that quartiles divide into four relative
 severity grades. Strict and broad maps retain \textbf{8 and 7 of the
-central top ten}. These flood extents shift priorities more than
-$\pm20\%$ changes to one layer at a time, which leave rank correlation
-at \textbf{0.9976 or higher}.
+central top ten}. Rank correlation stays at \textbf{0.9976 or higher}
+when one layer weight changes by $\pm20\%$.
 
 \smallskip
 \noindent\textbf{Problem 5 --- Emergency supply allocation.}
-A \textbf{multi-scenario robust mixed-integer linear program} (MILP)
-maximizes minimum demand coverage across scenarios. It fixes where 500
-rations are held and adapts shipments to exposed population and feasible
-routes in each scenario. In the expanded broad case, moving stock
-to the southeast entrance recovers \textbf{284 rations}. Placing 150
-rations in the east, with receipt and onward access confirmed, raises
-broad top-ten coverage from \textbf{5.70\% to 11.51\%} at the same
-maximum shortfall.
+Area-weighted population overlap estimates ration demand. Flood-related closures
+and travel limits define feasible routes. A \textbf{robust mixed-integer
+linear program} fixes one allocation of 500 rations and varies shipments
+by scenario to maximize worst-case coverage. Moving west-entrance stock southeast
+recovers \textbf{284 rations} in the expanded broad case. Prepositioning
+150 rations in the east with confirmed access and receipt raises broad
+top-ten coverage from \textbf{5.70\% to 11.51\%} at the same worst shortfall.
 \keywords{five-channel CNN, dual-stream CNN, dual-radar consensus,\\
 disaster severity index, robust mixed-integer linear program}
 \end{abstract}
@@ -976,14 +975,6 @@ demand served in the ten highest-ranked dispatch grids for that scenario.
 \end{figure}
 
 \subsection{Western Access and Eastern Prepositioning}
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=.95\linewidth]{figures/a5_preposition_matrix.pdf}
-\caption{Sensitivity to eastern prepositioning}
-\label{fig:east-dose}
-\end{figure}
-
-
 In the broad case, the west entrance reaches 134 demand grids on the
 nominal directed graph, with or without the G80 restriction proxy.
 It reaches zero after scenario wet-road closures. Using mutually
@@ -993,6 +984,13 @@ lose directed connectivity. No grid is excluded solely by the
 45-minute cap. Joint relaxation to 60 minutes and 1,200 m restores
 no eligible grid.
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/a5_preposition_matrix.pdf}
+\caption{Sensitivity to eastern prepositioning}
+\label{fig:east-dose}
+\end{figure}
+
 The first outgoing cut is an unnamed OSM way segment
 \texttt{1373581237}, 60.69 m long with 34.68 m of sampled wet exposure.
 Reopening that segment alone restores no delivery. A minimum-repair
@@ -1000,6 +998,7 @@ diagnostic route to grid \texttt{utm49\_1000\_315\_2534} crosses three
 closed segments of that same way. Restoring the full way in the model
 reconnects two grids with 283.18 equivalents of demand. The archived map locates these field checks.
 
+\Needspace{5\baselineskip}
 The eastern candidate was screened from 98 OSM junctions east of
 109.30$^\circ$ E, with at least 30 m of separation from water or absent
 support and a dry local link in all three scenarios. Ranking emphasizes
@@ -1429,7 +1428,10 @@ stay fixed as the input changes.
 
 \begin{table}[!htbp]\centering\small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{.13\linewidth}p{.27\linewidth}p{.23\linewidth}p{.29\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}%
+>{\raggedright\arraybackslash}p{.27\linewidth}%
+>{\raggedright\arraybackslash}p{.23\linewidth}%
+>{\raggedright\arraybackslash}p{.29\linewidth}@{}}
 \toprule
 Test & Varied input & Fixed inputs & Outcome \\
 \midrule
