@@ -86,9 +86,11 @@ The JSON records the input hashes, highway placement check and all nine translat
 ## Verify the archived experiment chain
 
 Run the following command from the project root to reproduce the
-vector workflow, the P1 architecture figure and the A3 core/added area
-comparison. The area panel reads the frozen expanded A3 coverage
-summary and separates unknown support from mapped inundation.
+study architecture, the P1 network and the A3 core/added area comparison.
+The study architecture crops five archived figures: the A1 matched holdout
+examples, the A2 paired area errors, the A3 terrain and plan view, the A4
+central priority corridor and the A5 broad-scenario stock flows.
+The A3 area panel reads the frozen expanded coverage summary.
 
     python src/quality_checks/plot_paper_review_figures.py
 

@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from matplotlib.path import Path as DrawPath
 import numpy as np
+from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,38 +48,84 @@ def save(fig, name):
     plt.close(fig)
 
 
-def workflow():
-    fig, ax = canvas(10.5, 3.65, (0, 12, 0, 4))
-    palette = [("#e7f0f9", BLUE), ("#f0e8f4", PURPLE), ("#e6f2ee", TEAL)]
-    xs = [.12, 4.23, 8.34]
-    for x, (fill, color), title in zip(xs, palette, ("Attachment experiments", "Hengzhou event", "Emergency planning"), strict=True):
-        ax.text(x, 3.79, title, size=13.5, color=color, weight="bold", va="center")
-        ax.hlines(3.53, x, x+3.52, color=color, lw=1.0, alpha=.4)
+def thumbnail(ax, source, crop, placement):
+    """Place a documented crop of an archived result at native aspect ratio."""
+    with Image.open(FIGURES / source) as img:
+        w, h = img.size
+        pixels = tuple(round(v * (w if i % 2 == 0 else h)) for i, v in enumerate(crop))
+        data = np.asarray(img.crop(pixels).convert("RGB"))
+    inset = ax.inset_axes(placement, transform=ax.transData)
+    inset.imshow(data, interpolation="antialiased")
+    inset.axis("off")
 
-    def card(col, y, tag, title, subtitle):
-        x = xs[col]
-        fill, color = palette[col]
-        box(ax, x, y, 3.52, 1.16, "#c3d0d3", fill)
-        box(ax, x+.16, y+.73, .53, .27, color, color, 0)
-        ax.text(x+.425, y+.865, tag, size=9, color="white", weight="bold", va="center", ha="center")
-        ax.text(x+.82, y+.865, title, size=11.8, color=INK, weight="bold", va="center")
-        ax.text(x+.16, y+.49, subtitle, size=10.0, color=MUTE, va="top", linespacing=1.4)
 
-    card(0, 2.18, "A1", "Map inundation", "CNN, RF and Lee benchmark\nSpatial holdout on Attachment 1")
-    card(0, .64, "A2", "Fuse inputs and grade", "P1 adds pre-event water cues\nFour tiers from training quantiles")
-    card(1, 2.18, "A3", "Test P1 on event scenes", "Frozen attachment checkpoint\nCommon optical and radar support")
-    card(1, .64, "A3", "Build radar scenarios", "4 July water + two 7 July radars\nStrict, central and broad flood masks")
-    card(2, 2.18, "A4", "Assess 1 km grids", "13-indicator DSI grades\nExposure and road intersections")
-    card(2, .64, "A5", "Allocate 500 rations", "Scenario demand, rank and routes\nMILP dispatch and fallback")
-    arrow(ax, [(1.88, 2.16), (1.88, 1.82)], BLUE)
-    arrow(ax, [(3.66, 1.24), (3.92, 1.24), (3.92, 2.76), (4.20, 2.76)], BLUE)
-    arrow(ax, [(7.77, 2.91), (8.30, 2.91)], PURPLE, dashed=True)
-    arrow(ax, [(7.77, 1.23), (8.03, 1.23), (8.03, 2.57), (8.30, 2.57)], TEAL)
-    arrow(ax, [(10.10, 2.16), (10.10, 1.82)], TEAL)
-    arrow(ax, [(.15, .30), (.61, .30)], TEAL)
-    ax.text(.78, .30, "Masks and exposure used for dispatch", size=9.6, color=MUTE, va="center")
-    arrow(ax, [(6.63, .30), (7.09, .30)], PURPLE, dashed=True)
-    ax.text(7.25, .30, "Separate P1 exposure cross-check", size=9.6, color=MUTE, va="center")
+def study_architecture():
+    fig, ax = canvas(10.8, 5.50, (0, 12, 0, 6.12))
+    colors = (BLUE, PURPLE, TEAL)
+    xs = (.10, 3.88, 8.53)
+    widths = (3.36, 4.14, 3.36)
+    top, bottom = 3.04, .37
+    for x, w, color, title in zip(xs, widths, colors, (
+            "Attachment evidence", "Event reconstruction", "Response decisions"), strict=True):
+        ax.text(x+.01, 5.95, title, size=13.2, color=color, weight="bold", va="center")
+        ax.hlines(5.70, x, x+w, color=color, alpha=.35, lw=.85)
+
+    def module(col, y, h, tag, title):
+        x, w, color = xs[col], widths[col], colors[col]
+        box(ax, x, y, w, h, "#bfcdd2", "white", lw=.75)
+        ax.plot([x+.12, x+w-.12], [y+h-.055]*2, color=color, lw=2.05, solid_capstyle="round")
+        ax.text(x+.17, y+h-.29, tag, color=color, fontsize=11.6, fontweight="bold", va="center")
+        ax.text(x+.65, y+h-.29, title, color=INK, fontsize=11.5, fontweight="bold", va="center")
+
+    def metric(col, y, title, subtitle):
+        x, w, color = xs[col], widths[col], colors[col]
+        ax.hlines(y+.60, x+.15, x+w-.15, color="#e0e7e9", lw=.7)
+        ax.text(x+.17, y+.43, title, size=10.3, color=color, weight="bold", va="center")
+        ax.text(x+.17, y+.19, subtitle, size=8.8, color=MUTE, va="center")
+
+    module(0, top, 2.48, "A1", "Segmentation")
+    examples = "a1_cnn_rf_test_examples.png"
+    for i, (left, right, label) in enumerate(((.010, .149, "RGB"),
+                                               (.179, .314, "Reference"),
+                                               (.854, .987, "CNN errors"))):
+        x = .26 + i*1.03
+        thumbnail(ax, examples, (left, .075, right, .430), (x, 3.87, .94, 1.08))
+        ax.text(x+.47, 3.78, label, color=MUTE, size=8.65, ha="center")
+    metric(0, top, "0.534 IoU on 164 held-out tiles", "Tile 1854: RGB, reference and CNN errors")
+
+    module(0, bottom, 2.48, "A2", "Fusion and intensity")
+    thumbnail(ax, "a2_paired_area_errors.png", (.005, .006, .995, .985), (.22, .99, 3.10, 1.31))
+    metric(0, bottom, "MAE 0.0729 → 0.0623 km² per tile", "Paired pretraining comparison")
+
+    module(1, bottom, 5.15, "A3", "Hengzhou inundation")
+    terrain = "a3_terrain_overlay.png"
+    thumbnail(ax, terrain, (.145, .160, .535, .828), (4.13, 3.31, 3.65, 1.71))
+    ax.text(4.05, 3.22, "Relief and reservoir setting", size=8.8, color=MUTE)
+    thumbnail(ax, terrain, (.662, .136, .974, .795), (4.22, 1.05, 2.3, 2.00))
+    tx = 6.53
+    ax.text(tx, 2.78, "Common support", color=TEAL, size=9.5, weight="bold")
+    ax.text(tx, 2.52, "163.01 km²", color=INK, size=10)
+    ax.text(tx, 2.13, "Radar scenarios", color=TEAL, size=9.5, weight="bold")
+    ax.text(tx, 1.84, "Strict\nCentral\nBroad", color=MUTE, va="top", size=9, linespacing=1.35)
+    metric(1, bottom, "24.38 km² central new inundation", "Terrain and full-window plan view")
+
+    module(2, top, 2.48, "A4", "Disaster severity")
+    thumbnail(ax, "a4_exposure_priority_roads.png", (.385, .547, .654, .733), (8.77, 3.75, 2.88, 1.25))
+    metric(2, top, "174 assessed grids · 13 indicators", "Central priority corridor")
+
+    module(2, bottom, 2.48, "A5", "Relief dispatch")
+    thumbnail(ax, "a5_stock_dispatch_flow.png", (.687, .199, .974, .511), (8.72, 1.11, 2.95, 1.18))
+    metric(2, bottom, "500 rations · scenario dispatch", "Broad case: sent versus held at entrances")
+
+    arrow(ax, [(3.48, 1.59), (3.85, 1.59)], PURPLE, dashed=True)
+    ax.plot([8.03, 8.26, 8.26, 8.26], [2.94, 2.94, 4.25, 1.59], color=TEAL, lw=1.02)
+    arrow(ax, [(8.26, 4.25), (8.50, 4.25)], TEAL)
+    arrow(ax, [(8.26, 1.59), (8.50, 1.59)], TEAL)
+
+    arrow(ax, [(.16, .12), (.53, .12)], PURPLE, dashed=True)
+    ax.text(.67, .12, "Frozen P1 transfer check", size=8.8, color=MUTE, va="center")
+    arrow(ax, [(6.36, .12), (6.73, .12)], TEAL)
+    ax.text(6.88, .12, "Radar masks and support for planning", size=8.8, color=MUTE, va="center")
     save(fig, "workflow_revised.pdf")
 
 
@@ -167,6 +214,6 @@ def area_comparison():
 
 
 if __name__ == "__main__":
-    workflow()
+    study_architecture()
     p1_network()
     area_comparison()
