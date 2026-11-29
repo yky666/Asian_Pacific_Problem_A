@@ -47,11 +47,11 @@ def save(fig, filename):
 
 
 def main_comparison(audit, stats):
-    fig = plt.figure(figsize=(WIDTH, 1.64), facecolor="white")
-    ranks = fig.add_axes([.206, .25, .258, .56])
-    road = fig.add_axes([.66, .25, .325, .56])
-    fig.text(.012, .91, "A   Sensitivity of priority ranks", fontsize=9, weight="bold")
-    fig.text(.537, .91, "B   Effect of road reopening", fontsize=9, weight="bold")
+    fig = plt.figure(figsize=(WIDTH, 2.68), facecolor="white")
+    ranks = fig.add_axes([.265,.608,.692,.275])
+    road = fig.add_axes([.275,.134,.680,.257])
+    fig.text(.012,.948,"A   Spearman rank correlation",fontsize=9.6,weight="bold")
+    fig.text(.012,.513,"B   Effect of road reopening",fontsize=9.6,weight="bold")
 
     labels = ("Layer weight ±20%", "50 weight draws", "500 m aggregation", "Strict flood", "Broad flood")
     values = [stats["w20_min"], stats["dir_min"], audit["scale"]["rho"],
@@ -63,8 +63,10 @@ def main_comparison(audit, stats):
     ranks.hlines(1, values[1], stats["dir_med"], color=TEAL, lw=1.1)
     ranks.scatter(stats["dir_med"], 1, s=21, fc="white", ec=TEAL, lw=1.05, zorder=4)
     ranks.set(xlim=(.80, 1.01), xticks=[.80, .90, 1.00], yticks=range(len(labels)), yticklabels=labels,
-              ylim=(4.55, -.55), xlabel="Spearman rank correlation")
+              ylim=(4.55, -.55))
     style(ranks, "x")
+    ranks.tick_params(labelsize=8.4)
+    fig.text(.96,.948,"Weight draws: ● minimum   ○ median",ha="right",fontsize=8,color=MUTE)
 
     cases = ("closed", "x474", "x474_plus_3", "x474_plus_6_3")
     chosen = {(r["plan"], int(r["C_preposition"])): 100*float(r["top10_coverage"])
@@ -72,22 +74,26 @@ def main_comparison(audit, stats):
               if r["AB_state"] == "A_cut" and r["scenario"] == "central" and r["C_preposition"] in ("0", "67")}
     np.testing.assert_allclose([chosen[p, 0] for p in cases], [0,5.48,12.74,12.74], atol=.005)
     np.testing.assert_allclose([chosen[p,67] for p in cases], [3.41,8.89,14.47,14.47], atol=.005)
-    for y, case in enumerate(cases):
+    np.testing.assert_allclose([chosen[cases[2], dose] for dose in (0,67)],
+                               [chosen[cases[3], dose] for dose in (0,67)], atol=1e-8, rtol=0)
+    for y, case in enumerate(cases[:3]):
         a, b = chosen[case,0], chosen[case,67]
-        road.hlines(y,a,b,color="#abbec5",lw=1.2)
-        road.scatter(a,y,s=22,fc="white",ec=PURPLE,lw=1.1,zorder=3)
-        road.scatter(b,y,s=22,color=TEAL,zorder=3)
-        if a > 0:
-            road.text(a-.22,y-.25,f"{a:.2f}",ha="right",va="center",fontsize=6.8,color=PURPLE)
-        else:
-            road.text(a,y-.25,"0.00",ha="center",va="center",fontsize=6.8,color=PURPLE)
-        road.text(b+.20,y-.25,f"{b:.2f}",ha="left",va="center",fontsize=6.8,color=TEAL)
-    road.set(xlim=(-.65,17.25), xticks=[0,4,8,12,16], yticks=range(4),
-             yticklabels=["Closed","X474 only","Five links","Seven links"],
-             ylim=(3.55,-.55), xlabel="Central top-ten coverage (%)")
+        road.hlines(y,a,b,color="#9db3bd",lw=1.45)
+        road.scatter(a,y,s=33,fc="white",ec=BLUE,lw=1.15,zorder=3)
+        road.scatter(b,y,s=33,color=TEAL,zorder=3)
+        for point, offset, color in ((a,-.21 if a else 0,BLUE),(b,.21,TEAL)):
+            road.text(point+offset,y-.26,f"{point:.2f}",ha="center",va="bottom",
+                      fontsize=9.2,weight="bold",color=color)
+    road.set(xlim=(-.55,16.2), xticks=[0,4,8,12,16], yticks=range(3),
+             yticklabels=["Roads closed","X474 only","Five or seven links"],
+             ylim=(2.48,-.90), xlabel="Central-scenario top-ten coverage (%)")
     style(road,"x")
-    fig.text(.012,.027,"A: Filled = minimum for weight tests. Open = median.",fontsize=7,color=MUTE)
-    fig.text(.537,.027,"B: Open = 250 each at A/B. Filled = 67 at C.",fontsize=7,color=MUTE)
+    road.tick_params(labelsize=9)
+    road.xaxis.label.set_size(9.2)
+    for label in road.get_yticklabels():
+        label.set_fontweight("semibold")
+    fig.text(.275,.447,"○  250 rations each at A and B",fontsize=8.7,color=BLUE,weight="bold")
+    fig.text(.700,.447,"●  67 rations at C",fontsize=8.7,color=TEAL,weight="bold")
     save(fig, "sensitivity_comparison.pdf")
 
 
