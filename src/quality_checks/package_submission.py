@@ -165,6 +165,7 @@ def build(root, output, disclosure):
     ))
     paths.update(Path("runs/a5_uav_inputs_v1")/name for name in ("worldcover_10m.tif","worldcover_source.json"))
     paths.add(Path("docs/source_notes/a5_grid6_uav_2026-11-29.md"))
+    paths.update(p.relative_to(root) for p in (root/"runs/q4_team_13_v1").iterdir() if p.is_file())
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"

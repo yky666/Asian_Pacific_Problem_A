@@ -1,0 +1,106 @@
+{
+  "archive": "Q4_交付_20261129.zip",
+  "sha256": "598662f0b9e9be453f327da5c290e230590d12da25c079b5a9855994c6bf76e7",
+  "files": {
+    "q4_model_13.csv": {
+      "archive_entry": "01_结果/q4_model_13.csv",
+      "sha256": "16726b032c0711ad6316d2a9660932cc4f84764d39ad101c3932bc1763ac8fde"
+    },
+    "q4_model_withE6.csv": {
+      "archive_entry": "01_结果/q4_model_withE6.csv",
+      "sha256": "1ed3b8bd2795ed7b9f236abf2225ccc55347c855430f7f83e3ef7a79f0892eb5"
+    },
+    "q4_units_v3.csv": {
+      "archive_entry": "01_结果/q4_units_v3.csv",
+      "sha256": "11ce906022522e850c40a31a28e9f4b6da54c397a9e0d0661af85786db36bd46"
+    },
+    "q4_units_v2_strict.csv": {
+      "archive_entry": "01_结果/q4_units_v2_strict.csv",
+      "sha256": "364419331b7860e6a37c3100d1440ebc51e1b86b85ad62b93fa05febd19db379"
+    },
+    "q4_units_v2_broad.csv": {
+      "archive_entry": "01_结果/q4_units_v2_broad.csv",
+      "sha256": "4ec3259b5748321217ac46e65d3d245c2931b8894c392e73a32b536f097ddac4"
+    },
+    "q4_500_full.csv": {
+      "archive_entry": "01_结果/q4_500_full.csv",
+      "sha256": "93a7a4b4b0df584e7ed4911e8c0d39ce2d750308ac9dbbe2b981c0544bdc35fd"
+    },
+    "e6_scenarios.csv": {
+      "archive_entry": "01_结果/e6_scenarios.csv",
+      "sha256": "ba968c01c10fa974525977379eccc70d8596d29594fdabfa720f127c5998cd07"
+    },
+    "e6_500.csv": {
+      "archive_entry": "01_结果/e6_500.csv",
+      "sha256": "28268ed7c0c13308b47b528ef215ea11e60534892dd42593260b2bf9a82e7e4a"
+    },
+    "model13_stats.json": {
+      "archive_entry": "01_结果/model13_stats.json",
+      "sha256": "bfa1eee9cec7d47825ca14c7f6747eb3865da0a08f7a72086c33e240f9a64005"
+    },
+    "scenarios13.json": {
+      "archive_entry": "01_结果/scenarios13.json",
+      "sha256": "68b95a87384c82ab589c105dae414fef8ee49ce359da69a8c0e831d76c5fa548"
+    },
+    "weight_methods.json": {
+      "archive_entry": "01_结果/weight_methods.json",
+      "sha256": "7759a9d763ec0b56c829b7d02e14c345ef765eccdb86a88537bcab6fe802b370"
+    },
+    "sensitivity_methods.json": {
+      "archive_entry": "01_结果/sensitivity_methods.json",
+      "sha256": "6a99befaad56d290358aa44021736d6a9844413ceb01301a3bcd264c0fcd09e3"
+    },
+    "model13.py": {
+      "archive_entry": "04_代码/model13.py",
+      "sha256": "b77c17560b7c39a9a0030ef4acde3f27a8926ca1d09e588dd0402bec0288cd71"
+    },
+    "sc13.py": {
+      "archive_entry": "04_代码/sc13.py",
+      "sha256": "ffdc3c4129c57d06013197dac3ed50a5c9f85f82cf2a965322b53c7ba3734d8a"
+    },
+    "m500_13.py": {
+      "archive_entry": "04_代码/m500_13.py",
+      "sha256": "2b48d35df6936604e910195db016942c2abc7985fb27346b013ec760d466bd0c"
+    },
+    "final_run_sc.py": {
+      "archive_entry": "04_代码/final_run_sc.py",
+      "sha256": "656859e533360c13acea99db2387079a8c08dbe4e6cfeb7cc1d7eb72ccbef724"
+    },
+    "c4_2sfca.py": {
+      "archive_entry": "04_代码/c4_2sfca.py",
+      "sha256": "a924c0b691650ed2bd0d5c70bc1b20f0b11c630a0013e607460b28232a07fa9f"
+    },
+    "fix_c5.py": {
+      "archive_entry": "04_代码/fix_c5.py",
+      "sha256": "6f9a57b2a51731ab60a238b9c204e4729e81473d508deba6f85c537a6c993511"
+    },
+    "e6_all.py": {
+      "archive_entry": "04_代码/e6_all.py",
+      "sha256": "2d549ea61e2cf60bbf66913007c4ecc4409d7ab626cfc2ae33ed90e9e1f9d14e"
+    },
+    "result.png": {
+      "archive_entry": "02_图/EN/result.png",
+      "sha256": "adf63648ade3976f7e25227ef4edf55e1abf88607e7d22353e219e3475799cfd"
+    },
+    "domain.png": {
+      "archive_entry": "02_图/EN/domain.png",
+      "sha256": "9d802cbf9ab9751ab4ba9b7043e9c9fb9581ed4997ba98fcbfa9c4351610d5e5"
+    },
+    "unassessed.png": {
+      "archive_entry": "02_图/EN/unassessed.png",
+      "sha256": "35eb6e4467b09a0bd457850dbb4067f9ffd9683f98806dbe46397c4b68efddb3"
+    },
+    "capacity.png": {
+      "archive_entry": "02_图/EN/capacity.png",
+      "sha256": "b28172371f9a2bfa7c90ac3cab7440e4d91726e9931ecb1d0cf050f32b5fef73"
+    },
+    "team_model_record.md": {
+      "archive_entry": "03_文档/定版记录_13指标.md",
+      "sha256": "d468f65d18056e057609f25600292e59ad9a868058575bc8cfbb832b05c4e6de"
+    },
+    "team_results_record.md": {
+      "archive_entry": "03_文档/结果汇总.md",
+      "sha256": "30c554d9645ed84b95ece74b1cc8549013091028e162e14c2a6b7cd83cfc7c82"
+    }
+  }
+}

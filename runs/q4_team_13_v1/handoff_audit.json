@@ -1,0 +1,111 @@
+{
+  "target": "utm49_1000_331_2533",
+  "q4_central_rank": 14,
+  "q4_central_DSI": 0.60585,
+  "q4_central_grade": 4,
+  "q4_grades": [
+    44,
+    43,
+    43,
+    44
+  ],
+  "dsi_breaks": [
+    0.15196749999999998,
+    0.221285,
+    0.32804500000000003
+  ],
+  "dsi_bounds": [
+    0.04253,
+    0.82931
+  ],
+  "q4_observed": 385,
+  "q4_eligible": 174,
+  "q4_eligible_flood_km2": 18.195799999999988,
+  "q4_eligible_exposed": 3348.8199999999993,
+  "q4_all_flood_km2": 24.357699999999994,
+  "q4_all_exposed": 3451.5600000000013,
+  "scale": {
+    "rho": 0.9275,
+    "top10": 9
+  },
+  "weight_draws": {
+    "w20_top_min": 9,
+    "dir_top_min": 8
+  },
+  "scenario_replay": {
+    "strict": {
+      "pos": 167,
+      "med": 0.09454236958544787,
+      "mx": 0.8279147456335095,
+      "top": 8,
+      "rho": 0.8403,
+      "grade_counts": [
+        113,
+        21,
+        14,
+        19
+      ],
+      "crop_km2": 5.542900000000004
+    },
+    "central": {
+      "pos": 174,
+      "med": 0.22112469014635303,
+      "mx": 0.8287790469810802,
+      "top": 10,
+      "rho": 1.0,
+      "grade_counts": [
+        44,
+        43,
+        43,
+        44
+      ],
+      "crop_km2": 9.768
+    },
+    "broad": {
+      "pos": 174,
+      "med": 0.495922492458046,
+      "mx": 0.8447090274510534,
+      "top": 7,
+      "rho": 0.8521,
+      "grade_counts": [
+        4,
+        9,
+        20,
+        141
+      ],
+      "crop_km2": 24.16100000000001
+    }
+  },
+  "cases": [
+    {
+      "scenario": "strict",
+      "shared_ids": 174,
+      "eligible_a5": 176,
+      "top10_shared_with_q4_central": 8,
+      "flood_km2": 0.3117,
+      "target_q4_exposed": 54.3,
+      "target_a5_exposed": 67.53023430337082,
+      "target_a5_priority": 6
+    },
+    {
+      "scenario": "central",
+      "shared_ids": 174,
+      "eligible_a5": 176,
+      "top10_shared_with_q4_central": 7,
+      "flood_km2": 0.3747,
+      "target_q4_exposed": 80.51,
+      "target_a5_exposed": 101.42708022600118,
+      "target_a5_priority": 6
+    },
+    {
+      "scenario": "broad",
+      "shared_ids": 174,
+      "eligible_a5": 176,
+      "top10_shared_with_q4_central": 4,
+      "flood_km2": 0.4953,
+      "target_q4_exposed": 146.42,
+      "target_a5_exposed": 185.1091458938327,
+      "target_a5_priority": 16
+    }
+  ]
+}

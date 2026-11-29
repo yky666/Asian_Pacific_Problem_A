@@ -162,3 +162,7 @@ Run `python src/data/replay_a5_grid6_boat.py . <fresh-run-directory>`. Compare t
 ### Grid 331_2533 air transfer and compound stress
 
 Run `python src/data/replay_a5_grid6_uav.py . <fresh-run-directory>`. Compare with `runs/a5_grid6_uav_v1`. The aligned WorldCover excerpt and input provenance are under `runs/a5_uav_inputs_v1`. Rebuild the figure with `python src/quality_checks/plot_a5_grid6_uav.py`. The source note documents the closure scope, field evidence and Q4 interface audit.
+
+### Final 13-indicator Q4 and the fixed A5 interface
+
+Run `python src/quality_checks/audit_q4_handoff.py` and compare its JSON with `runs/q4_team_13_v1/handoff_audit.json`. The audit checks input hashes, reruns the delivered DSI and sensitivity code with portable paths, and joins the frozen A5 inputs by physical unit ID. Run `python src/quality_checks/plot_q4_delivery.py` for the two main-text figures. The package preserves the team file manifest and source tables. Upstream Q4 population and facility preprocessing starts from team local inputs; the supplied intermediate tables reproduce the published grades and verified sensitivity tests. The final central scenario replay uses the delivered version-3 central table. The delivered earlier scenario JSON is retained in the archive.
