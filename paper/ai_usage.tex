@@ -1,42 +1,61 @@
-\documentclass[11pt,a4paper]{ctexart}
-\usepackage[margin=24mm]{geometry}
-\usepackage{url}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={AI Tool Use Disclosure},pdfauthor={Team apmcm26307344}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
-\title{AI 工具使用详情}
-\author{参赛编号 apmcm26307344\quad 选题 A}
-\date{2026 年 11 月 30 日}
+\setlist[enumerate]{leftmargin=*,itemsep=6pt,topsep=4pt}
+
 \begin{document}
-\maketitle
+\begin{center}
+{\LARGE\bfseries AI Tool Use Disclosure}\par
+\vspace{5pt}
+Team apmcm26307344 \quad\textbar\quad Problem A \quad\textbar\quad 30 November 2026
+\end{center}
+\noindent\rule{\linewidth}{0.45pt}
 
-\section{工具及应用环节}
-2026 年 11 月 26 日至 30 日使用 OpenAI Codex（桌面端核实版本
-26.1117.4957.0，本稿调用环境标识为 GPT-6 系列）。
-在团队提供的 Q1 源文档和项目资料基础上，使用 AI 辅助资料检索、数据准备、
-模型与实验方案讨论、代码实现和运行、指标核对、可视化及英文稿和建议信起草润色。
+\section*{1. Tool and scope}
+The team used OpenAI Codex (desktop client 26.1117.4957.0, GPT-6 model
+family, OpenAI) from 26 to 30 November 2026. The tool assisted with public
+source searches, data preparation, discussion of modelling and experiment
+options, implementation and execution of code, numerical checks, figure
+preparation, and drafting and editing the English report and recommendation
+letter. The work drew on source documents and project materials supplied by
+the team.
 
-\section{关键交互摘要}
+\section*{2. Representative requests and responses}
 \begin{enumerate}
-\item 要求 A1 只用官方附件，复核 1038、标签和空间重叠。辅助检查栅格，
-提出带缓冲的划分候选，并复核面积、误报和漏报。
-\item 要求在相近漏报量下比较 A2，横州留出。辅助组织 P1、GEOID
-及地类对照，核对阈值、检查点、逐片结果和外推输入。
-\item 要求横州多景交叉核验，并在固定 500 份库存下检验调度方案。
-辅助处理雷达共同有效区、计算三套掩膜及逐格暴露，回放路线、预置和回退，
-核对逐格应配量、实配量和缺口。
-\item 要求只采纳可追溯结果并准备提交材料。辅助英文文字、地图和对照图，
-复核 LaTeX 编译、控制页编号及支撑包解压回跑。使用子代理辅助查阅公开例图、
-改进研究流程图和模型架构图，并用归档数据复核地图叠图。
-\item 要求复核参考文献、目录跳转、架构图和附录。辅助核对可访问来源，
-区分公开数据、归档元数据与受限目录，将已有实验记录整理进附录，
-并重绘矢量图、校验 PDF 内部跳转。
+\item \textbf{A1.} The team requested a check of sample 1038, the labels and
+spatial overlap using the official attachment. Codex assisted with raster
+checks, proposed buffered holdout splits and checked area estimates, false
+positives and false negatives.
+\item \textbf{A2.} The team requested comparisons at similar missed areas with
+Hengzhou held out. Codex helped organize the P1, GEOID-Flood and land-cover
+comparisons and checked cutoffs, checkpoints, paired tile results and
+transfer inputs.
+\item \textbf{A3--A5.} The team requested cross-checks across Hengzhou radar
+scenes and dispatch tests at a fixed stock of 500 rations. Codex assisted
+in calculating shared observation coverage, flood masks and grid exposure,
+replaying routes and stock policies, and reconciling demand, deliveries
+and shortfall.
+\item \textbf{Report and package.} The team requested traceable figures and a
+reproducible submission. Codex assisted with English editing, figure
+layout and vector export, reference and link checks, PDF compilation, and
+replaying checks from the extracted package. It also consulted public
+examples with a subagent for diagram layout.
 \end{enumerate}
 
-\section{采纳与人工复核}
-当前稿件采纳已归档的实验、核验代码、图表和写作辅助。
-团队提供的原稿和资料保持可追溯，采用的结果对应具体输入和运行记录。
-队员的独立核验、对辅助内容的最终取舍及人工修改，由队员据实补记。
-支撑包附按日交互摘要和可复现证据。申报口径依据
-2026 年 11 月 4 日 APMCM 组委会公告
-\url{https://m.saikr.com/contest/notice_detail/50212}。
+\section*{3. Adoption and team review}
+The report incorporates archived results, verification code, figures and
+editorial assistance. The team supplied the A1 source material, updated A4
+results and the revised A5 stock figure. The support archive identifies the
+inputs and run records behind the numerical results and contains daily
+interaction summaries. The team will document its independent checks,
+decisions on adoption and manual revisions based on the work performed.
+
+\smallskip
+\href{https://m.saikr.com/contest/notice_detail/50212}{APMCM Organizing Committee, AI Tool Use Rules, 4 November 2026}
 \end{document}
