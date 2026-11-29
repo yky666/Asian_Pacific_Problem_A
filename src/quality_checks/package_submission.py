@@ -183,6 +183,7 @@ def build(root, output, disclosure):
         'paper/figures/a5_single_backup_stress.png',
         'paper/figures/a5_x474_c_sweep.png',
     ))
+    paths.add(Path("paper/figures/a5_expanded_preposition_sweep.png"))
     entries = {p.as_posix(): root/p for p in paths}
     entries["AI工具使用详情.pdf"] = disclosure
     entries["README.md"] = root/"paper"/"REPRODUCE.md"
