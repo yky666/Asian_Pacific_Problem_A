@@ -1543,6 +1543,47 @@ The 10 July police notice covers X474 and X579 at corridor
 scale. Credit the handoff after field checks confirm water depth,
 vehicle clearance, beneficiary access and a receiving team.
 \clearpage
+\section{Independent land--boat transfer for grid \texttt{331\_2533}}
+\label{app:boat-handoff}
+We replay the five-link road scenario with 500 ration equivalents
+and exclude B's depot and handoff from the alternative approach.
+A vehicle reaches a screened road node, a dry carry reaches the
+bank, and a four-neighbor water path connects distinct dry
+components. The receiving bank connects to a screened cell inside
+the target grid. A shared boat throughput of 0, 25, 50 or 75 enters
+the existing allocation as an arc-group capacity. The 45-minute
+one-way limit includes both transfers. We cross three flood maps,
+three hub states, 13 stocks and four delivery requests.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/a5_grid6_boat.png}
+\caption{Conditional vehicle and boat paths with B unavailable.
+Bars use C stock of 134 planned and 67 dispatchable and request the
+full grid demand. Dry uses the screened land comparator. N uses
+6 km/h afloat and 10 minutes for both transfers. R assumes
+pre-positioned transfer teams and 7 minutes at the same speed.
+Numbers give assumed shared throughput in ration equivalents.}
+\end{figure}
+
+With B unavailable, the strict flood yields zero target delivery.
+In the central flood, C reaches the grid in 44.06 minutes under R,
+supporting up to 67 rations. Ten minutes of handling gives
+47.06 minutes. In the broad flood, A reaches the grid in 39.14
+minutes under N and can deliver 75. If A is unavailable, the
+prepared C route takes 43.16 minutes and supports up to 67.
+The slower sensitivity (4 km/h and 15 minutes) gives zero boat
+delivery across all floods.
+
+In the B-cut example, broad-flood top-ten coverage is 5.70\%
+with dry access, 4.19\% under N75 and 5.70\% under R75. This
+grid ranks 16 under that flood. The 75 rations are redistributed
+from other grids. No paired worst gap increases. At partial C
+stock of 67 in the B-cut case it remains 12,911.99 rations.
+Regional reports document boat operations and subsequent grounding
+as water receded. Local depth, current, road clearance and staffed
+banks are required before committing deliveries.
+\clearpage
 \section{Letter to the Local Emergency Management Authority}
 \label{app:letter}
 \input{recommendation_letter}

@@ -22,12 +22,12 @@ from replay_a5_grid6_floor import GRID, LEVELS
 from replay_a5_restoration_stock import run as replay
 
 
-def screen(root):
+def screen(root, bounds=(330000,2532000,333000,2535000)):
     """Build 4-neighbor paths to screened dry cells inside the target grid."""
     raster=root/"runs/a3_hengzhou_expanded_v1/expanded_masks.tif"
     result={}
     with rasterio.open(raster) as ds:
-        window=from_bounds(330000,2532000,333000,2535000,ds.transform).round_offsets().round_lengths()
+        window=from_bounds(*bounds,ds.transform).round_offsets().round_lengths()
         transform=ds.window_transform(window)
         band=lambda name: ds.read(ds.descriptions.index(name)+1,window=window)
         domain=band("domain")==1

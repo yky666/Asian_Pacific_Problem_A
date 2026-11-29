@@ -23,7 +23,7 @@ def rank10(rows):
     return {r["unit_id"] for r in scored[:10]}
 
 
-def optimize(data, costs, fixed, floors, cfg, *, temporary_capacity=150, include_flows=False, grid_floors=None):
+def optimize(data, costs, fixed, floors, cfg, *, temporary_capacity=150, include_flows=False, grid_floors=None, flow_caps=None):
     """One common integer stock vector, with separate dispatches by scenario."""
     limit=cfg["minutes_one_way_limit"]
     budget=cfg["main_supply_equivalents"]
@@ -36,6 +36,7 @@ def optimize(data, costs, fixed, floors, cfg, *, temporary_capacity=150, include
     flag_cursor=ns+3
     cursor=flag_cursor+high_grid_count
     count=2+sum(ns+len(data[k]["demand"])+4+int(data[k]["top"].sum()) for k in CASES)
+    count+=sum(len(v) for v in flow_caps.values()) if flow_caps is not None else 0
     mat=lil_matrix((count,n))
     upper=np.zeros(count)
     lower=np.full(count,-np.inf)
@@ -89,6 +90,12 @@ def optimize(data, costs, fixed, floors, cfg, *, temporary_capacity=150, include
         objective_full[flags]=-1
         objective_total[cols]=-1/d.sum()/len(CASES)
         objective_minutes[cols]=costs[k][supply,target]
+        if flow_caps is not None:
+            for mask,cap in flow_caps.get(k,()):
+                mat[row,cols[mask[supply,target]]]=1
+                upper[row]=cap
+                row+=1
+    assert row==count
     lb=np.zeros(n)
     ub=np.full(n,np.inf)
     ub[[z,h]]=1

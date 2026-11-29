@@ -154,3 +154,7 @@ Run python src/data/replay_a5_grid6_floor.py . <fresh-run-directory> to reproduc
 ### Grid 331_2533 dry handoff
 
 Run `python src/data/replay_a5_dry_handoff.py . <fresh-run-directory>` and compare each result with `runs/a5_grid6_handoff_v2/`. The GeoJSON contains modeled road traces and screened connectors. To render the archived map and coverage comparison, run `python src/quality_checks/plot_a5_dry_handoff.py`. The assumptions and date-specific public evidence are recorded in `docs/source_notes/a5_grid6_handoff_2026-11-29.md`.
+
+### Grid 331_2533 independent land and boat handoffs
+
+Run `python src/data/replay_a5_grid6_boat.py . <fresh-run-directory>`. Compare the CSV, GeoJSON and JSON files with `runs/a5_grid6_boat_v2`. Plot from the archive with `python src/quality_checks/plot_a5_grid6_boat.py`. The matched dry comparator uses the prior audited handoff CSV. The note at `docs/source_notes/a5_grid6_boat_2026-11-29.md` gives the assumptions and field source scope.
